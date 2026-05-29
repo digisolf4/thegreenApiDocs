@@ -1,0 +1,26 @@
+info:
+  name: Open Session
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/cashier-sessions/open"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"OpeningCash\" : 5000000,\r
+
+      \    \"BranchId\": 2,\r
+
+      \    \"note\": null\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

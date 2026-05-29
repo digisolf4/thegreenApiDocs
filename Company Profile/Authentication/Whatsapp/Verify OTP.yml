@@ -1,0 +1,142 @@
+info:
+  name: Verify OTP
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/auth/verify-otp"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"PhoneNumber\" : \"082381174107\",\r
+
+      \    \"CountryCode\" : \"62\",\r
+
+      \    \"Otp\" : \"274859\"\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "let token = res.getBody().data.accessToken;\r
+
+        \r
+
+        bru.setEnvVar(\"accessToken\", token);"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/auth/verify-otp"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"PhoneNumber\" : \"085277532508\",\r
+
+          \    \"CountryCode\" : \"62\",\r
+
+          \    \"Otp\" : \"123456\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 20 Feb 2026 06:42:49 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ed55f8ee-bd03-4cf7-9b92-51adac11790e
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "userId": "fd48c7f4-62fc-41dd-94a9-cb4bcac9cbc7"
+              }
+          }
+  - name: Verif After Complete Profile
+    request:
+      url: "{{endpoint}}/auth/verify-otp"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"PhoneNumber\" : \"082381174107\",\r
+
+          \    \"CountryCode\" : \"62\",\r
+
+          \    \"Otp\" : \"969403\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Tue, 28 Apr 2026 03:59:04 GMT
+        - name: Content-Type
+          value: application/json
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: ca2c7adb-f70e-4f6b-8270-af17c4baa749
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=brRLbG202nGRcNPxtugAtq1nHzKxfRE02q%2B50vdCt2VsagRZz5bajoEEkt1Hfzaar%2F%2BXR6jV7qx%2BjwY3RaBZeL4IQBQN2a5E6TxeD5r3I1Iv5YSPJPQg13Ay2Cf6RygOjxvi%2BclQ0Sq9XCG8wCioNFB9p47BHOPfaWYVquw%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f3326f49deed4f1-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 7,
+                  "name": "Alfred",
+                  "expiredAt": "2027-04-28T03:59:04.5828924Z",
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3IiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZWlkZW50aWZpZXIiOiI3IiwibmFtZSI6IkFsZnJlZCIsImVtYWlsIjoiIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiTWVtYmVyIiwiR2VuZGVyIjoiTWFsZSIsIlBob25lTnVtYmVyIjoiNjI4MjM4MTE3NDEwNyIsImJpcnRoZGF0ZSI6IjIwMDQtMDQtMjMiLCJSb2xlIjoiTWVtYmVyIiwianRpIjoiNzczMjI4MjUtZDA5OC00YTg0LWEyNmItYzcwNTM5NjU2N2QyIiwibWVtYmVySWQiOiIzNiIsImV4cCI6MTgwODg4NDc0NCwiaXNzIjoiVGhlR3JlZW5BcGkiLCJhdWQiOiJUaGVHcmVlblNwYSJ9.pc94oyKhSv5KXZaqBO9IQ0tVthoTnMYX0H3yEhVQHn0"
+              }
+          }

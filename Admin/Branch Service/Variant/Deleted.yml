@@ -1,0 +1,98 @@
+info:
+  name: Deleted
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/branch-service-variants/:Id"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Id
+      value: "127"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branch-service-variants/:Id"
+      method: DELETE
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Id
+          value: "127"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 07:58:23 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 577cb47c-39c9-4db2-b9ef-2b5b818c9a5c
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Branch service variant deleted successfully."
+              },
+              "data": null
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/branch-service-variants/:Id"
+      method: DELETE
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Id
+          value: "12711"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 08:00:28 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: cad1b263-c83b-4b3a-adc9-70d724ec1147
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Branch service variant with ID '12711' not found."
+              },
+              "data": null
+          }

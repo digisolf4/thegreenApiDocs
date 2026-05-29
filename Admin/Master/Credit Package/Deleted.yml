@@ -1,0 +1,54 @@
+info:
+  name: Deleted
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/credit-packages/:Id"
+  params:
+    - name: Id
+      value: "5"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/credit-packages/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "5"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 08 May 2026 04:29:05 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: aa9ace78-5285-4f06-8658-f6b0ded108e2
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Paket kredit berhasil dihapus"
+              },
+              "data": null
+          }

@@ -1,0 +1,544 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/service-packages?Page=1&PageSize=10&SortColumn=createdat&SortDirection=desc"
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+      disabled: true
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+    - name: CategoryId
+      value: "1"
+      type: query
+      disabled: true
+    - name: BranchId
+      value: "1"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/master/service-packages?Page=1&PageSize=10&SortColumn=createdat&SortDirection=desc"
+      method: GET
+      params:
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: SortColumn
+          value: createdat
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+        - name: CategoryId
+          value: "1"
+          type: query
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 06:54:42 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ca5fce5d-dc0a-45f6-bc7c-0a57908ce8b9
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/master/service-packages",
+                      "total": 8,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 1,
+                          "companyId": 1,
+                          "categoryId": 1,
+                          "name": "Relaxation Package",
+                          "description": "Perfect combination for ultimate relaxation. Includes Balinese Massage and Body Scrub treatment.",
+                          "icon": "fa-spa",
+                          "color": "#8b5cf6",
+                          "sortOrder": 1,
+                          "price": 275000,
+                          "serviceCount": 2,
+                          "category": {
+                              "id": 1,
+                              "name": "Massage",
+                              "description": "Various massage treatments",
+                              "icon": "fa-hand-sparkles",
+                              "color": "#8b5cf6",
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "servicePackageDets": [
+                              {
+                                  "id": 1,
+                                  "servicePackageId": 1,
+                                  "companyId": 1,
+                                  "serviceId": 1,
+                                  "serviceVariantId": 1,
+                                  "price": 150000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 2,
+                                  "servicePackageId": 1,
+                                  "companyId": 1,
+                                  "serviceId": 10,
+                                  "serviceVariantId": 23,
+                                  "price": 125000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              }
+                          ],
+                          "createdAt": "2026-04-17T03:49:59.034577Z",
+                          "updatedAt": "2026-04-17T03:49:59.034577Z"
+                      },
+                      {
+                          "id": 2,
+                          "companyId": 1,
+                          "categoryId": 2,
+                          "name": "Therapy Package",
+                          "description": "Comprehensive therapy package with Deep Tissue Massage and Reflexology for pain relief.",
+                          "icon": "fa-heart-pulse",
+                          "color": "#f97316",
+                          "sortOrder": 2,
+                          "price": 300000,
+                          "serviceCount": 2,
+                          "category": {
+                              "id": 2,
+                              "name": "Therapy",
+                              "description": "Therapeutic treatments",
+                              "icon": "fa-heart-pulse",
+                              "color": "#f97316",
+                              "sortOrder": 2,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "servicePackageDets": [
+                              {
+                                  "id": 3,
+                                  "servicePackageId": 2,
+                                  "companyId": 1,
+                                  "serviceId": 7,
+                                  "serviceVariantId": 17,
+                                  "price": 200000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 4,
+                                  "servicePackageId": 2,
+                                  "companyId": 1,
+                                  "serviceId": 6,
+                                  "serviceVariantId": 15,
+                                  "price": 125000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              }
+                          ],
+                          "createdAt": "2026-04-17T03:49:59.034577Z",
+                          "updatedAt": "2026-04-17T03:49:59.034577Z"
+                      },
+                      {
+                          "id": 3,
+                          "companyId": 1,
+                          "categoryId": 3,
+                          "name": "Body Rejuvenation Package",
+                          "description": "Complete body care with Body Scrub, Body Mask, and Body Wrap for glowing skin.",
+                          "icon": "fa-pump-soap",
+                          "color": "#059669",
+                          "sortOrder": 3,
+                          "price": 425000,
+                          "serviceCount": 3,
+                          "category": {
+                              "id": 3,
+                              "name": "Body Care",
+                              "description": "Body care treatments",
+                              "icon": "fa-pump-soap",
+                              "color": "#059669",
+                              "sortOrder": 3,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "servicePackageDets": [
+                              {
+                                  "id": 5,
+                                  "servicePackageId": 3,
+                                  "companyId": 1,
+                                  "serviceId": 10,
+                                  "serviceVariantId": 23,
+                                  "price": 125000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 6,
+                                  "servicePackageId": 3,
+                                  "companyId": 1,
+                                  "serviceId": 11,
+                                  "serviceVariantId": 25,
+                                  "price": 150000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 7,
+                                  "servicePackageId": 3,
+                                  "companyId": 1,
+                                  "serviceId": 12,
+                                  "serviceVariantId": 27,
+                                  "price": 175000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              }
+                          ],
+                          "createdAt": "2026-04-17T03:49:59.034577Z",
+                          "updatedAt": "2026-04-17T03:49:59.034577Z"
+                      },
+                      {
+                          "id": 4,
+                          "companyId": 1,
+                          "categoryId": 4,
+                          "name": "Facial Glow Package",
+                          "description": "Complete facial treatment with Basic Facial and Whitening Facial for radiant skin.",
+                          "icon": "fa-face-smile",
+                          "color": "#ec4899",
+                          "sortOrder": 4,
+                          "price": 325000,
+                          "serviceCount": 2,
+                          "category": {
+                              "id": 4,
+                              "name": "Facial",
+                              "description": "Facial treatments",
+                              "icon": "fa-face-smile",
+                              "color": "#ec4899",
+                              "sortOrder": 4,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "servicePackageDets": [
+                              {
+                                  "id": 8,
+                                  "servicePackageId": 4,
+                                  "companyId": 1,
+                                  "serviceId": 13,
+                                  "serviceVariantId": 29,
+                                  "price": 150000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 9,
+                                  "servicePackageId": 4,
+                                  "companyId": 1,
+                                  "serviceId": 14,
+                                  "serviceVariantId": 31,
+                                  "price": 200000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              }
+                          ],
+                          "createdAt": "2026-04-17T03:49:59.034577Z",
+                          "updatedAt": "2026-04-17T03:49:59.034577Z"
+                      },
+                      {
+                          "id": 5,
+                          "companyId": 1,
+                          "categoryId": 1,
+                          "name": "Ultimate Spa Package",
+                          "description": "Luxury spa experience with Aromatherapy Massage, Body Scrub, and Whitening Facial.",
+                          "icon": "fa-crown",
+                          "color": "#06b6d4",
+                          "sortOrder": 5,
+                          "price": 450000,
+                          "serviceCount": 3,
+                          "category": {
+                              "id": 1,
+                              "name": "Massage",
+                              "description": "Various massage treatments",
+                              "icon": "fa-hand-sparkles",
+                              "color": "#8b5cf6",
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "servicePackageDets": [
+                              {
+                                  "id": 10,
+                                  "servicePackageId": 5,
+                                  "companyId": 1,
+                                  "serviceId": 3,
+                                  "serviceVariantId": 7,
+                                  "price": 180000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 11,
+                                  "servicePackageId": 5,
+                                  "companyId": 1,
+                                  "serviceId": 10,
+                                  "serviceVariantId": 23,
+                                  "price": 125000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 12,
+                                  "servicePackageId": 5,
+                                  "companyId": 1,
+                                  "serviceId": 14,
+                                  "serviceVariantId": 31,
+                                  "price": 200000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              }
+                          ],
+                          "createdAt": "2026-04-17T03:49:59.034577Z",
+                          "updatedAt": "2026-04-17T03:49:59.034577Z"
+                      },
+                      {
+                          "id": 6,
+                          "companyId": 1,
+                          "categoryId": 1,
+                          "name": "Couple's Retreat Package",
+                          "description": "Romantic couple experience with Swedish Massage and Body Scrub for two people in VIP room.",
+                          "icon": "fa-heart",
+                          "color": "#ef4444",
+                          "sortOrder": 6,
+                          "price": 550000,
+                          "serviceCount": 2,
+                          "category": {
+                              "id": 1,
+                              "name": "Massage",
+                              "description": "Various massage treatments",
+                              "icon": "fa-hand-sparkles",
+                              "color": "#8b5cf6",
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "servicePackageDets": [
+                              {
+                                  "id": 13,
+                                  "servicePackageId": 6,
+                                  "companyId": 1,
+                                  "serviceId": 2,
+                                  "serviceVariantId": 4,
+                                  "price": 350000,
+                                  "quantity": 2,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 14,
+                                  "servicePackageId": 6,
+                                  "companyId": 1,
+                                  "serviceId": 10,
+                                  "serviceVariantId": 23,
+                                  "price": 250000,
+                                  "quantity": 2,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              }
+                          ],
+                          "createdAt": "2026-04-17T03:49:59.034577Z",
+                          "updatedAt": "2026-04-17T03:49:59.034577Z"
+                      },
+                      {
+                          "id": 7,
+                          "companyId": 1,
+                          "categoryId": 2,
+                          "name": "Hot Stone Therapy Package",
+                          "description": "Therapeutic treatment with Hot Stone Massage followed by relaxing Body Wrap.",
+                          "icon": "fa-fire",
+                          "color": "#f59e0b",
+                          "sortOrder": 7,
+                          "price": 400000,
+                          "serviceCount": 2,
+                          "category": {
+                              "id": 2,
+                              "name": "Therapy",
+                              "description": "Therapeutic treatments",
+                              "icon": "fa-heart-pulse",
+                              "color": "#f97316",
+                              "sortOrder": 2,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "servicePackageDets": [
+                              {
+                                  "id": 15,
+                                  "servicePackageId": 7,
+                                  "companyId": 1,
+                                  "serviceId": 5,
+                                  "serviceVariantId": 13,
+                                  "price": 200000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 16,
+                                  "servicePackageId": 7,
+                                  "companyId": 1,
+                                  "serviceId": 12,
+                                  "serviceVariantId": 27,
+                                  "price": 175000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              }
+                          ],
+                          "createdAt": "2026-04-17T03:49:59.034577Z",
+                          "updatedAt": "2026-04-17T03:49:59.034577Z"
+                      },
+                      {
+                          "id": 8,
+                          "companyId": 1,
+                          "categoryId": 4,
+                          "name": "Anti-Aging Package",
+                          "description": "Advanced anti-aging treatment with Anti-Aging Facial and Body Mask for youthful skin.",
+                          "icon": "fa-hourglass-half",
+                          "color": "#a855f7",
+                          "sortOrder": 8,
+                          "price": 475000,
+                          "serviceCount": 2,
+                          "category": {
+                              "id": 4,
+                              "name": "Facial",
+                              "description": "Facial treatments",
+                              "icon": "fa-face-smile",
+                              "color": "#ec4899",
+                              "sortOrder": 4,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "servicePackageDets": [
+                              {
+                                  "id": 17,
+                                  "servicePackageId": 8,
+                                  "companyId": 1,
+                                  "serviceId": 15,
+                                  "serviceVariantId": 33,
+                                  "price": 250000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              },
+                              {
+                                  "id": 18,
+                                  "servicePackageId": 8,
+                                  "companyId": 1,
+                                  "serviceId": 11,
+                                  "serviceVariantId": 25,
+                                  "price": 150000,
+                                  "quantity": 1,
+                                  "service": null,
+                                  "serviceVariant": null,
+                                  "createdAt": "2026-04-17T03:49:59.078527Z",
+                                  "updatedAt": "2026-04-17T03:49:59.078527Z"
+                              }
+                          ],
+                          "createdAt": "2026-04-17T03:49:59.034577Z",
+                          "updatedAt": "2026-04-17T03:49:59.034577Z"
+                      }
+                  ]
+              }
+          }

@@ -1,0 +1,7 @@
+info:
+  name: Reports / [Note] pilih tanggal terlebih dahulu baru hit api
+  type: folder
+  seq: 12
+
+request:
+  auth: inherit

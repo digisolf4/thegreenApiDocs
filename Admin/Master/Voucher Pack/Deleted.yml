@@ -1,0 +1,54 @@
+info:
+  name: Deleted
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/service-packages/:Id"
+  params:
+    - name: Id
+      value: "9"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Deleted
+    request:
+      url: "{{endpoint}}/master/service-packages/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "9"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 07:50:38 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 7f86d2ba-0ce3-4fdc-87a6-f784bb90a170
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Service package deleted successfully."
+              },
+              "data": null
+          }

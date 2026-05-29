@@ -1,0 +1,11 @@
+info:
+  name: Home Screen
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: Aggregate endpoint untuk Home Screen — cukup 1 API call saat buka app
+  type: text/markdown

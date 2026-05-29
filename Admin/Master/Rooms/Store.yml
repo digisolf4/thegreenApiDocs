@@ -1,0 +1,97 @@
+info:
+  name: Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/rooms"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"name\": \"Rungan bersama\",\r
+
+      \    \"capacity\": 1,\r
+
+      \    \"status\": 0,\r
+
+      \    \"isActive\": true,\r
+
+      \    \"BranchId\" : 1\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/rooms"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"name\": \"efew\",\r
+
+          \    \"capacity\": 1,\r
+
+          \    \"status\": 0,\r
+
+          \    \"isActive\": true,\r
+
+          \    \"BranchId\" : 1\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 18 May 2026 03:15:33 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: b26d69d2-6e9f-483c-bb22-3fd607b69fc4
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Room created successfully."
+              },
+              "data": {
+                  "id": 42,
+                  "name": "efew",
+                  "capacity": 1,
+                  "description": null,
+                  "status": "available",
+                  "statusDisplay": "Available",
+                  "isActive": true,
+                  "createdAt": "2026-05-18T03:15:33.3850852Z",
+                  "updatedAt": "2026-05-18T03:15:33.3850852Z"
+              }
+          }
+
+docs: |-
+  ``` csharp
+  public enum RoomStatus
+  {
+      Available,
+      Occupied,
+      Maintenance
+  }
+
+   ```

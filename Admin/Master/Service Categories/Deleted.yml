@@ -1,0 +1,54 @@
+info:
+  name: Deleted
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/service-categories/:Id"
+  params:
+    - name: Id
+      value: "1"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/service-categories/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "1"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 13 May 2026 03:16:49 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: cf5bca32-ea93-445b-95b9-8d8362a44058
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Service category deleted successfully"
+              },
+              "data": null
+          }

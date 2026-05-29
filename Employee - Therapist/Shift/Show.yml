@@ -1,0 +1,63 @@
+info:
+  name: Show
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/shifts/my-shifts?date=2026-04-04"
+  params:
+    - name: date
+      value: 2026-04-04
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/shifts/my-shifts?date=2026-04-04"
+      method: GET
+      params:
+        - name: date
+          value: 2026-04-04
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 23 Apr 2026 06:08:28 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 364f2181-75e3-485c-96ea-a612627c0850
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Shift retrieved successfully."
+              },
+              "data": {
+                  "date": "2026-04-04",
+                  "startTime": "18:00",
+                  "endTime": "02:00",
+                  "breakMinutes": 60,
+                  "shiftType": "recurring",
+                  "shiftName": "Malam"
+              }
+          }

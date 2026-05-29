@@ -1,0 +1,150 @@
+info:
+  name: Show
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/payslips/:Id"
+  params:
+    - name: Id
+      value: "2"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/payslips?PayrollPeriodCode=April2026&Page=1&PageSize=10&SortColumn=createdat&SortDirection=desc"
+      method: GET
+      params:
+        - name: PayrollPeriodCode
+          value: April2026
+          type: query
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: alex
+          type: query
+          disabled: true
+        - name: SortColumn
+          value: createdat
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 20 May 2026 04:11:27 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 514d67c7-1ece-4e32-931a-e0a5fb0825ac
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "http://localhost:5100/api/payslips",
+                      "total": 2,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 2,
+                          "payslipCode": "SLIP-20260520-3474",
+                          "payrollPeriodId": 4,
+                          "payrollPeriodCode": "April2026",
+                          "payrollPeriodName": "Gaji April 2026",
+                          "employeeId": 1,
+                          "employeeName": "Rahmat Hidayat",
+                          "baseSalary": 0,
+                          "totalCommission": 37500,
+                          "totalBonus": 0,
+                          "overtimePay": 0,
+                          "otherEarnings": 0,
+                          "grossEarnings": 37500,
+                          "taxDeduction": 0,
+                          "insuranceDeduction": 0,
+                          "penaltyDeduction": 0,
+                          "otherDeductions": 0,
+                          "totalDeductions": 0,
+                          "netPay": 37500,
+                          "totalSessions": 1,
+                          "totalHoursWorked": 2,
+                          "averageRating": 0,
+                          "daysWorked": 1,
+                          "status": "Draft",
+                          "sentAt": null,
+                          "viewedAt": null,
+                          "paidAt": null,
+                          "paymentReference": null,
+                          "paymentMethod": null,
+                          "employeeNotes": "Payslip for period Gaji April 2026 (2026-04-01 to 2026-04-30)",
+                          "internalNotes": "Auto-generated on approval. Based on 1 sessions.",
+                          "createdAt": "2026-05-20T03:58:23.43252Z",
+                          "updatedAt": "2026-05-20T03:58:23.43252Z"
+                      },
+                      {
+                          "id": 1,
+                          "payslipCode": "SLIP-20260520-6698",
+                          "payrollPeriodId": 4,
+                          "payrollPeriodCode": "April2026",
+                          "payrollPeriodName": "Gaji April 2026",
+                          "employeeId": 1,
+                          "employeeName": "Rahmat Hidayat",
+                          "baseSalary": 0,
+                          "totalCommission": 37500,
+                          "totalBonus": 0,
+                          "overtimePay": 0,
+                          "otherEarnings": 0,
+                          "grossEarnings": 37500,
+                          "taxDeduction": 0,
+                          "insuranceDeduction": 0,
+                          "penaltyDeduction": 0,
+                          "otherDeductions": 0,
+                          "totalDeductions": 0,
+                          "netPay": 37500,
+                          "totalSessions": 1,
+                          "totalHoursWorked": 2,
+                          "averageRating": 0,
+                          "daysWorked": 1,
+                          "status": "Draft",
+                          "sentAt": null,
+                          "viewedAt": null,
+                          "paidAt": null,
+                          "paymentReference": null,
+                          "paymentMethod": null,
+                          "employeeNotes": "Payslip for period Gaji April 2026 (2026-04-01 to 2026-04-30)",
+                          "internalNotes": "Auto-generated on approval. Based on 1 sessions.",
+                          "createdAt": "2026-05-20T03:33:58.800372Z",
+                          "updatedAt": "2026-05-20T03:33:58.800372Z"
+                      }
+                  ]
+              }
+          }

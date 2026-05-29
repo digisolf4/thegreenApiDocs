@@ -1,0 +1,156 @@
+info:
+  name: Update
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/branch-operating-hours/:Id"
+  params:
+    - name: Id
+      value: "57"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"branchId\": 1,\r
+
+      \  \"dayOfWeek\": 1,\r
+
+      \  \"openTime\": \"08:00\",\r
+
+      \  \"closeTime\": \"17:00\",\r
+
+      \  \"isOpen\": true,\r
+
+      \  \"breakStartTime\": \"12:00\", // nullable\r
+
+      \  \"breakEndTime\": \"13:00\" // nullable\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/branch-operating-hours/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "1000"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"dayOfWeek\": 1,\r
+
+          \  \"openTime\": \"08:00\",\r
+
+          \  \"closeTime\": \"17:00\",\r
+
+          \  \"isOpen\": true,\r
+
+          \  \"breakStartTime\": \"12:00\", // nullable\r
+
+          \  \"breakEndTime\": \"13:00\" // nullable\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:19:02 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: cb0a5c6c-3aec-49d1-9889-fbb1e645337a
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Branch operating hour with ID '1000' not found."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branch-operating-hours/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "57"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"dayOfWeek\": 1,\r
+
+          \  \"openTime\": \"08:00\",\r
+
+          \  \"closeTime\": \"17:00\",\r
+
+          \  \"isOpen\": true,\r
+
+          \  \"breakStartTime\": \"12:00\", // nullable\r
+
+          \  \"breakEndTime\": \"13:00\" // nullable\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:19:56 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: f424a10a-5529-4b39-80c5-b377c72fbcc3
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Branch operating hour updated successfully."
+              },
+              "data": {
+                  "id": 57,
+                  "branchId": 1,
+                  "dayOfWeek": 1,
+                  "dayName": "Monday",
+                  "openTime": "08:00",
+                  "closeTime": "17:00",
+                  "isOpen": true,
+                  "breakStartTime": "12:00",
+                  "breakEndTime": "13:00",
+                  "createdAt": "2026-04-17T04:18:16.357006Z",
+                  "updatedAt": "2026-04-17T04:19:57.0005177Z"
+              }
+          }

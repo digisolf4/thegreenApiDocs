@@ -1,0 +1,144 @@
+info:
+  name: Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/branch-operating-hours"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"branchId\": 1,\r
+
+      \  \"dayOfWeek\": 1,\r
+
+      \  \"openTime\": \"08:00\",\r
+
+      \  \"closeTime\": \"17:00\",\r
+
+      \  \"isOpen\": true,\r
+
+      \  \"breakStartTime\": \"12:00\", // nullable\r
+
+      \  \"breakEndTime\": \"13:00\" // nullable\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/branch-operating-hours"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"dayOfWeek\": 1,\r
+
+          \  \"openTime\": \"08:00\",\r
+
+          \  \"closeTime\": \"17:00\",\r
+
+          \  \"isOpen\": true,\r
+
+          \  \"breakStartTime\": \"12:00\", // nullable\r
+
+          \  \"breakEndTime\": \"13:00\" // nullable\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:17:36 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 1a4ac172-211e-44ef-a94a-9d4d57284849
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "Operating hour for day 'Monday' already exists for this branch."
+              },
+              "data": null
+          }
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/branch-operating-hours"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"dayOfWeek\": 1,\r
+
+          \  \"openTime\": \"08:00\",\r
+
+          \  \"closeTime\": \"17:00\",\r
+
+          \  \"isOpen\": true,\r
+
+          \  \"breakStartTime\": \"12:00\", // nullable\r
+
+          \  \"breakEndTime\": \"13:00\" // nullable\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:18:15 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: f6a496f9-8a9c-4057-8ee0-605c4818b6da
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Branch operating hour created successfully."
+              },
+              "data": {
+                  "id": 57,
+                  "branchId": 1,
+                  "dayOfWeek": 1,
+                  "dayName": "Monday",
+                  "openTime": "08:00",
+                  "closeTime": "17:00",
+                  "isOpen": true,
+                  "breakStartTime": "12:00",
+                  "breakEndTime": "13:00",
+                  "createdAt": "2026-04-17T04:18:16.3570069Z",
+                  "updatedAt": "2026-04-17T04:18:16.3570069Z"
+              }
+          }

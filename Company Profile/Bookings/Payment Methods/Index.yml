@@ -1,0 +1,335 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/customer/payments/methods?branchId=4"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: branchId
+      value: "4"
+      type: query
+    - name: isCredit
+      value: "true"
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/payments/methods"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 14 Apr 2026 03:00:28 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 6cdde649-419c-448b-a828-28c5eb46edb7
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "groups": [
+                      {
+                          "id": 1,
+                          "code": "CASH",
+                          "name": "Tunai",
+                          "description": "Pembayaran tunai langsung",
+                          "sortOrder": 1,
+                          "paymentMethods": [
+                              {
+                                  "id": 1,
+                                  "code": "CASH",
+                                  "name": "Tunai",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/cash.png",
+                                  "requiresReference": false,
+                                  "isCash": true,
+                                  "sortOrder": 1,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 1,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran Tunai</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Serahkan pembayaran tunai kepada kasir di loket</li>\r\n                            <li>Kasir akan menghitung dan memverifikasi jumlah pembayaran</li>\r\n                            <li>Tunggu hingga kasir memberikan bukti pembayaran</li>\r\n                            <li>Periksa kembalian jika ada</li>\r\n                            <li>Simpan bukti pembayaran untuk referensi</li>\r\n                        </ol>\r\n                        <div class='note' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Catatan:</strong>\r\n                            <ul>\r\n                                <li>Pastikan uang dalam kondisi baik dan tidak rusak</li>\r\n                                <li>Kami tidak menerima uang koin dalam jumlah besar</li>\r\n                                <li>Pembayaran di lokasi fisik</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 2,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran Tunai</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Pembayaran tunai tersedia di semua loket kasir</li>\r\n                            <li>Kami menerima semua denominasi rupiah yang sah</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur Pembayaran</h3>\r\n                        <ul>\r\n                            <li>Pembayaran harus dilakukan dengan uang fisik</li>\r\n                            <li>Kasir berhak menolak uang yang rusak atau tidak sah</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Kembalian</h3>\r\n                        <ul>\r\n                            <li>Kembalian akan diberikan sesuai dengan kelebihan pembayaran</li>\r\n                            <li>Segera periksa kembalian sebelum meninggalkan loket</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      },
+                      {
+                          "id": 2,
+                          "code": "EWALLET",
+                          "name": "E-Wallet",
+                          "description": "Pembayaran menggunakan dompet digital",
+                          "sortOrder": 2,
+                          "paymentMethods": [
+                              {
+                                  "id": 6,
+                                  "code": "GOPAY",
+                                  "name": "GoPay",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/gopay.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 6,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 11,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran GoPay</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Buka aplikasi Gojek</li>\r\n                            <li>Pilih menu Bayar</li>\r\n                            <li>Pilih Scan QR</li>\r\n                            <li>Arahkan kamera ke QR Code yang ditampilkan</li>\r\n                            <li>Periksa jumlah pembayaran</li>\r\n                            <li>Konfirmasi pembayaran</li>\r\n                            <li>Simpan bukti pembayaran</li>\r\n                        </ol>\r\n                        <div class='note' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Catatan:</strong>\r\n                            <ul>\r\n                                <li>Pastikan saldo GoPay mencukupi</li>\r\n                                <li>QR Code berlaku 24 jam</li>\r\n                                <li>Transaksi real-time</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 12,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran GoPay</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Pembayaran menggunakan GoPay tersedia 24 jam</li>\r\n                            <li>Akun GoPay harus terverifikasi</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur</h3>\r\n                        <ul>\r\n                            <li>Pembayaran diproses melalui QR Code</li>\r\n                            <li>Transaksi tidak dapat dibatalkan setelah dikonfirmasi</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Batasan</h3>\r\n                        <ul>\r\n                            <li>Maksimal transaksi: Rp 2.000.000</li>\r\n                            <li>Minimal transaksi: Rp 1.000</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 7,
+                                  "code": "OVO",
+                                  "name": "OVO",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/ovo.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 7,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 13,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran OVO</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Buka aplikasi OVO</li>\r\n                            <li>Pilih menu Scan</li>\r\n                            <li>Arahkan kamera ke QR Code yang ditampilkan</li>\r\n                            <li>Periksa jumlah pembayaran</li>\r\n                            <li>Konfirmasi pembayaran</li>\r\n                            <li>Simpan bukti pembayaran</li>\r\n                        </ol>\r\n                        <div class='note' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Catatan:</strong>\r\n                            <ul>\r\n                                <li>Pastikan saldo OVO mencukupi</li>\r\n                                <li>QR Code berlaku 24 jam</li>\r\n                                <li>Transaksi real-time</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 14,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran OVO</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Pembayaran menggunakan OVO tersedia 24 jam</li>\r\n                            <li>Akun OVO harus terverifikasi</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur</h3>\r\n                        <ul>\r\n                            <li>Pembayaran diproses melalui QR Code</li>\r\n                            <li>Transaksi tidak dapat dibatalkan setelah dikonfirmasi</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Batasan</h3>\r\n                        <ul>\r\n                            <li>Maksimal transaksi: Rp 2.000.000</li>\r\n                            <li>Minimal transaksi: Rp 1.000</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 8,
+                                  "code": "DANA",
+                                  "name": "DANA",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/dana.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 8,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 15,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran DANA</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Buka aplikasi DANA</li>\r\n                            <li>Pilih menu Scan</li>\r\n                            <li>Arahkan kamera ke QR Code yang ditampilkan</li>\r\n                            <li>Periksa jumlah pembayaran</li>\r\n                            <li>Konfirmasi pembayaran</li>\r\n                            <li>Simpan bukti pembayaran</li>\r\n                        </ol>\r\n                        <div class='note' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Catatan:</strong>\r\n                            <ul>\r\n                                <li>Pastikan saldo DANA mencukupi</li>\r\n                                <li>QR Code berlaku 24 jam</li>\r\n                                <li>Transaksi real-time</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 16,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran DANA</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Pembayaran menggunakan DANA tersedia 24 jam</li>\r\n                            <li>Akun DANA harus terverifikasi</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur</h3>\r\n                        <ul>\r\n                            <li>Pembayaran diproses melalui QR Code</li>\r\n                            <li>Transaksi tidak dapat dibatalkan setelah dikonfirmasi</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Batasan</h3>\r\n                        <ul>\r\n                            <li>Maksimal transaksi: Rp 2.000.000</li>\r\n                            <li>Minimal transaksi: Rp 1.000</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 9,
+                                  "code": "SHOPEEPAY",
+                                  "name": "ShopeePay",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/shopeepay.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 9,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 17,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran ShopeePay</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Buka aplikasi Shopee</li>\r\n                            <li>Pilih menu ShopeePay</li>\r\n                            <li>Pilih Scan QR</li>\r\n                            <li>Arahkan kamera ke QR Code yang ditampilkan</li>\r\n                            <li>Periksa jumlah pembayaran</li>\r\n                            <li>Konfirmasi pembayaran</li>\r\n                            <li>Simpan bukti pembayaran</li>\r\n                        </ol>\r\n                        <div class='note' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Catatan:</strong>\r\n                            <ul>\r\n                                <li>Pastikan saldo ShopeePay mencukupi</li>\r\n                                <li>QR Code berlaku 24 jam</li>\r\n                                <li>Transaksi real-time</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 18,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran ShopeePay</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Pembayaran menggunakan ShopeePay tersedia 24 jam</li>\r\n                            <li>Akun ShopeePay harus terverifikasi</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur</h3>\r\n                        <ul>\r\n                            <li>Pembayaran diproses melalui QR Code</li>\r\n                            <li>Transaksi tidak dapat dibatalkan setelah dikonfirmasi</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Batasan</h3>\r\n                        <ul>\r\n                            <li>Maksimal transaksi: Rp 2.000.000</li>\r\n                            <li>Minimal transaksi: Rp 1.000</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      },
+                      {
+                          "id": 3,
+                          "code": "CARD",
+                          "name": "Kartu",
+                          "description": "Pembayaran menggunakan kartu debit/kredit",
+                          "sortOrder": 3,
+                          "paymentMethods": [
+                              {
+                                  "id": 3,
+                                  "code": "DEBIT",
+                                  "name": "Kartu Debit",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/debit-card.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 3,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 5,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran Kartu Debit</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Serahkan kartu debit Anda kepada kasir</li>\r\n                            <li>Kasir akan memasukkan kartu ke mesin EDC</li>\r\n                            <li>Masukkan PIN kartu debit Anda</li>\r\n                            <li>Periksa jumlah transaksi pada layar</li>\r\n                            <li>Konfirmasi transaksi</li>\r\n                            <li>Tunggu hingga transaksi selesai dan bukti pembayaran dicetak</li>\r\n                            <li>Simpan bukti pembayaran untuk referensi</li>\r\n                        </ol>\r\n                        <div class='note' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Catatan:</strong>\r\n                            <ul>\r\n                                <li>Pastikan saldo mencukupi sebelum melakukan pembayaran</li>\r\n                                <li>Transaksi akan langsung memotong saldo rekening</li>\r\n                                <li>Jaga kerahasiaan PIN Anda</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 6,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran Kartu Debit</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Kami menerima semua kartu debit dengan logo Visa, Mastercard, atau JCB</li>\r\n                            <li>Kartu harus berstatus aktif dan memiliki saldo yang cukup</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur Pembayaran</h3>\r\n                        <ul>\r\n                            <li>Pembayaran menggunakan kartu debit diproses melalui mesin EDC</li>\r\n                            <li>PIN diperlukan untuk verifikasi transaksi</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Batasan</h3>\r\n                        <ul>\r\n                            <li>Batas transaksi mengikuti kebijakan bank penerbit kartu</li>\r\n                            <li>Beberapa bank mungkin mengenakan biaya transaksi</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 4,
+                                  "code": "CC",
+                                  "name": "Kartu Kredit",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/credit-card.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 4,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 7,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran Kartu Kredit</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Serahkan kartu kredit Anda kepada kasir</li>\r\n                            <li>Kasir akan memasukkan kartu ke mesin EDC</li>\r\n                            <li>Pilih jenis transaksi: debit atau cicilan</li>\r\n                            <li>Masukkan PIN kartu kredit Anda</li>\r\n                            <li>Tanda tangan bukti transaksi jika diminta</li>\r\n                            <li>Tunggu hingga transaksi selesai dan bukti pembayaran dicetak</li>\r\n                            <li>Simpan bukti pembayaran untuk referensi</li>\r\n                        </ol>\r\n                        <div class='note' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Catatan:</strong>\r\n                            <ul>\r\n                                <li>Pastikan limit kartu mencukupi</li>\r\n                                <li>Opsi cicilan tersedia dengan bunga sesuai kebijakan bank</li>\r\n                                <li>Jaga kerahasiaan PIN Anda</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 8,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran Kartu Kredit</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Kami menerima semua kartu kredit dengan logo Visa, Mastercard, atau JCB</li>\r\n                            <li>Kartu harus berstatus aktif dan memiliki limit yang cukup</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur Pembayaran</h3>\r\n                        <ul>\r\n                            <li>Pembayaran menggunakan kartu kredit diproses melalui mesin EDC</li>\r\n                            <li>PIN atau tanda tangan diperlukan untuk verifikasi</li>\r\n                            <li>Opsi cicilan tersedia dengan bunga sesuai kebijakan bank</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Cicilan</h3>\r\n                        <ul>\r\n                            <li>Cicilan tersedia untuk transaksi minimum Rp 500.000</li>\r\n                            <li>Tenor cicilan: 3, 6, 12 bulan</li>\r\n                            <li>Bunga cicilan mengikuti kebijakan bank penerbit kartu</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      },
+                      {
+                          "id": 4,
+                          "code": "TRANSFER",
+                          "name": "Transfer Bank",
+                          "description": "Pembayaran melalui transfer bank",
+                          "sortOrder": 4,
+                          "paymentMethods": [
+                              {
+                                  "id": 5,
+                                  "code": "TRANSFER",
+                                  "name": "Transfer Bank",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/bank-transfer.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 5,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 9,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran Transfer Bank</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Buka aplikasi mobile banking atau kunjungi ATM terdekat</li>\r\n                            <li>Pilih menu transfer</li>\r\n                            <li>Masukkan nomor rekening tujuan: <strong>123-456-7890</strong></li>\r\n                            <li>Masukkan jumlah pembayaran sesuai dengan tagihan</li>\r\n                            <li>Pada berita acara/keterangan, masukkan: <strong>[Order ID] - Nama Anda</strong></li>\r\n                            <li>Konfirmasi transfer</li>\r\n                            <li>Kirim bukti transfer melalui WhatsApp atau email konfirmasi</li>\r\n                        </ol>\r\n                        <div class='bank-details' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Detail Rekening:</strong>\r\n                            <ul>\r\n                                <li><strong>Bank:</strong> BCA</li>\r\n                                <li><strong>No. Rekening:</strong> 123-456-7890</li>\r\n                                <li><strong>Atas Nama:</strong> PT The Green Spa Indonesia</li>\r\n                            </ul>\r\n                        </div>\r\n                        <div class='note' style='margin-top: 15px; padding: 15px; background-color: #fff3cd; border-left: 4px solid #ffcc00;'>\r\n                            <strong>Penting:</strong>\r\n                            <ul>\r\n                                <li>Transfer akan diverifikasi dalam 1-2 jam kerja</li>\r\n                                <li>Pastikan Order ID dicantumkan dengan benar</li>\r\n                                <li>Simpan bukti transfer untuk referensi</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 10,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran Transfer Bank</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Kami menerima transfer dari semua bank di Indonesia</li>\r\n                            <li>Transfer tersedia 24 jam sehari</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur Pembayaran</h3>\r\n                        <ul>\r\n                            <li>Transfer harus dilakukan ke rekening resmi kami</li>\r\n                            <li>Order ID harus dicantumkan dalam berita transfer</li>\r\n                            <li>Bukti transfer wajib dikirimkan untuk verifikasi</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Verifikasi</h3>\r\n                        <ul>\r\n                            <li>Verifikasi transfer dilakukan dalam 1-2 jam kerja</li>\r\n                            <li>Lama proses transfer antar bank mengikuti kebijakan BI-RTGS</li>\r\n                            <li>Pembayaran akan dikonfirmasi melalui WhatsApp/SMS</li>\r\n                        </ul>\r\n\r\n                        <h3>4. Pengembalian Dana</h3>\r\n                        <ul>\r\n                            <li>Pengembalian dana dapat dilakukan jika transfer salah rekening</li>\r\n                            <li>Biaya administrasi ditanggung pengirim</li>\r\n                            <li>Proses pengembalian 3-7 hari kerja</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      },
+                      {
+                          "id": 5,
+                          "code": "QRIS",
+                          "name": "QRIS",
+                          "description": "Pembayaran menggunakan QRIS",
+                          "sortOrder": 5,
+                          "paymentMethods": [
+                              {
+                                  "id": 2,
+                                  "code": "QRIS",
+                                  "name": "QRIS",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/images/payment-methods/qris.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 2,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 3,
+                                          "type": "how_to_pay",
+                                          "content": "<h2>Cara Pembayaran QRIS</h2>\r\n                    <div class='payment-instructions'>\r\n                        <ol>\r\n                            <li>Buka aplikasi e-wallet atau mobile banking yang mendukung QRIS (GoPay, OVO, DANA, ShopeePay, BCA Mobile, dll)</li>\r\n                            <li>Pilih menu scan QR atau scan barcode</li>\r\n                            <li>Arahkan kamera ke QR Code yang ditampilkan</li>\r\n                            <li>Periksa jumlah pembayaran yang muncul</li>\r\n                            <li>Konfirmasi pembayaran pada aplikasi Anda</li>\r\n                            <li>Simpan bukti pembayaran untuk referensi</li>\r\n                        </ol>\r\n                        <div class='note' style='margin-top: 20px; padding: 15px; background-color: #f0f9ff; border-left: 4px solid #0066cc;'>\r\n                            <strong>Catatan:</strong>\r\n                            <ul>\r\n                                <li>Pembayaran akan diproses secara real-time</li>\r\n                                <li>QR Code hanya berlaku untuk 1x penggunaan</li>\r\n                                <li>QR Code akan kadaluarsa dalam 24 jam</li>\r\n                                <li>Pastikan Anda memiliki saldo yang cukup sebelum melakukan pembayaran</li>\r\n                            </ul>\r\n                        </div>\r\n                    </div>",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 4,
+                                          "type": "term",
+                                          "content": "<h2>Syarat dan Ketentuan Pembayaran QRIS</h2>\r\n                    <div class='terms-conditions'>\r\n                        <h3>1. Umum</h3>\r\n                        <ul>\r\n                            <li>Pembayaran menggunakan QRIS tersedia 24 jam sehari</li>\r\n                            <li>Kami menerima pembayaran dari semua penyedia layanan yang mendukung standar QRIS Bank Indonesia</li>\r\n                            <li>QR Code yang diberikan bersifat unik dan hanya dapat digunakan satu kali</li>\r\n                        </ul>\r\n\r\n                        <h3>2. Prosedur Pembayaran</h3>\r\n                        <ul>\r\n                            <li>Pastikan jumlah pembayaran sesuai dengan yang tertera di QR Code</li>\r\n                            <li>Pembayaran tidak dapat dibatalkan setelah dikonfirmasi</li>\r\n                            <li>Bukti pembayaran otomatis tersimpan di sistem kami</li>\r\n                        </ul>\r\n\r\n                        <h3>3. Validasi dan Verifikasi</h3>\r\n                        <ul>\r\n                            <li>Sistem akan melakukan verifikasi otomatis setelah pembayaran diterima</li>\r\n                            <li>Pembayaran yang berhasil akan mendapatkan notifikasi konfirmasi</li>\r\n                            <li>Jika terjadi kesalahan, silakan hubungi customer service kami</li>\r\n                        </ul>\r\n\r\n                        <h3>4. Kebijakan Pengembalian Dana</h3>\r\n                        <ul>\r\n                            <li>Pengembalian dana hanya dapat dilakukan jika pembayaran gagal diproses</li>\r\n                            <li>Proses pengembalian dana membutuhkan waktu 3-7 hari kerja</li>\r\n                            <li>Dana akan dikembalikan ke metode pembayaran asli</li>\r\n                        </ul>\r\n\r\n                        <h3>5. Batasan dan Ketersediaan</h3>\r\n                        <ul>\r\n                            <li>Maksimal transaksi QRIS: Rp 10.000.000</li>\r\n                            <li>Minimal transaksi QRIS: Rp 1.000</li>\r\n                        </ul>\r\n                    </div>",
+                                          "isActive": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }

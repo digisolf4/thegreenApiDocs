@@ -1,0 +1,98 @@
+info:
+  name: Close Session
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/cashier-sessions/:Id/close"
+  params:
+    - name: Id
+      value: "3"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ActualClosingCash\" : 5000000,\r
+
+      \    \"note\" : null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/cashier-sessions/:Id/close"
+      method: POST
+      params:
+        - name: Id
+          value: "3"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \    \"ActualClosingCash\" : 5000000,\r
+
+          \    \"note\" : null\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 06 May 2026 02:08:14 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 9e320ce0-6151-4278-a1d2-fcabaa9549cc
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Sesi kasir berhasil ditutup"
+              },
+              "data": {
+                  "id": 3,
+                  "sessionCode": "CS20260506002",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-06T02:07:30.627109Z",
+                  "closedAt": "2026-05-06T02:08:14.9166946Z",
+                  "openingCash": 5000000,
+                  "expectedClosingCash": 5000000,
+                  "actualClosingCash": 5000000,
+                  "cashDifference": 0,
+                  "status": "closed",
+                  "statusName": "Closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "createdAt": "2026-05-06T02:07:30.627272Z",
+                  "updatedAt": "2026-05-06T02:08:14.9168568Z",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0,
+                  "totalCashReceived": 0,
+                  "totalNonCashReceived": 0
+              }
+          }

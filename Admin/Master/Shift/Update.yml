@@ -1,0 +1,196 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/shifts/:Id"
+  params:
+    - name: Id
+      value: "400"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"code\": \"SHIFT01\",\r
+
+      \  \"name\": \"Shift Pagi\",\r
+
+      \  \"description\": \"Shift kerja pagi untuk operasional\",\r
+
+      \  \"startTime\": \"08:00\",\r
+
+      \  \"endTime\": \"17:00\",\r
+
+      \  \"breakMinutes\": 60\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/shifts/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "4"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"SHIFT01\",\r
+
+          \  \"name\": \"Shift Pagi\",\r
+
+          \  \"description\": \"Shift kerja pagi untuk operasional\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 01:51:15 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 3de987cd-eda5-4bd3-8464-e064325c6a3f
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Shift updated successfully."
+              },
+              "data": {
+                  "id": 4,
+                  "companyId": 1,
+                  "code": "SHIFT01",
+                  "name": "Shift Pagi",
+                  "description": "Shift kerja pagi untuk operasional",
+                  "startTime": "08:00",
+                  "endTime": "17:00",
+                  "breakMinutes": 60,
+                  "employeeCount": 0,
+                  "createdAt": "2026-04-18T01:50:12.9977Z",
+                  "updatedAt": "2026-04-18T01:51:16.2672874Z"
+              }
+          }
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/shifts"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"SHIFT01\",\r
+
+          \  \"name\": \"Shift Pagi\",\r
+
+          \  \"description\": \"Shift kerja pagi untuk operasional\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 01:50:29 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 762897fb-b393-42c9-b618-b9e4210659c5
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "Shift with code 'SHIFT01' already exists in this company."
+              },
+              "data": null
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/shifts/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "400"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"SHIFT01\",\r
+
+          \  \"name\": \"Shift Pagi\",\r
+
+          \  \"description\": \"Shift kerja pagi untuk operasional\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 01:51:30 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 1dcc12b3-86cf-4df5-a9ac-d63f5560e0b9
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Shift with ID '400' not found."
+              },
+              "data": null
+          }

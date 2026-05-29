@@ -1,0 +1,139 @@
+info:
+  name: Store
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/branches"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: "{\r
+
+      \    \"code\": \"BR001\",\r
+
+      \    \"name\": \"Cabang Medan Utama\",\r
+
+      \    \"description\": \"Cabang pusat wilayah Medan\",\r
+
+      \    \"address\": \"Jl. Gatot Subroto No. 123\",\r
+
+      \    \"city\": \"Medan\",\r
+
+      \    \"province\": \"Sumatera Utara\",\r
+
+      \    \"postalCode\": \"20123\",\r
+
+      \    \"phone\": \"0611234567\",\r
+
+      \    \"email\": \"medan@thegreen.com\",\r
+
+      \    \"latitude\": 3.5952,\r
+
+      \    \"longitude\": 98.6722,\r
+
+      \    \"isMainBranch\": true,\r
+
+      \    \"imageUrl\": \"https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778230317-81339c05.jpg\",\r
+
+      \    \"ImageGaleries\" : [\r
+
+      \        \"https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778726488-3b843e90.jpg\",\r
+
+      \        \"https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778726488-d8b9100a.png\"\r
+
+      \    ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/branches"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"BR001\",\r
+
+          \  \"name\": \"Cabang Medan Utama\",\r
+
+          \  \"description\": \"Cabang pusat wilayah Medan\",\r
+
+          \  \"address\": \"Jl. Gatot Subroto No. 123\",\r
+
+          \  \"city\": \"Medan\",\r
+
+          \  \"province\": \"Sumatera Utara\",\r
+
+          \  \"postalCode\": \"20123\",\r
+
+          \  \"phone\": \"0611234567\",\r
+
+          \  \"email\": \"medan@thegreen.com\",\r
+
+          \  \"latitude\": 3.5952,\r
+
+          \  \"longitude\": 98.6722,\r
+
+          \  \"isMainBranch\": true\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 03:58:16 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ac2842df-4d89-4e15-b67a-6a60c5b21084
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Branch created successfully."
+              },
+              "data": {
+                  "id": 9,
+                  "companyId": 1,
+                  "code": "BR001",
+                  "name": "Cabang Medan Utama",
+                  "description": "Cabang pusat wilayah Medan",
+                  "address": "Jl. Gatot Subroto No. 123",
+                  "city": "Medan",
+                  "province": "Sumatera Utara",
+                  "postalCode": "20123",
+                  "phone": "0611234567",
+                  "email": "medan@thegreen.com",
+                  "latitude": 3.5952,
+                  "longitude": 98.6722,
+                  "isMainBranch": true,
+                  "createdAt": "2026-04-17T03:58:16.60657Z",
+                  "updatedAt": "2026-04-17T03:58:16.60657Z"
+              }
+          }

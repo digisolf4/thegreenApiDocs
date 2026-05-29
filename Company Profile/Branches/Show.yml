@@ -1,0 +1,181 @@
+info:
+  name: Show
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/compro/branches/:slug"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: slug
+      value: cambridge
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/compro/branches/grouped-by-province"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 14 May 2026 08:29:39 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: a24648af-8012-43c9-91f1-997bfdb5e402
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "province": "Sumatera Utara",
+                      "branches": [
+                          {
+                              "id": 9,
+                              "code": "BR001",
+                              "name": "Cabang Medan Utama",
+                              "slug": "cabang-medan-utama",
+                              "address": "Jl. Gatot Subroto No. 123",
+                              "description": "Cabang pusat wilayah Medan",
+                              "city": "Medan",
+                              "phone": "0611234567",
+                              "latitude": 3.5952,
+                              "longitude": 98.6722,
+                              "imageUrl": "https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778230317-81339c05.jpg"
+                          },
+                          {
+                              "id": 4,
+                              "code": "MDN-CB",
+                              "name": "Cambridge",
+                              "slug": "cambridge",
+                              "address": "Jl. Cambridge No. 10, Medan Sunggal",
+                              "description": "Cabang di area Cambridge Medan",
+                              "city": "Medan",
+                              "phone": "061-2345678",
+                              "latitude": 3.5678,
+                              "longitude": 98.6812,
+                              "imageUrl": null
+                          },
+                          {
+                              "id": 2,
+                              "code": "MDN-CP",
+                              "name": "Centre Point",
+                              "slug": "centre-point",
+                              "address": "Mall Centre Point Lt. 3, Jl. Jend. A. Yani No. 9, Medan",
+                              "description": "Cabang di pusat perbelanjaan Centre Point",
+                              "city": "Medan",
+                              "phone": "061-7654321",
+                              "latitude": 3.5887,
+                              "longitude": 98.6765,
+                              "imageUrl": null
+                          },
+                          {
+                              "id": 7,
+                              "code": "MDN-DP",
+                              "name": "Deli Park",
+                              "slug": "deli-park",
+                              "address": "Deli Park Mall Lt. 3, Jl. Gatot Subroto No. 28, Medan Petisah",
+                              "description": "Cabang di Deli Park Mall",
+                              "city": "Medan",
+                              "phone": "061-5678901",
+                              "latitude": 3.5689,
+                              "longitude": 98.6734,
+                              "imageUrl": null
+                          },
+                          {
+                              "id": 3,
+                              "code": "MDN-PB",
+                              "name": "Padang Bulan",
+                              "slug": "padang-bulan",
+                              "address": "Jl. Padang Bulan No. 45, Medan Baru",
+                              "description": "Cabang di area Padang Bulan, dekat USU",
+                              "city": "Medan",
+                              "phone": "061-8765432",
+                              "latitude": 3.5749,
+                              "longitude": 98.6589,
+                              "imageUrl": null
+                          },
+                          {
+                              "id": 6,
+                              "code": "MDN-RR",
+                              "name": "Ring Road",
+                              "slug": "ring-road",
+                              "address": "Jl. Ring Road Utara No. 200, Medan Petisah",
+                              "description": "Cabang di kawasan Ring Road Medan",
+                              "city": "Medan",
+                              "phone": "061-4567890",
+                              "latitude": 3.5623,
+                              "longitude": 98.6789,
+                              "imageUrl": null
+                          },
+                          {
+                              "id": 1,
+                              "code": "MDN-SB",
+                              "name": "Setia Budi",
+                              "slug": "setia-budi",
+                              "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                              "description": "Cabang utama di pusat kota Medan",
+                              "city": "Medan",
+                              "phone": "061-1234567",
+                              "latitude": 3.61917918,
+                              "longitude": 98.83051872,
+                              "imageUrl": null
+                          },
+                          {
+                              "id": 8,
+                              "code": "MDN-SP",
+                              "name": "Sun Plaza",
+                              "slug": "sun-plaza",
+                              "address": "Sun Plaza Lt. 4, Jl. KH. Zainul Arifin No. 7, Medan Petisah",
+                              "description": "Cabang di Sun Plaza Medan",
+                              "city": "Medan",
+                              "phone": "061-6789012",
+                              "latitude": 3.5723,
+                              "longitude": 98.6678,
+                              "imageUrl": null
+                          },
+                          {
+                              "id": 5,
+                              "code": "MDN-TP",
+                              "name": "Thamrin Plaza",
+                              "slug": "thamrin-plaza",
+                              "address": "Thamrin Plaza Lt. 4, Jl. Thamrin No. 1, Medan",
+                              "description": "Cabang di pusat perbelanjaan Thamrin Plaza",
+                              "city": "Medan",
+                              "phone": "061-3456789",
+                              "latitude": 3.5834,
+                              "longitude": 98.6712,
+                              "imageUrl": null
+                          }
+                      ]
+                  }
+              ]
+          }

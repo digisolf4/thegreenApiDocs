@@ -1,0 +1,160 @@
+info:
+  name: Index
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/members/service-package-vouchers?Page=1&PageSize=10&Status=Active"
+  params:
+    - name: Status
+      value: Used
+      type: query
+      disabled: true
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Status
+      value: Active
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/members/service-package-vouchers"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 22 Apr 2026 07:06:31 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 5fce50a8-f079-4dc7-b0e7-d99c09521cd8
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/members/service-package-vouchers",
+                      "total": 1,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 2,
+                          "name": "10 Body Mask Voucher",
+                          "description": "Voucher untuk sepuluh sesi Body Mask 45 menit. Masker tubuh untuk nutrisi dan kelembaban kulit.",
+                          "serviceName": "Body Mask",
+                          "validFrom": "2026-04-22T04:27:28.594259Z",
+                          "validTo": "2026-07-21T04:27:27.863238Z",
+                          "totalSession": 10,
+                          "usedSession": 0,
+                          "packageVouchers": [
+                              {
+                                  "guid": "f1ae2d73-edbe-47c2-ad30-74c0b08cbd2f",
+                                  "voucherCode": "PKGNNBCS",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "d138e963-a2b9-4e16-b607-41db2d152c2e",
+                                  "voucherCode": "PKGCCOAR",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "179a6255-fbfd-48c3-a4d8-80066de55453",
+                                  "voucherCode": "PKGSSSPT",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "70171845-4bdf-43c0-bce3-3c9eb4dbd1e4",
+                                  "voucherCode": "PKGRYSYK",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "8ba3a942-551c-40d6-b847-edc349445e49",
+                                  "voucherCode": "PKGVISPS",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "f35e4a57-14af-47a1-81b5-83e6f05e9de7",
+                                  "voucherCode": "PKGMAQYR",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "ae026318-e948-4146-be63-e4d3147c779d",
+                                  "voucherCode": "PKGSCGIA",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "1f292429-7a9b-4738-a2fe-f366d364ae22",
+                                  "voucherCode": "PKGGPBKY",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "dee9dcf4-d8af-4189-8663-41b19aa06c3b",
+                                  "voucherCode": "PKGBTTVL",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "f0eccb15-8bf4-4157-89fe-681a135515ad",
+                                  "voucherCode": "PKGAURSR",
+                                  "status": "Active",
+                                  "usedAt": null
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }
+
+docs: |-
+  ``` csharp
+  namespace TheGreenApi.Models.Enums
+  {
+     public static class VoucherStatusEnum
+     {
+        public const string Pending = "Pending";
+        public const string Active = "Active";
+        public const string Used = "Used";
+        public const string Expired = "Expired";
+        public const string Cancelled = "Cancelled";
+     }
+  }
+
+   ```

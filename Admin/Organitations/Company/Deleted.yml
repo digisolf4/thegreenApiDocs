@@ -1,0 +1,62 @@
+info:
+  name: Deleted
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/companies/:Id"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Id
+      value: "3"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/companies/:Id"
+      method: DELETE
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Id
+          value: "3"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 16 Apr 2026 07:06:05 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 8c19b006-951a-4531-b7d1-bfd4dfd6863e
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Company deleted successfully."
+              },
+              "data": null
+          }

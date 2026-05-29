@@ -1,0 +1,128 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/departments/:Id"
+  params:
+    - name: Id
+      value: "6"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"code\": \"DEP001\",\r
+
+      \  \"name\": \"Human Resources\",\r
+
+      \  \"description\": \"Mengelola karyawan dan administrasi SDM\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/departments/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "6"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"DEP001\",\r
+
+          \  \"name\": \"Human Resources\",\r
+
+          \  \"description\": \"Mengelola karyawan dan administrasi SDM\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:37:56 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: d957d7c6-f9c8-4c86-adae-448fd1f177e1
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Department updated successfully."
+              },
+              "data": {
+                  "id": 6,
+                  "companyId": 1,
+                  "code": "DEP001",
+                  "name": "Human Resources",
+                  "description": "Mengelola karyawan dan administrasi SDM",
+                  "createdAt": "2026-04-17T07:36:55.347288Z",
+                  "updatedAt": "2026-04-17T07:37:57.7156799Z"
+              }
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/departments/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "60"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"DEP001\",\r
+
+          \  \"name\": \"Human Resources\",\r
+
+          \  \"description\": \"Mengelola karyawan dan administrasi SDM\"\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:38:16 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: a4d6adec-3e9c-49e0-a4cd-1b56a9b2fed0
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Department with ID '60' not found."
+              },
+              "data": null
+          }

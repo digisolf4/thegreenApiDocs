@@ -1,0 +1,106 @@
+info:
+  name: Start
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/tablet/sessions/start-by-code"
+  headers:
+    - name: X-Device-Token
+      value: "{{deviceToken}}"
+  body:
+    type: json
+    data: |-
+      {
+          "SessionCode" : "SES/202605/0061",
+          "bodyPreferences": [
+               "{\"areas\": [\"Shoulder\", \"Back\"], \"intensity\": \"Medium\"}"
+          ],
+         "note" : null
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/tablet/sessions/start-by-code"
+      method: POST
+      headers:
+        - name: X-Device-Token
+          value: MDN-SB-Room1-1-71908DA4
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SessionCode\" : \"SES/202604/0001\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 28 Apr 2026 07:16:09 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 1f7fe192-a085-4d34-b9b7-07dedafb7cc2
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Sesi berhasil dimulai"
+              },
+              "data": {
+                  "id": 1,
+                  "sessionCode": "SES/202604/0001",
+                  "saleId": 2,
+                  "saleCode": "SO/202604/0001-28114158",
+                  "saleItemId": 2,
+                  "voucherId": null,
+                  "voucherCode": null,
+                  "memberId": 4,
+                  "memberName": "Alex",
+                  "memberPhone": "85277532508",
+                  "therapistId": 1,
+                  "therapistName": "Rahmat Hidayat",
+                  "therapistCode": "EMP-001",
+                  "serviceVariantId": 1,
+                  "serviceVariantName": "Standard",
+                  "serviceName": "Balinese Massage Standard",
+                  "serviceDuration": 60,
+                  "servicePrice": 150000,
+                  "roomId": 1,
+                  "roomName": "Room 1",
+                  "bodyPreferences": [],
+                  "sessionDate": "2026-04-28",
+                  "scheduledTime": "13:48:31.1288070",
+                  "startTime": "2026-04-28T07:16:10.2390685Z",
+                  "endTime": null,
+                  "durationActual": null,
+                  "status": "inProgress",
+                  "statusName": "InProgress",
+                  "rating": null,
+                  "ratingComment": null,
+                  "ratingAt": null,
+                  "commissionAmount": null,
+                  "commissionRate": null,
+                  "commissionBonus": 0,
+                  "commissionIsPaid": false,
+                  "notes": "Redeemed from voucher: PKGZYRRL",
+                  "createdAt": "2026-04-28T06:48:31.23182Z"
+              }
+          }

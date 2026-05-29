@@ -1,0 +1,102 @@
+info:
+  name: Deleted
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/employee-one-time-shifts/:Id"
+  params:
+    - name: Id
+      value: "8"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/employee-one-time-shifts"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"employeeId\": 10,\r
+
+          \  \"date\": \"2026-04-20\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 08:52:49 GMT
+        - name: Server
+          value: Kestrel
+        - name: Cache-Control
+          value: no-cache,no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Employee with ID '10' not found."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/employee-one-time-shifts/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "8"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 08:54:45 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 6460f584-6510-4b83-98c1-96f9ae42e04a
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Employee one-time shift deleted successfully."
+              },
+              "data": null
+          }

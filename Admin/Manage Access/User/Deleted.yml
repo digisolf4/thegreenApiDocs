@@ -1,0 +1,100 @@
+info:
+  name: Deleted
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/users/:Id"
+  params:
+    - name: Id
+      value: "12"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/users/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "12"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 03:03:44 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c668faec-7bb1-4afe-b26a-46d27662f920
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "User deleted successfully."
+              },
+              "data": null
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/users/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "12"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 03:04:10 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 668717ec-aa3a-4611-a6a2-dea11e823372
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "User with ID '12' not found."
+              },
+              "data": null
+          }
+
+docs: |-
+  ``` csharp
+  public enum UserRole
+  {
+      Owner,
+      Admin,
+      Therapist,
+      Member,
+      Office
+  }
+
+   ```

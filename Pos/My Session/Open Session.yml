@@ -1,0 +1,94 @@
+info:
+  name: Open Session
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/cashier-sessions/open"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"BranchId\" : 1,\r
+
+      \    \"OpeningCash\" : 5000000,\r
+
+      \    \"note\" : null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/cashier-sessions/open"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"BranchId\" : 1,\r
+
+          \    \"OpeningCash\" : 5000000,\r
+
+          \    \"note\" : null\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 06 May 2026 02:07:30 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: b25ac118-4573-4e0c-87cd-727995fddce6
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Sesi kasir berhasil dibuka"
+              },
+              "data": {
+                  "id": 3,
+                  "sessionCode": "CS20260506002",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-06T02:07:30.6271098Z",
+                  "closedAt": null,
+                  "openingCash": 5000000,
+                  "expectedClosingCash": 5000000,
+                  "actualClosingCash": null,
+                  "cashDifference": null,
+                  "status": "open",
+                  "statusName": "Open",
+                  "notes": null,
+                  "closedByUserId": null,
+                  "closedByUserName": null,
+                  "createdAt": "2026-05-06T02:07:30.6272724Z",
+                  "updatedAt": "2026-05-06T02:07:30.6272724Z",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0,
+                  "totalCashReceived": 0,
+                  "totalNonCashReceived": 0
+              }
+          }

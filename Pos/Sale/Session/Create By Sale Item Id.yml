@@ -1,0 +1,131 @@
+info:
+  name: Create By Sale Item Id
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/pos/sessions/create-from-sale-item"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: "{\r
+
+      \    \"SaleItemId\" : 16,\r
+
+      \    \"TherapistId\" : 1,\r
+
+      \    \"RoomId\" : 1,\r
+
+      \    \"Notes\" : null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/sessions/create-from-sale-item"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: PaymentStatus
+          value: "1"
+          type: query
+          disabled: true
+        - name: BookingStatus
+          value: Scheduled
+          type: query
+          disabled: true
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleItemId\" : 16,\r
+
+          \    \"TherapistId\" : 1,\r
+
+          \    \"RoomId\" : 1,\r
+
+          \    \"Notes\" : null\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: :status
+          value: "201"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Mon, 27 Apr 2026 08:07:54 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: 82f50d91-15dd-4467-bde4-716b7c529b0f
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Sesi berhasil dibuat dari sale item"
+              },
+              "data": {
+                  "id": 15,
+                  "sessionCode": "SES/202604/0004",
+                  "saleId": 16,
+                  "saleCode": "SO/202604/4942-27090220",
+                  "saleItemId": 16,
+                  "voucherId": null,
+                  "voucherCode": null,
+                  "memberId": null,
+                  "memberName": "Walk-in",
+                  "memberPhone": null,
+                  "therapistId": 1,
+                  "therapistName": "Rahmat Hidayat",
+                  "therapistCode": "EMP-001",
+                  "serviceVariantId": 1,
+                  "serviceVariantName": "Standard",
+                  "serviceName": "Standard",
+                  "serviceDuration": 60,
+                  "servicePrice": 150000,
+                  "roomId": 1,
+                  "roomName": "Room 1",
+                  "bodyPreferences": [],
+                  "sessionDate": "2026-04-27",
+                  "scheduledTime": "08:07:54.2314487",
+                  "startTime": null,
+                  "endTime": null,
+                  "durationActual": null,
+                  "status": "pending",
+                  "statusName": "Pending",
+                  "rating": null,
+                  "ratingComment": null,
+                  "ratingAt": null,
+                  "commissionAmount": null,
+                  "commissionRate": null,
+                  "commissionBonus": 0,
+                  "commissionIsPaid": false,
+                  "notes": null,
+                  "createdAt": "2026-04-27T08:07:54.3899966Z"
+              }
+          }

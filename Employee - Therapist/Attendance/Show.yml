@@ -1,0 +1,82 @@
+info:
+  name: Show
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/employee/attendances/today"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/employee/attendances/today"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 23 Apr 2026 08:03:28 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 0eb70a51-cafb-4ebb-8059-406adfc78f3b
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 2,
+                  "companyId": 1,
+                  "employeeId": 2,
+                  "shiftId": 1,
+                  "attendanceDate": "2026-04-23",
+                  "scheduledStartTime": "08:00:00",
+                  "scheduledEndTime": "16:00:00",
+                  "clockInTime": "2026-04-23T08:00:22.402802Z",
+                  "clockOutTime": null,
+                  "clockInMethod": 1,
+                  "clockOutMethod": null,
+                  "clockInLatitude": -6.2,
+                  "clockInLongitude": 106.816666,
+                  "clockOutLatitude": null,
+                  "clockOutLongitude": null,
+                  "clockInDevice": "iPhone 13 - Safari",
+                  "clockOutDevice": null,
+                  "clockInIpAddress": "192.168.1.1",
+                  "clockOutIpAddress": null,
+                  "clockInPhotoUrl": null,
+                  "clockOutPhotoUrl": null,
+                  "totalWorkMinutes": null,
+                  "totalBreakMinutes": null,
+                  "overtimeMinutes": null,
+                  "lateMinutes": 0,
+                  "earlyDepartureMinutes": null,
+                  "status": "present",
+                  "isManuallyEdited": false,
+                  "notes": null,
+                  "remarks": null,
+                  "createdAt": "2026-04-23T08:00:22.403673Z",
+                  "updatedAt": "2026-04-23T08:00:22.403673Z",
+                  "deletedAt": null
+              }
+          }

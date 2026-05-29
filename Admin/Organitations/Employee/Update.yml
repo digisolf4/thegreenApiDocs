@@ -1,0 +1,166 @@
+info:
+  name: Update
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/employees/:Id"
+  params:
+    - name: Id
+      value: "9"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"departmentId\": 1,\r
+
+      \  \"positionId\": 2,\r
+
+      \  \"employeeCode\": \"EMP001\",\r
+
+      \  \"fullName\": \"Budi Santoso update\",\r
+
+      \  \"nickname\": \"Budi\",\r
+
+      \  \"gender\": 1,\r
+
+      \  \"dateOfBirth\": \"1995-08-15\",\r
+
+      \  \"phone\": \"081234567890\",\r
+
+      \  \"email\": \"budi.santoso@example.com\",\r
+
+      \  \"address\": \"Jl. Merdeka No. 123, Medan\",\r
+
+      \  \"hireDate\": \"2023-01-10\",\r
+
+      \  \"employmentStatus\": 1,\r
+
+      \  \"bankAccountNumber\": \"1234567890\",\r
+
+      \  \"bankName\": \"BCA\",\r
+
+      \  \"emergencyContactName\": \"Siti Santoso\",\r
+
+      \  \"emergencyContactPhone\": \"081298765432\",\r
+
+      \  \"emergencyContactRelationship\": \"Istri\",\r
+
+      \  \"photoUrl\": \"https://example.com/photos/budi.jpg\",\r
+
+      \  \"notes\": \"Karyawan teladan\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/employees/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "9"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"departmentId\": 1,\r
+
+          \  \"positionId\": 2,\r
+
+          \  \"employeeCode\": \"EMP001\",\r
+
+          \  \"fullName\": \"Budi Santoso update\",\r
+
+          \  \"nickname\": \"Budi\",\r
+
+          \  \"gender\": 1,\r
+
+          \  \"dateOfBirth\": \"1995-08-15\",\r
+
+          \  \"phone\": \"081234567890\",\r
+
+          \  \"email\": \"budi.santoso@example.com\",\r
+
+          \  \"address\": \"Jl. Merdeka No. 123, Medan\",\r
+
+          \  \"hireDate\": \"2023-01-10\",\r
+
+          \  \"employmentStatus\": 1,\r
+
+          \  \"bankAccountNumber\": \"1234567890\",\r
+
+          \  \"bankName\": \"BCA\",\r
+
+          \  \"emergencyContactName\": \"Siti Santoso\",\r
+
+          \  \"emergencyContactPhone\": \"081298765432\",\r
+
+          \  \"emergencyContactRelationship\": \"Istri\",\r
+
+          \  \"photoUrl\": \"https://example.com/photos/budi.jpg\",\r
+
+          \  \"notes\": \"Karyawan teladan\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:49:35 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 94863764-d40c-499f-8685-f49e3961cc7a
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Employee updated successfully."
+              },
+              "data": {
+                  "id": 9,
+                  "companyId": 1,
+                  "departmentId": 1,
+                  "positionId": 2,
+                  "employeeCode": "EMP001",
+                  "fullName": "Budi Santoso update",
+                  "nickname": "Budi",
+                  "gender": 1,
+                  "dateOfBirth": "1995-08-15",
+                  "phone": "081234567890",
+                  "email": "budi.santoso@example.com",
+                  "address": "Jl. Merdeka No. 123, Medan",
+                  "hireDate": "2023-01-10",
+                  "employmentStatus": 1,
+                  "bankAccountNumber": "1234567890",
+                  "bankName": "BCA",
+                  "emergencyContactName": "Siti Santoso",
+                  "emergencyContactPhone": "081298765432",
+                  "emergencyContactRelationship": "Istri",
+                  "photoUrl": "https://example.com/photos/budi.jpg",
+                  "notes": "Karyawan teladan",
+                  "createdAt": "2026-04-17T04:48:44.412314Z",
+                  "updatedAt": "2026-04-17T04:49:35.4647463Z"
+              }
+          }
+
+docs: StartFragment   /// Filter by employment status (0 = Active, 1 = On Leave, 2 = Terminated)EndFragment

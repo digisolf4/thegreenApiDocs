@@ -1,0 +1,174 @@
+info:
+  name: Store
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{endpoint}}/employee/attendances"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"qrToken\": \"H4BE3QR0DJJ6P9UM\", // di ambil dari admin Attendance QrCode\r
+
+      \  \"clockInMethod\": 1,\r
+
+      \  \"clockInLatitude\": -6.200000,\r
+
+      \  \"clockInLongitude\": 106.816666,\r
+
+      \  \"clockInDevice\": \"iPhone 13 - Safari\",\r
+
+      \  \"clockInIpAddress\": \"192.168.1.1\",\r
+
+      \  \"clockInPhotoUrl\": null,\r
+
+      \  \"notes\": null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "400"
+    request:
+      url: "{{endpoint}}/employee/attendances"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"qrToken\": \"OY2POQ0YLV87F662\",\r
+
+          \  \"clockInMethod\": 1,\r
+
+          \  \"clockInLatitude\": -6.200000,\r
+
+          \  \"clockInLongitude\": 106.816666,\r
+
+          \  \"clockInDevice\": \"iPhone 13 - Safari\",\r
+
+          \  \"clockInIpAddress\": \"192.168.1.1\",\r
+
+          \  \"clockInPhotoUrl\": null,\r
+
+          \  \"notes\": null\r
+
+          }"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 23 Apr 2026 07:59:01 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 44bd4716-035a-41e8-99fe-edd57b24a5bf
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40000,
+                  "message": "You have already clocked out today"
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/employee/attendances"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"qrToken\": \"OY2POQ0YLV87F662\", // di ambil dari admin Attendance QrCode\r
+
+          \  \"clockInMethod\": 1,\r
+
+          \  \"clockInLatitude\": -6.200000,\r
+
+          \  \"clockInLongitude\": 106.816666,\r
+
+          \  \"clockInDevice\": \"iPhone 13 - Safari\",\r
+
+          \  \"clockInIpAddress\": \"192.168.1.1\",\r
+
+          \  \"clockInPhotoUrl\": null,\r
+
+          \  \"notes\": null\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 23 Apr 2026 08:00:22 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c7ea6bc4-9af1-48a8-9084-08974b280e52
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Attendance submitted successfully"
+              },
+              "data": {
+                  "id": 2,
+                  "companyId": 1,
+                  "employeeId": 2,
+                  "shiftId": 1,
+                  "attendanceDate": "2026-04-23",
+                  "scheduledStartTime": "08:00:00",
+                  "scheduledEndTime": "16:00:00",
+                  "clockInTime": "2026-04-23T08:00:22.4028024Z",
+                  "clockOutTime": null,
+                  "clockInMethod": 1,
+                  "clockOutMethod": null,
+                  "clockInLatitude": -6.2,
+                  "clockInLongitude": 106.816666,
+                  "clockOutLatitude": null,
+                  "clockOutLongitude": null,
+                  "clockInDevice": "iPhone 13 - Safari",
+                  "clockOutDevice": null,
+                  "clockInIpAddress": "192.168.1.1",
+                  "clockOutIpAddress": null,
+                  "clockInPhotoUrl": null,
+                  "clockOutPhotoUrl": null,
+                  "totalWorkMinutes": null,
+                  "totalBreakMinutes": null,
+                  "overtimeMinutes": null,
+                  "lateMinutes": 0,
+                  "earlyDepartureMinutes": null,
+                  "status": "present",
+                  "isManuallyEdited": false,
+                  "notes": null,
+                  "remarks": null,
+                  "createdAt": "2026-04-23T08:00:22.4036738Z",
+                  "updatedAt": "2026-04-23T08:00:22.4036738Z",
+                  "deletedAt": null
+              }
+          }

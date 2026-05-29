@@ -1,0 +1,6 @@
+name: Localhost
+variables:
+  - name: endpoint
+    value: http://localhost:5100/api
+  - secret: true
+    name: accessToken

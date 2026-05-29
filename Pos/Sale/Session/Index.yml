@@ -1,0 +1,506 @@
+info:
+  name: Index
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{endpoint}}/pos/sessions?branchId=1&Page=1&PageSize=10&SortColumn=createdat&SortDirection=desc"
+  params:
+    - name: branchId
+      value: "1"
+      type: query
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+      disabled: true
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/sessions?branchId=1&Page=1&PageSize=10&SortColumn=createdat&SortDirection=desc"
+      method: GET
+      params:
+        - name: branchId
+          value: "1"
+          type: query
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: SortColumn
+          value: createdat
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 21 May 2026 09:41:33 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 16d43bf8-40d4-47cb-b1ef-12c0be6a934b
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 6,
+                      "currentPage": 1,
+                      "path": "http://localhost:5100/api/pos/sessions",
+                      "total": 54,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 65,
+                          "sessionCode": "SES/202605/0062",
+                          "saleId": 260,
+                          "saleCode": "SO/202605/0921-20100610",
+                          "saleItemId": 253,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 34,
+                          "memberName": "ALFRED GERALDO",
+                          "memberPhone": null,
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-21",
+                          "scheduledTime": "04:48:32.2171170",
+                          "startTime": "2026-05-21T04:49:10.284477Z",
+                          "endTime": "2026-05-21T04:49:25.285983Z",
+                          "durationActual": 0,
+                          "status": "completed",
+                          "statusName": "Completed",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": 37500,
+                          "commissionRate": 25,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-21T04:48:32.225782Z"
+                      },
+                      {
+                          "id": 23,
+                          "sessionCode": "SES/202605/0020",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "pending",
+                          "statusName": "Pending",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T03:30:34.328124Z"
+                      },
+                      {
+                          "id": 18,
+                          "sessionCode": "SES/202605/0015",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "pending",
+                          "statusName": "Pending",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T03:06:43.269749Z"
+                      },
+                      {
+                          "id": 19,
+                          "sessionCode": "SES/202605/0016",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "pending",
+                          "statusName": "Pending",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T03:12:11.795615Z"
+                      },
+                      {
+                          "id": 20,
+                          "sessionCode": "SES/202605/0017",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "pending",
+                          "statusName": "Pending",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T03:14:50.584762Z"
+                      },
+                      {
+                          "id": 21,
+                          "sessionCode": "SES/202605/0018",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "pending",
+                          "statusName": "Pending",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T03:21:13.199278Z"
+                      },
+                      {
+                          "id": 22,
+                          "sessionCode": "SES/202605/0019",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "pending",
+                          "statusName": "Pending",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T03:22:10.374684Z"
+                      },
+                      {
+                          "id": 17,
+                          "sessionCode": "SES/202605/0014",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "pending",
+                          "statusName": "Pending",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T03:03:31.187938Z"
+                      },
+                      {
+                          "id": 37,
+                          "sessionCode": "SES/202605/0034",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 1,
+                          "therapistName": "Rahmat Hidayat",
+                          "therapistCode": "EMP-001",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "claimed",
+                          "statusName": "Claimed",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T09:43:02.907803Z"
+                      },
+                      {
+                          "id": 24,
+                          "sessionCode": "SES/202605/0021",
+                          "saleId": 114,
+                          "saleCode": "SO/202605/0921-12030041",
+                          "saleItemId": 92,
+                          "voucherId": null,
+                          "voucherCode": null,
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": 5,
+                          "therapistName": "Linda Kusuma",
+                          "therapistCode": "EMP-005",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Standard",
+                          "serviceDuration": 60,
+                          "servicePrice": 150000,
+                          "roomId": 1,
+                          "roomName": "Room 1",
+                          "bodyPreferences": [],
+                          "sessionDate": "2026-05-20",
+                          "scheduledTime": "08:00:00",
+                          "startTime": null,
+                          "endTime": null,
+                          "durationActual": null,
+                          "status": "pending",
+                          "statusName": "Pending",
+                          "rating": null,
+                          "ratingComment": null,
+                          "ratingAt": null,
+                          "commissionAmount": null,
+                          "commissionRate": null,
+                          "commissionBonus": 0,
+                          "commissionIsPaid": false,
+                          "notes": null,
+                          "totalVisited": 0,
+                          "lastVisited": [],
+                          "createdAt": "2026-05-12T03:50:31.616178Z"
+                      }
+                  ]
+              }
+          }

@@ -1,0 +1,449 @@
+info:
+  name: Index
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{endpoint}}/compro/bookings"
+  body:
+    type: json
+    data: |-
+      {
+        "meta": {
+          "success": true,
+          "code": 20000,
+          "message": "Request success"
+        },
+        "data": null
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/compro/bookings"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 25 May 2026 06:32:54 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: f7ad0479-e3fd-4fa0-8b03-1a174fa76286
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 2,
+                      "currentPage": 1,
+                      "path": "http://localhost:5100/api/compro/bookings",
+                      "total": 12,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 30,
+                          "guid": "fa549638-9b1a-4dfc-bf42-b4ea196bd6f8",
+                          "code": "BK/202605/0030",
+                          "date": "2026-06-30",
+                          "startTime": "08:00",
+                          "endTime": "09:00",
+                          "status": "Completed",
+                          "totalAmount": 150000,
+                          "isPaid": true,
+                          "branch": {
+                              "id": 1,
+                              "name": "Setia Budi",
+                              "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                              "phone": "061-1234567"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 253,
+                                  "personName": "Balinese Massage 60 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 60 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 150000
+                              }
+                          ],
+                          "createdAt": "2026-05-20T03:06:10.484525Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 29,
+                          "guid": "a98f7aba-aba6-4857-9339-1f4163b7f7b2",
+                          "code": "BK/202605/0029",
+                          "date": "2026-06-30",
+                          "startTime": "08:00",
+                          "endTime": "09:00",
+                          "status": "Pending",
+                          "totalAmount": 150000,
+                          "isPaid": false,
+                          "branch": {
+                              "id": 1,
+                              "name": "Setia Budi",
+                              "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                              "phone": "061-1234567"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 252,
+                                  "personName": "Balinese Massage 60 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 60 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 150000
+                              }
+                          ],
+                          "createdAt": "2026-05-20T02:50:09.237294Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 28,
+                          "guid": "67d9a9f1-35dd-47fe-917b-c7983094166d",
+                          "code": "BK/202605/0028",
+                          "date": "2026-06-30",
+                          "startTime": "08:00",
+                          "endTime": "09:00",
+                          "status": "Pending",
+                          "totalAmount": 150000,
+                          "isPaid": false,
+                          "branch": {
+                              "id": 1,
+                              "name": "Setia Budi",
+                              "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                              "phone": "061-1234567"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 251,
+                                  "personName": "Balinese Massage 60 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 60 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 150000
+                              }
+                          ],
+                          "createdAt": "2026-05-20T02:50:09.237294Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 26,
+                          "guid": "0c0072cf-7e8b-4961-a5bc-9dcc9e19281e",
+                          "code": "BK/202605/0026",
+                          "date": "2026-06-30",
+                          "startTime": "08:00",
+                          "endTime": "09:00",
+                          "status": "Pending",
+                          "totalAmount": 150000,
+                          "isPaid": false,
+                          "branch": {
+                              "id": 1,
+                              "name": "Setia Budi",
+                              "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                              "phone": "061-1234567"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 249,
+                                  "personName": "Balinese Massage 60 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 60 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 150000
+                              }
+                          ],
+                          "createdAt": "2026-05-20T02:36:17.900634Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 27,
+                          "guid": "25ae18ce-6809-43b6-affa-0c4da208d5c2",
+                          "code": "BK/202605/0027",
+                          "date": "2026-06-30",
+                          "startTime": "08:00",
+                          "endTime": "09:00",
+                          "status": "Pending",
+                          "totalAmount": 150000,
+                          "isPaid": false,
+                          "branch": {
+                              "id": 1,
+                              "name": "Setia Budi",
+                              "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                              "phone": "061-1234567"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 249,
+                                  "personName": "Balinese Massage 60 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 60 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 150000
+                              }
+                          ],
+                          "createdAt": "2026-05-20T02:36:17.900634Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 21,
+                          "guid": "b1bb479a-bdba-4d01-8927-66465cfa036d",
+                          "code": "BK/202605/0021",
+                          "date": "2026-06-30",
+                          "startTime": "08:00",
+                          "endTime": "09:00",
+                          "status": "Completed",
+                          "totalAmount": 150000,
+                          "isPaid": true,
+                          "branch": {
+                              "id": 1,
+                              "name": "Setia Budi",
+                              "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                              "phone": "061-1234567"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 243,
+                                  "personName": "Balinese Massage 60 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 60 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 150000
+                              }
+                          ],
+                          "createdAt": "2026-05-18T08:36:14.271458Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 14,
+                          "guid": "093ade4d-2bfe-438a-aa2c-a6a2194a34c2",
+                          "code": "BK/202605/0014",
+                          "date": "2026-05-14",
+                          "startTime": "09:30",
+                          "endTime": "11:00",
+                          "status": "Confirmed",
+                          "totalAmount": 210000,
+                          "isPaid": true,
+                          "branch": {
+                              "id": 2,
+                              "name": "Centre Point",
+                              "address": "Mall Centre Point Lt. 3, Jl. Jend. A. Yani No. 9, Medan",
+                              "phone": "061-7654321"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 212,
+                                  "personName": "Balinese Massage 90 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 90 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 210000
+                              }
+                          ],
+                          "createdAt": "2026-05-13T07:56:23.987464Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 16,
+                          "guid": "6d72d18c-0992-4c48-a89b-d1bd23987b61",
+                          "code": "BK/202605/0016",
+                          "date": "2026-05-13",
+                          "startTime": "14:00",
+                          "endTime": "15:00",
+                          "status": "Confirmed",
+                          "totalAmount": 175000,
+                          "isPaid": true,
+                          "branch": {
+                              "id": 5,
+                              "name": "Thamrin Plaza",
+                              "address": "Thamrin Plaza Lt. 4, Jl. Thamrin No. 1, Medan",
+                              "phone": "061-3456789"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 215,
+                                  "personName": "Swedish Massage 60 min",
+                                  "service": {
+                                      "id": 2,
+                                      "name": "Swedish Massage 60 min",
+                                      "description": "Classic Western massage using long gliding strokes, kneading, friction, tapping, and vibration techniques to relax muscles and improve circulation."
+                                  },
+                                  "price": 175000
+                              }
+                          ],
+                          "createdAt": "2026-05-13T09:46:55.18687Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 15,
+                          "guid": "230c5e76-e7c7-42d8-82df-19f473643668",
+                          "code": "BK/202605/0015",
+                          "date": "2026-05-13",
+                          "startTime": "18:30",
+                          "endTime": "19:30",
+                          "status": "Confirmed",
+                          "totalAmount": 150000,
+                          "isPaid": true,
+                          "branch": {
+                              "id": 5,
+                              "name": "Thamrin Plaza",
+                              "address": "Thamrin Plaza Lt. 4, Jl. Thamrin No. 1, Medan",
+                              "phone": "061-3456789"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 214,
+                                  "personName": "Balinese Massage 60 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 60 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 150000
+                              }
+                          ],
+                          "createdAt": "2026-05-13T08:28:39.54432Z",
+                          "paymentInfo": null
+                      },
+                      {
+                          "id": 13,
+                          "guid": "d752e861-60ed-4187-b860-22e27a9966ad",
+                          "code": "BK/202605/0013",
+                          "date": "2026-05-13",
+                          "startTime": "15:00",
+                          "endTime": "16:00",
+                          "status": "Confirmed",
+                          "totalAmount": 150000,
+                          "isPaid": true,
+                          "branch": {
+                              "id": 5,
+                              "name": "Thamrin Plaza",
+                              "address": "Thamrin Plaza Lt. 4, Jl. Thamrin No. 1, Medan",
+                              "phone": "061-3456789"
+                          },
+                          "member": {
+                              "id": 34,
+                              "code": "MEM-91261429",
+                              "name": "ALFRED GERALDO",
+                              "phone": null,
+                              "email": "geraldoalfred09@gmail.com"
+                          },
+                          "items": [
+                              {
+                                  "id": 211,
+                                  "personName": "Balinese Massage 60 min",
+                                  "service": {
+                                      "id": 1,
+                                      "name": "Balinese Massage 60 min",
+                                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                                  },
+                                  "price": 150000
+                              }
+                          ],
+                          "createdAt": "2026-05-13T07:32:29.164466Z",
+                          "paymentInfo": null
+                      }
+                  ]
+              }
+          }

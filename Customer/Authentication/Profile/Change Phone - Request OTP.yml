@@ -1,0 +1,74 @@
+info:
+  name: Change Phone - Request OTP
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{endpoint}}/customer/profile/change-phone"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "newPhone": "085277532508",
+        "countryCode" : "62"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/profile/change-phone"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: |-
+          {
+            "newPhone": "085277532508",
+            "countryCode" : "62"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 07 May 2026 04:21:10 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c8c243ba-4b5f-47ec-9ecd-662b35d68fac
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Kode OTP telah dikirim ke nomor baru"
+              },
+              "data": null
+          }
+
+docs: Request OTP untuk ganti nomor HP. OTP dikirim ke nomor baru.

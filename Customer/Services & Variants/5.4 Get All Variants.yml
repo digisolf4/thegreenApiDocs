@@ -1,0 +1,543 @@
+info:
+  name: 5.4 Get All Variants
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{endpoint}}/services/variants?branchId=1"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: branchId
+      value: "1"
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 5.4 Get All Variants
+    request:
+      url: "{{base_url}}/services/variants"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 23 Feb 2026 10:03:08 GMT
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Connection
+          value: keep-alive
+        - name: Server
+          value: cloudflare
+        - name: Nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: X-Correlation-ID
+          value: d53cde93-d0c8-4df5-af47-6626c824359b
+        - name: X-Served-By
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: Strict-Transport-Security
+          value: max-age=0; includeSubDomains; preload
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Report-To
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=AX6Y0fUMIUxdHsCHpCs%2B5e00ZtH9jWO3wOYJUgm%2FQTcKffzV1GpQ8mgQSZH5AhrfK3kHyW5LATohnpbgGEWp3wKEK7TkKcSP6Sn%2BdNBMUXY0eodnH2vmgPoTlbL%2BKmtUgnCG0oznAtlB8w%3D%3D"}]}'
+        - name: Content-Encoding
+          value: br
+        - name: CF-RAY
+          value: 9d25e43eaca1561c-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 1,
+                      "serviceId": 1,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Balinese Massage",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 150000,
+                      "fullDisplayName": "Massage > Balinese Massage > 60 menit"
+                  },
+                  {
+                      "id": 2,
+                      "serviceId": 1,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Balinese Massage",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 200000,
+                      "fullDisplayName": "Massage > Balinese Massage > 90 menit"
+                  },
+                  {
+                      "id": 3,
+                      "serviceId": 1,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Balinese Massage",
+                      "label": "Full",
+                      "duration": 120,
+                      "price": 250000,
+                      "fullDisplayName": "Massage > Balinese Massage > 120 menit"
+                  },
+                  {
+                      "id": 4,
+                      "serviceId": 2,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Swedish Massage",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 175000,
+                      "fullDisplayName": "Massage > Swedish Massage > 60 menit"
+                  },
+                  {
+                      "id": 5,
+                      "serviceId": 2,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Swedish Massage",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 225000,
+                      "fullDisplayName": "Massage > Swedish Massage > 90 menit"
+                  },
+                  {
+                      "id": 6,
+                      "serviceId": 2,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Swedish Massage",
+                      "label": "Full",
+                      "duration": 120,
+                      "price": 275000,
+                      "fullDisplayName": "Massage > Swedish Massage > 120 menit"
+                  },
+                  {
+                      "id": 7,
+                      "serviceId": 3,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Aromatherapy Massage",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 180000,
+                      "fullDisplayName": "Massage > Aromatherapy Massage > 60 menit"
+                  },
+                  {
+                      "id": 8,
+                      "serviceId": 3,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Aromatherapy Massage",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 230000,
+                      "fullDisplayName": "Massage > Aromatherapy Massage > 90 menit"
+                  },
+                  {
+                      "id": 9,
+                      "serviceId": 3,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Aromatherapy Massage",
+                      "label": "Full",
+                      "duration": 120,
+                      "price": 280000,
+                      "fullDisplayName": "Massage > Aromatherapy Massage > 120 menit"
+                  },
+                  {
+                      "id": 10,
+                      "serviceId": 4,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Shiatsu Massage",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 200000,
+                      "fullDisplayName": "Massage > Shiatsu Massage > 60 menit"
+                  },
+                  {
+                      "id": 11,
+                      "serviceId": 4,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Shiatsu Massage",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 250000,
+                      "fullDisplayName": "Massage > Shiatsu Massage > 90 menit"
+                  },
+                  {
+                      "id": 12,
+                      "serviceId": 4,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Shiatsu Massage",
+                      "label": "Full",
+                      "duration": 120,
+                      "price": 300000,
+                      "fullDisplayName": "Massage > Shiatsu Massage > 120 menit"
+                  },
+                  {
+                      "id": 13,
+                      "serviceId": 5,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Hot Stone Massage",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 200000,
+                      "fullDisplayName": "Massage > Hot Stone Massage > 60 menit"
+                  },
+                  {
+                      "id": 14,
+                      "serviceId": 5,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "serviceName": "Hot Stone Massage",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 300000,
+                      "fullDisplayName": "Massage > Hot Stone Massage > 90 menit"
+                  },
+                  {
+                      "id": 15,
+                      "serviceId": 6,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "serviceName": "Reflexology",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 125000,
+                      "fullDisplayName": "Therapy > Reflexology > 60 menit"
+                  },
+                  {
+                      "id": 16,
+                      "serviceId": 6,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "serviceName": "Reflexology",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 100000,
+                      "fullDisplayName": "Therapy > Reflexology > 90 menit"
+                  },
+                  {
+                      "id": 17,
+                      "serviceId": 7,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "serviceName": "Deep Tissue Massage",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 200000,
+                      "fullDisplayName": "Therapy > Deep Tissue Massage > 60 menit"
+                  },
+                  {
+                      "id": 18,
+                      "serviceId": 7,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "serviceName": "Deep Tissue Massage",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 275000,
+                      "fullDisplayName": "Therapy > Deep Tissue Massage > 90 menit"
+                  },
+                  {
+                      "id": 19,
+                      "serviceId": 8,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "serviceName": "Sports Massage",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 225000,
+                      "fullDisplayName": "Therapy > Sports Massage > 60 menit"
+                  },
+                  {
+                      "id": 20,
+                      "serviceId": 8,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "serviceName": "Sports Massage",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 300000,
+                      "fullDisplayName": "Therapy > Sports Massage > 90 menit"
+                  },
+                  {
+                      "id": 21,
+                      "serviceId": 9,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "serviceName": "Post Natal Care",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 150000,
+                      "fullDisplayName": "Therapy > Post Natal Care > 60 menit"
+                  },
+                  {
+                      "id": 22,
+                      "serviceId": 9,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "serviceName": "Post Natal Care",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 200000,
+                      "fullDisplayName": "Therapy > Post Natal Care > 90 menit"
+                  },
+                  {
+                      "id": 23,
+                      "serviceId": 10,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "serviceName": "Body Scrub",
+                      "label": "Standard",
+                      "duration": 45,
+                      "price": 125000,
+                      "fullDisplayName": "Body Care > Body Scrub > 45 menit"
+                  },
+                  {
+                      "id": 24,
+                      "serviceId": 10,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "serviceName": "Body Scrub",
+                      "label": "Extended",
+                      "duration": 60,
+                      "price": 150000,
+                      "fullDisplayName": "Body Care > Body Scrub > 60 menit"
+                  },
+                  {
+                      "id": 25,
+                      "serviceId": 11,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "serviceName": "Body Mask",
+                      "label": "Standard",
+                      "duration": 45,
+                      "price": 150000,
+                      "fullDisplayName": "Body Care > Body Mask > 45 menit"
+                  },
+                  {
+                      "id": 26,
+                      "serviceId": 11,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "serviceName": "Body Mask",
+                      "label": "Extended",
+                      "duration": 60,
+                      "price": 175000,
+                      "fullDisplayName": "Body Care > Body Mask > 60 menit"
+                  },
+                  {
+                      "id": 27,
+                      "serviceId": 12,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "serviceName": "Body Wrap",
+                      "label": "Standard",
+                      "duration": 45,
+                      "price": 175000,
+                      "fullDisplayName": "Body Care > Body Wrap > 45 menit"
+                  },
+                  {
+                      "id": 28,
+                      "serviceId": 12,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "serviceName": "Body Wrap",
+                      "label": "Extended",
+                      "duration": 60,
+                      "price": 175000,
+                      "fullDisplayName": "Body Care > Body Wrap > 60 menit"
+                  },
+                  {
+                      "id": 29,
+                      "serviceId": 13,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "serviceName": "Basic Facial",
+                      "label": "Standard",
+                      "duration": 45,
+                      "price": 150000,
+                      "fullDisplayName": "Facial > Basic Facial > 45 menit"
+                  },
+                  {
+                      "id": 30,
+                      "serviceId": 13,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "serviceName": "Basic Facial",
+                      "label": "Extended",
+                      "duration": 60,
+                      "price": 200000,
+                      "fullDisplayName": "Facial > Basic Facial > 60 menit"
+                  },
+                  {
+                      "id": 31,
+                      "serviceId": 14,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "serviceName": "Whitening Facial",
+                      "label": "Standard",
+                      "duration": 45,
+                      "price": 200000,
+                      "fullDisplayName": "Facial > Whitening Facial > 45 menit"
+                  },
+                  {
+                      "id": 32,
+                      "serviceId": 14,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "serviceName": "Whitening Facial",
+                      "label": "Extended",
+                      "duration": 60,
+                      "price": 200000,
+                      "fullDisplayName": "Facial > Whitening Facial > 60 menit"
+                  },
+                  {
+                      "id": 33,
+                      "serviceId": 15,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "serviceName": "Anti-Aging Facial",
+                      "label": "Standard",
+                      "duration": 45,
+                      "price": 250000,
+                      "fullDisplayName": "Facial > Anti-Aging Facial > 45 menit"
+                  },
+                  {
+                      "id": 34,
+                      "serviceId": 15,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "serviceName": "Anti-Aging Facial",
+                      "label": "Extended",
+                      "duration": 60,
+                      "price": 250000,
+                      "fullDisplayName": "Facial > Anti-Aging Facial > 60 menit"
+                  },
+                  {
+                      "id": 35,
+                      "serviceId": 16,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "serviceName": "Paket Relax",
+                      "label": "2 Jam",
+                      "duration": 120,
+                      "price": 250000,
+                      "fullDisplayName": "Paket > Paket Relax > 120 menit"
+                  },
+                  {
+                      "id": 36,
+                      "serviceId": 16,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "serviceName": "Paket Relax",
+                      "label": "2.5 Jam",
+                      "duration": 150,
+                      "price": 300000,
+                      "fullDisplayName": "Paket > Paket Relax > 150 menit"
+                  },
+                  {
+                      "id": 37,
+                      "serviceId": 17,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "serviceName": "Paket Spa",
+                      "label": "2.5 Jam",
+                      "duration": 150,
+                      "price": 350000,
+                      "fullDisplayName": "Paket > Paket Spa > 150 menit"
+                  },
+                  {
+                      "id": 38,
+                      "serviceId": 17,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "serviceName": "Paket Spa",
+                      "label": "3 Jam",
+                      "duration": 180,
+                      "price": 400000,
+                      "fullDisplayName": "Paket > Paket Spa > 180 menit"
+                  },
+                  {
+                      "id": 39,
+                      "serviceId": 18,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "serviceName": "Paket Premium",
+                      "label": "3 Jam",
+                      "duration": 180,
+                      "price": 500000,
+                      "fullDisplayName": "Paket > Paket Premium > 180 menit"
+                  },
+                  {
+                      "id": 40,
+                      "serviceId": 18,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "serviceName": "Paket Premium",
+                      "label": "3.5 Jam",
+                      "duration": 210,
+                      "price": 575000,
+                      "fullDisplayName": "Paket > Paket Premium > 210 menit"
+                  },
+                  {
+                      "id": 41,
+                      "serviceId": 19,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "serviceName": "Paket Couple",
+                      "label": "2 Jam",
+                      "duration": 120,
+                      "price": 500000,
+                      "fullDisplayName": "Paket > Paket Couple > 120 menit"
+                  },
+                  {
+                      "id": 42,
+                      "serviceId": 19,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "serviceName": "Paket Couple",
+                      "label": "2.5 Jam",
+                      "duration": 150,
+                      "price": 600000,
+                      "fullDisplayName": "Paket > Paket Couple > 150 menit"
+                  }
+              ]
+          }
+
+docs: ✅ Langsung pakai.

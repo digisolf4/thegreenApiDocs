@@ -1,0 +1,19 @@
+info:
+  name: Show
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{endpoint}}/compro/bookings/:Guid"
+  params:
+    - name: Guid
+      value: 15c1931e-9d88-4757-86af-40a6b6ca659a
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

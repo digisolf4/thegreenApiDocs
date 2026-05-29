@@ -1,0 +1,102 @@
+info:
+  name: Update
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{endpoint}}/members/:Id"
+  params:
+    - name: Id
+      value: "12"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"name\": \"Budi Santoso Updated\",\r
+
+      \  \"countryCode\" : \"62\",\r
+
+      \  \"phone\": \"81234567899\",\r
+
+      \  \"email\": \"budi.updated@example.com\",\r
+
+      \  \"address\": \"Jl. Sudirman No. 45, Medan\",\r
+
+      \  \"gender\": \"Male\",\r
+
+      \  \"birthDate\": \"1995-08-15\",\r
+
+      \  \"status\": \"Active\",\r
+
+      \  \"notes\": \"Update data pelanggan VIP\",\r
+
+      \  \"IsActive\" : true\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "404"
+    request:
+      url: "{{endpoint}}/members/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "12"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"name\": \"Budi Santoso Updated\",\r
+
+          \  \"phone\": \"81234567899\",\r
+
+          \  \"email\": \"budi.updated@example.com\",\r
+
+          \  \"address\": \"Jl. Sudirman No. 45, Medan\",\r
+
+          \  \"gender\": \"Male\",\r
+
+          \  \"birthDate\": \"1995-08-15\",\r
+
+          \  \"status\": \"Active\",\r
+
+          \  \"notes\": \"Update data pelanggan VIP\",\r
+
+          \  \"IsActive\" : true\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: :status
+          value: "404"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Tue, 28 Apr 2026 04:08:59 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: 7f43c259-1d6d-42f2-8fc7-33d405248d87
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Member with ID '12' not found."
+              },
+              "data": null
+          }

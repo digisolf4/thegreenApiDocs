@@ -1,0 +1,112 @@
+info:
+  name: Status
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/user-has-branches/:Id"
+  params:
+    - name: Id
+      value: "15"
+      type: path
+  body:
+    type: json
+    data: "{\r\n  \"isActive\": false\r\n}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/user-has-branches"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"userId\": 1,\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"isActive\": true\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 03:29:03 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 1186d3f3-7e6a-499e-a783-118cdfee7911
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "User with ID '1' is already associated with branch '1'."
+              },
+              "data": null
+          }
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/user-has-branches"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"userId\": 1,\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"isActive\": true\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 03:29:43 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 879d9aa7-0441-4b82-9d2e-89a0f95a9a64
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "User-branch association created successfully."
+              },
+              "data": {
+                  "id": 15,
+                  "userId": 1,
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "isActive": true,
+                  "createdAt": "2026-04-18T03:29:44.0944467Z",
+                  "updatedAt": "2026-04-18T03:29:44.0944467Z"
+              }
+          }

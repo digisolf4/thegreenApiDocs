@@ -1,0 +1,98 @@
+info:
+  name: Deleted
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/departments/:Id"
+  params:
+    - name: Id
+      value: "6"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/departments/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "60"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"DEP001\",\r
+
+          \  \"name\": \"Human Resources\",\r
+
+          \  \"description\": \"Mengelola karyawan dan administrasi SDM\"\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:38:16 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: a4d6adec-3e9c-49e0-a4cd-1b56a9b2fed0
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Department with ID '60' not found."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/departments/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "6"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:39:39 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 528c3be8-f378-431e-b27e-eece71aab597
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Department deleted successfully."
+              },
+              "data": null
+          }

@@ -1,0 +1,84 @@
+info:
+  name: Show
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/branch-additional-costs/:Id?branchId=1"
+  params:
+    - name: branchId
+      value: "1"
+      type: query
+    - name: Id
+      value: "57"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branch-additional-costs/:Id?branchId=1"
+      method: GET
+      params:
+        - name: branchId
+          value: "1"
+          type: query
+        - name: Id
+          value: "57"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Thu, 28 May 2026 06:24:03 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: 1b511620-af29-4c85-af27-1a50eb4876ee
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": true,
+              "code": 20000,
+              "message": "Request success"
+            },
+            "data": {
+              "id": 57,
+              "branchId": 1,
+              "additionalCostId": 1,
+              "price": 10000.00,
+              "isMandatory": true,
+              "isApplicableToServices": true,
+              "isApplicableToProducts": false,
+              "minimumTransactionAmount": 0.00,
+              "maximumTransactionAmount": null,
+              "isActive": true,
+              "createdAt": "2026-05-28T04:03:43.839778Z",
+              "updatedAt": "2026-05-28T04:03:43.839778Z",
+              "additionalCost": {
+                "id": 1,
+                "code": "SERVICE_FEE",
+                "name": "Service Fee",
+                "description": "Biaya layanan tambahan",
+                "costType": "service_fee",
+                "defaultPrice": 10000.00,
+                "isPercentage": false,
+                "sortOrder": 1,
+                "isActive": true
+              }
+            }
+          }

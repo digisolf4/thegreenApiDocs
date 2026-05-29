@@ -1,0 +1,91 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{endpoint}}/services/variants/:Id"
+  params:
+    - name: Id
+      value: "45"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"label\": \"Regular\",\r
+
+      \  \"duration\": 30,\r
+
+      \  \"price\": 50000,\r
+
+      \  \"sortOrder\": 1\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/services/:Id/variants"
+      method: POST
+      params:
+        - name: Id
+          value: "1"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"label\": \"Regular\",\r
+
+          \  \"duration\": 30,\r
+
+          \  \"price\": 50000,\r
+
+          \  \"sortOrder\": 1\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 04:45:02 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 324da531-9d5a-4f11-a040-6545388211e0
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Variant added successfully."
+              },
+              "data": {
+                  "id": 45,
+                  "serviceId": 1,
+                  "serviceName": "Balinese Massage",
+                  "categoryName": "Massage",
+                  "label": "Regular",
+                  "duration": 30,
+                  "price": 50000,
+                  "sortOrder": 1,
+                  "isActive": true,
+                  "displayName": "Balinese Massage 30 menit"
+              }
+          }

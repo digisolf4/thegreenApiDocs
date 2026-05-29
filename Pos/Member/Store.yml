@@ -1,0 +1,118 @@
+info:
+  name: Store
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{endpoint}}/members"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"name\": \"Budi Santoso\",\r
+
+      \  \"countryCode\": \"62\",\r
+
+      \  \"phone\": \"081234563232\",\r
+
+      \  \"email\": \"budi.santoso1@example.com\",\r
+
+      \  \"address\": \"Jl. Gatot Subroto No. 123, Medan\",\r
+
+      \  \"gender\": \"Male\",\r
+
+      \  \"birthDate\": \"1995-08-15\",\r
+
+      \  \"dateOfBirth\": \"1995-08-15\",\r
+
+      \  \"notes\": \"Pelanggan baru, prefer pijat relaksasi\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/members"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"name\": \"Budi Santoso\",\r
+
+          \  \"countryCode\": \"62\",\r
+
+          \  \"phone\": \"081234563232\",\r
+
+          \  \"email\": \"budi.santoso@example.com\",\r
+
+          \  \"address\": \"Jl. Gatot Subroto No. 123, Medan\",\r
+
+          \  \"gender\": \"Male\",\r
+
+          \  \"birthDate\": \"1995-08-15\",\r
+
+          \  \"dateOfBirth\": \"1995-08-15\",\r
+
+          \  \"notes\": \"Pelanggan baru, prefer pijat relaksasi\"\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: :status
+          value: "201"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Tue, 28 Apr 2026 04:05:23 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: 6f25208b-6a5e-4351-a2c5-577e0a78d741
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Member created successfully."
+              },
+              "data": {
+                  "id": 11,
+                  "code": "MEM-0004",
+                  "name": "Budi Santoso",
+                  "phone": "81234563232",
+                  "email": "budi.santoso@example.com",
+                  "address": "Jl. Gatot Subroto No. 123, Medan",
+                  "gender": "male",
+                  "genderDisplay": "Male",
+                  "birthDate": "1995-08-15",
+                  "joinDate": "2026-04-28",
+                  "status": "active",
+                  "statusDisplay": "Active",
+                  "notes": "Pelanggan baru, prefer pijat relaksasi",
+                  "creditBalance": 0,
+                  "balance": 0,
+                  "totalCredit": 0,
+                  "fullName": "Budi Santoso",
+                  "isActive": true,
+                  "createdAt": "2026-04-28T04:05:23.6954747Z",
+                  "updatedAt": "2026-04-28T04:05:23.6954747Z",
+                  "totalSpent": 0,
+                  "sessions": [],
+                  "creditPurchases": []
+              }
+          }

@@ -1,0 +1,76 @@
+info:
+  name: Upload Profile Image
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/customer/profile/image"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: multipart-form
+    data:
+      - name: image
+        type: file
+        value:
+          - ""
+          - /C:/Users/WIN 11/Pictures/images.jpg
+        description: File gambar (max 2MB, jpg/png)
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/profile/image"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: multipart-form
+        data:
+          - name: image
+            type: file
+            value:
+              - ""
+              - /C:/Users/WIN 11/Pictures/images.jpg
+            description: File gambar (max 2MB, jpg/png)
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 07 May 2026 03:23:42 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ff8db268-573e-4c92-9b42-5e0b2d7dde17
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Foto profil berhasil diupdate"
+              },
+              "data": {
+                  "profileImageUrl": "https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/members/11/profile_1f3ee637.jpg"
+              }
+          }
+
+docs: Upload foto profil. Max 2MB, format jpg/png.

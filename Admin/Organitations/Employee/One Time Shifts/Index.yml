@@ -1,0 +1,114 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/employee-one-time-shifts?EmployeeId=2&Page=1&PageSize=10&Search&SortColumn=createdat&SortDirection=desc"
+  params:
+    - name: EmployeeId
+      value: "2"
+      type: query
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/master/employee-one-time-shifts?EmployeeId=1&Page=1&PageSize=10&Search&SortColumn=createdat&SortDirection=desc"
+      method: GET
+      params:
+        - name: EmployeeId
+          value: "1"
+          type: query
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+        - name: SortColumn
+          value: createdat
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 08:49:15 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: bd0f3570-890f-49c3-8d03-627e2e3ecdcb
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/master/employee-one-time-shifts",
+                      "total": 2,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 8,
+                          "employeeId": 1,
+                          "date": "2026-04-20",
+                          "startTime": "09:00",
+                          "endTime": "12:00",
+                          "breakMinutes": 0,
+                          "createdAt": "2026-04-17T03:49:59.806392Z",
+                          "updatedAt": "2026-04-17T03:49:59.806392Z"
+                      },
+                      {
+                          "id": 9,
+                          "employeeId": 1,
+                          "date": "2026-04-21",
+                          "startTime": "09:00",
+                          "endTime": "12:00",
+                          "breakMinutes": 0,
+                          "createdAt": "2026-04-17T03:49:59.806392Z",
+                          "updatedAt": "2026-04-17T03:49:59.806392Z"
+                      }
+                  ]
+              }
+          }

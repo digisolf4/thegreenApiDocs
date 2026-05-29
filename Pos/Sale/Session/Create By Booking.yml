@@ -1,0 +1,144 @@
+info:
+  name: Create By Booking
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/pos/bookings/create-session"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Search
+      value: ""
+      type: query
+      disabled: true
+    - name: PaymentStatus
+      value: "1"
+      type: query
+      disabled: true
+    - name: BookingStatus
+      value: Scheduled
+      type: query
+      disabled: true
+  body:
+    type: json
+    data: "{\r
+
+      \    \"BookingCode\" : \"BK/202605/0001\",\r
+
+      \    \"TherapistId\" : 1,\r
+
+      \    \"RoomId\" : 1,\r
+
+      \    \"Notes\" : null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/bookings/create-session"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: PaymentStatus
+          value: "1"
+          type: query
+          disabled: true
+        - name: BookingStatus
+          value: Scheduled
+          type: query
+          disabled: true
+      body:
+        type: json
+        data: "{\r
+
+          \    \"BookingCode\" : \"BK/202604/0001\",\r
+
+          \    \"TherapistId\" : 1,\r
+
+          \    \"RoomId\" : 1,\r
+
+          \    \"Notes\" : null\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: :status
+          value: "201"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Sat, 25 Apr 2026 06:59:23 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: a7fc1ede-d35a-4261-b721-1fabfcd6ef7c
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Sesi berhasil dibuat dari booking"
+              },
+              "data": {
+                  "id": 12,
+                  "sessionCode": "SES/202604/0003",
+                  "saleId": 11,
+                  "saleCode": "SO/202604/4942-25110635",
+                  "saleItemId": 11,
+                  "voucherId": null,
+                  "voucherCode": null,
+                  "memberId": 4,
+                  "memberName": "Alex",
+                  "memberPhone": "85277532508",
+                  "therapistId": 1,
+                  "therapistName": "Rahmat Hidayat",
+                  "therapistCode": "EMP-001",
+                  "serviceVariantId": 1,
+                  "serviceVariantName": "Standard",
+                  "serviceName": "Standard",
+                  "serviceDuration": 60,
+                  "servicePrice": 150000,
+                  "roomId": 1,
+                  "roomName": "Room 1",
+                  "bodyPreferences": [],
+                  "sessionDate": "2026-04-30",
+                  "scheduledTime": "08:00:00",
+                  "startTime": null,
+                  "endTime": null,
+                  "durationActual": null,
+                  "status": "pending",
+                  "statusName": "Pending",
+                  "rating": null,
+                  "ratingComment": null,
+                  "ratingAt": null,
+                  "commissionAmount": null,
+                  "commissionRate": null,
+                  "commissionBonus": 0,
+                  "commissionIsPaid": false,
+                  "notes": null,
+                  "createdAt": "2026-04-25T06:59:23.4038676Z"
+              }
+          }

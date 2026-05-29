@@ -1,0 +1,83 @@
+info:
+  name: 9.2 Get My Credit Balance & Summary
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/customer/credit"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 9.2 Get My Credit Balance & Summary
+    request:
+      url: "{{base_url}}/customer/credit"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Thu, 26 Feb 2026 09:46:48 GMT
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Connection
+          value: keep-alive
+        - name: Server
+          value: cloudflare
+        - name: Nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: X-Correlation-ID
+          value: 71bfc7c5-6dd7-4073-8ff2-56f1c3ee1947
+        - name: X-Served-By
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: Strict-Transport-Security
+          value: max-age=0; includeSubDomains; preload
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Report-To
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VprHFQEcD8u%2BWPjo1EUPOSXn2AAbbnui6%2B1r8R67nzh5HAT8TsNNjtrJb7qXAe93LI2ZsAt1OFYCxfpwUyzVXaqdjtdikpL8fXPqOwStMTa3eKykhBHM5LJO3Sf4L0gV%2BkK2pCLksSUTmA%3D%3D"}]}'
+        - name: Content-Encoding
+          value: br
+        - name: CF-RAY
+          value: 9d3e84748ce19c53-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "balance": 0,
+                  "totalTopUp": 0,
+                  "totalUsed": 0,
+                  "totalBonus": 0,
+                  "nearestExpiry": null,
+                  "recentTransactions": []
+              }
+          }
+
+docs: Saldo credit, total top-up, total penggunaan, bonus, dan riwayat transaksi terbaru.

@@ -1,0 +1,142 @@
+info:
+  name: Store
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/users"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"username\": \"admin01\",\r
+
+      \  \"password\": \"securePass123\",\r
+
+      \  \"email\": \"admin@example.com\",\r
+
+      \  \"role\": 1,\r
+
+      \  \"employeeId\": 1\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/users"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"username\": \"admin01\",\r
+
+          \  \"password\": \"securePass123\",\r
+
+          \  \"email\": \"admin@example.com\",\r
+
+          \  \"role\": 1,\r
+
+          \  \"employeeId\": 1\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 02:59:19 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 91d1973d-2c2d-444e-95a6-b9dace7aab69
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "User created successfully."
+              },
+              "data": {
+                  "id": 12,
+                  "username": "admin01",
+                  "email": "admin@example.com",
+                  "role": "admin",
+                  "isActive": true,
+                  "lastLoginAt": null,
+                  "createdAt": "2026-04-18T02:59:19.3423968Z"
+              }
+          }
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/users"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"username\": \"admin01\",\r
+
+          \  \"password\": \"securePass123\",\r
+
+          \  \"email\": \"admin@example.com\",\r
+
+          \  \"role\": 1,\r
+
+          \  \"employeeId\": 1\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 02:59:42 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 15ec6289-71ea-4a8c-a86f-6cb4a0d39520
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "Username 'admin01' already exists."
+              },
+              "data": null
+          }
+
+docs: |-
+  ``` csharp
+  public enum UserRole
+  {
+      Owner,
+      Admin,
+      Therapist,
+      Member,
+      Office,
+      Cashier,
+  }
+
+   ```

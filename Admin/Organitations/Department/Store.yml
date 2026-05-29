@@ -1,0 +1,116 @@
+info:
+  name: Store
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/departments"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"code\": \"DEP001\",\r
+
+      \  \"name\": \"Human Resources\",\r
+
+      \  \"description\": \"Mengelola karyawan dan administrasi SDM\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/departments"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"DEP001\",\r
+
+          \  \"name\": \"Human Resources\",\r
+
+          \  \"description\": \"Mengelola karyawan dan administrasi SDM\"\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:36:55 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ce9ba403-1bd9-4581-80ad-1de944a096fb
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Department created successfully."
+              },
+              "data": {
+                  "id": 6,
+                  "companyId": 1,
+                  "code": "DEP001",
+                  "name": "Human Resources",
+                  "description": "Mengelola karyawan dan administrasi SDM",
+                  "createdAt": "2026-04-17T07:36:55.3472887Z",
+                  "updatedAt": "2026-04-17T07:36:55.3472887Z"
+              }
+          }
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/departments"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"DEP001\",\r
+
+          \  \"name\": \"Human Resources\",\r
+
+          \  \"description\": \"Mengelola karyawan dan administrasi SDM\"\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:37:06 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ff27ab82-bb9c-48d1-b3ff-3406bae1dbeb
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "Department with code 'DEP001' already exists."
+              },
+              "data": null
+          }

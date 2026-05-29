@@ -1,0 +1,7 @@
+info:
+  name: Login By Username Or Email
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

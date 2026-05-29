@@ -1,0 +1,70 @@
+info:
+  name: UnPairing
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/tablet/unpair"
+  headers:
+    - name: X-Device-Token
+      value: "{{deviceToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/tablet/pair"
+      method: POST
+      headers:
+        - name: X-Device-Token
+          value: MDN-SB-Room1-1-71908DA4
+      body:
+        type: json
+        data: "{\r
+
+          \    \"QrToken\" : \"6dd180228fb54498a97d91ff7b9f6423\",\r
+
+          \    \"PairingCode\" : \"PR001\",\r
+
+          \    \"DeviceFingerprint\" : \"android-mdn-sb-room2-48A176287C054632\",\r
+
+          \    \"DeviceName\" : \"Android.01\"\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 29 Apr 2026 06:18:24 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: a15dfd30-47f9-4859-95f4-54852f519899
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Device berhasil dipasangkan."
+              },
+              "data": {
+                  "deviceId": 2,
+                  "deviceToken": "MDN-SB-Room2-2-3920588C",
+                  "deviceName": "Android.01",
+                  "roomId": 2,
+                  "roomName": null
+              }
+          }

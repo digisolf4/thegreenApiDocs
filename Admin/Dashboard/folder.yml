@@ -1,0 +1,11 @@
+info:
+  name: Dashboard
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: This folder contains all endpoints that power the main Dashboard view, providing a comprehensive overview of business performance and operational insights. It includes summary revenue metrics, sales performance trends (with daily, weekly, and monthly breakdowns), top-performing therapists, services, and loyal members, as well as payment method distribution and customer segmentation data. Most endpoints support `startDate` and `endDate` query parameters for flexible date range filtering. These endpoints are intended to feed dashboard widgets such as bar charts, donut charts, and summary cards in the front-end application.
+  type: text/markdown

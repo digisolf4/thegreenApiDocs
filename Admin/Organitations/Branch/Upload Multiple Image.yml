@@ -1,0 +1,79 @@
+info:
+  name: Upload Multiple Image
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{endpoint}}/images/upload-multiple"
+  body:
+    type: multipart-form
+    data:
+      - name: files
+        type: file
+        value:
+          - /C:/Users/WIN 11/Pictures/wp2879899-pink-floyd-wallpapers.jpg
+      - name: files
+        type: file
+        value:
+          - /C:/Users/WIN 11/Pictures/gGwk8Gr.png
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/images/upload-multiple"
+      method: POST
+      body:
+        type: multipart-form
+        data:
+          - name: files
+            type: file
+            value:
+              - /C:/Users/WIN 11/Pictures/wp2879899-pink-floyd-wallpapers.jpg
+          - name: files
+            type: file
+            value:
+              - /C:/Users/WIN 11/Pictures/gGwk8Gr.png
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 14 May 2026 02:41:29 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: bad607fb-86e2-4f30-811c-837018a3499b
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "fileName": "wp2879899-pink-floyd-wallpapers.jpg",
+                      "path": "uploads/1778726488-3b843e90.jpg",
+                      "url": "https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778726488-3b843e90.jpg"
+                  },
+                  {
+                      "fileName": "gGwk8Gr.png",
+                      "path": "uploads/1778726488-d8b9100a.png",
+                      "url": "https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778726488-d8b9100a.png"
+                  }
+              ]
+          }

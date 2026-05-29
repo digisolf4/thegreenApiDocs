@@ -1,0 +1,90 @@
+info:
+  name: Complete Profile
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/auth/complete-profile"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"Guid\" : \"ca4d9b03-5a3a-4be4-bf2d-cd55606d59a1\",\r
+
+      \    \"Name\" : \"John Doe\",\r
+
+      \    \"BirthDate\" : \"1990-01-01\",\r
+
+      \    \"Gender\": \"Male\",\r
+
+      \    \"Email\" : \"john@gmail.com\"\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "let token = res.getBody().data.accessToken;\r
+
+        \r
+
+        bru.setEnvVar(\"accessToken\", token);"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/auth/complete-profile"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"Guid\" : \"fd48c7f4-62fc-41dd-94a9-cb4bcac9cbc7\",\r
+
+          \    \"Name\" : \"Alex\",\r
+
+          \    \"BirthDate\" : \"1990-01-01\",\r
+
+          \    \"Gender\": \"Male\",\r
+
+          \    \"Email\" : \"alex@gmail.com\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 20 Feb 2026 06:44:33 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c9df3bbc-6eb7-4164-bd93-c4b32d13dd37
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 7,
+                  "name": "Alex",
+                  "expiredAt": "2027-02-20T06:44:33.9109311Z",
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3IiwibmFtZSI6IkFsZXgiLCJlbWFpbCI6ImFsZXhAZ21haWwuY29tIiwiR2VuZGVyIjoiTWFsZSIsIlBob25lTnVtYmVyIjoiNjI4NTI3NzUzMjUwOCIsImJpcnRoZGF0ZSI6IjE5OTAtMDEtMDEiLCJSb2xlIjoiTWVtYmVyIiwianRpIjoiN2E5MzRlNDMtOTg3ZC00ZmY2LTllYjktMjkxYzVkMjUzYzI1IiwiZXhwIjoxODAzMTA1ODczLCJpc3MiOiJUaGVHcmVlbkFwaSIsImF1ZCI6IlRoZUdyZWVuQXBwIn0.2el4xBr3y1-F7HAPNdfbbhCNjvDNVtvFxrETxDwuJK0"
+              }
+          }

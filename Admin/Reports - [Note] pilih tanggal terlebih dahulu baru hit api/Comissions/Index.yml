@@ -1,0 +1,196 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/commissions/by-employee?Page=1&PageSize=10&Search&DateFilterType=Month&Month=5"
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+    - name: SortColumn
+      value: ""
+      type: query
+      disabled: true
+    - name: SortDirection
+      value: ""
+      type: query
+      disabled: true
+    - name: DateFilterType
+      value: Month
+      type: query
+    - name: Month
+      value: "5"
+      type: query
+    - name: StartDate
+      value: ""
+      type: query
+      disabled: true
+    - name: EndDate
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/commissions/by-employee?Page=1&PageSize=10&Search&DateFilterType=Month"
+      method: GET
+      params:
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+        - name: SortColumn
+          value: ""
+          type: query
+          disabled: true
+        - name: SortDirection
+          value: ""
+          type: query
+          disabled: true
+        - name: DateFilterType
+          value: Month
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 01 May 2026 03:09:48 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 0a11e9c1-45b5-484c-9297-72f70b66dd10
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "http://localhost:5100/api/master/commissions/by-employee",
+                      "total": 4,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 5,
+                          "name": "Linda Kusuma",
+                          "positionName": "Therapist",
+                          "commissionAmount": 150000,
+                          "bonusAmount": 0,
+                          "totalAmount": 150000,
+                          "sessionCount": 4
+                      }
+                  ]
+              }
+          }
+
+docs: |-
+  ``` csharp
+  namespace TheGreenApi.Contracts.Requests;
+  /// <summary>
+  /// Date filter type for commission reports
+  /// </summary>
+  public static class DateFilterTypeEnum
+  {
+     /// <summary>
+     /// Filter by specific date
+     /// </summary>
+     public const string Day = "Day";
+     /// <summary>
+     /// Filter by week
+     /// </summary>
+     public const string Week = "Week";
+     /// <summary>
+     /// Filter by month
+     /// </summary>
+     public const string Month = "Month";
+     /// <summary>
+     /// Custom date range
+     /// </summary>
+     public const string Custom = "Custom";
+  }
+  /// <summary>
+  /// Filter request for commission reports grouped by employee
+  /// </summary>
+  public class CommissionFilterRequest : PaginationRequest
+  {
+     /// <summary>
+     /// Date filter type (Day, Week, Month, Custom)
+     /// </summary>
+     public string? DateFilterType { get; set; }
+     /// <summary>
+     /// Specific date for Day filter type (YYYY-MM-DD)
+     /// </summary>
+     public DateOnly? Date { get; set; }
+     /// <summary>
+     /// Year for Month/Week filter type
+     /// </summary>
+     public int? Year { get; set; }
+     /// <summary>
+     /// Month for Month filter type (1-12)
+     /// </summary>
+     public int? Month { get; set; }
+     /// <summary>
+     /// Week number for Week filter type (1-53)
+     /// </summary>
+     public int? Week { get; set; }
+     /// <summary>
+     /// Start date for Custom filter type
+     /// </summary>
+     public DateOnly? StartDate { get; set; }
+     /// <summary>
+     /// End date for Custom filter type
+     /// </summary>
+     public DateOnly? EndDate { get; set; }
+     /// <summary>
+     /// Filter by employee/therapist ID
+     /// </summary>
+     public long? EmployeeId { get; set; }
+     /// <summary>
+     /// Filter by position ID
+     /// </summary>
+     public long? PositionId { get; set; }
+     /// <summary>
+     /// Filter by department ID
+     /// </summary>
+     public long? DepartmentId { get; set; }
+     /// <summary>
+     /// Filter by commission payment status
+     /// </summary>
+     public bool? IsPaid { get; set; }
+  }
+
+   ```

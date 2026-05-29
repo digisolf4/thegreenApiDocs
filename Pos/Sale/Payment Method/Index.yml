@@ -1,0 +1,85 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/pos/payment-methods?branchId=1"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: branchId
+      value: "1"
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/payment-methods"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 08 May 2026 07:51:17 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ebb8f457-5393-433e-97eb-5f5140fe60e8
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 1,
+                      "code": "cash",
+                      "name": "Cash",
+                      "description": null,
+                      "imageUrl": null,
+                      "requiresReference": false,
+                      "isCash": true,
+                      "sortOrder": 0,
+                      "isActive": true,
+                      "createdAt": "2026-05-05T08:09:46.098123Z",
+                      "updatedAt": "2026-05-05T08:09:46.098123Z"
+                  },
+                  {
+                      "id": 3,
+                      "code": "qris",
+                      "name": "QRIS",
+                      "description": null,
+                      "imageUrl": "/assets/images/payments/qris.png",
+                      "requiresReference": true,
+                      "isCash": false,
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "createdAt": "2026-05-05T08:09:46.098123Z",
+                      "updatedAt": "2026-05-05T08:09:46.098123Z"
+                  }
+              ]
+          }

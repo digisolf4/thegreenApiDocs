@@ -1,0 +1,34 @@
+info:
+  name: Check Code
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/pos/vouchers/:Code"
+  params:
+    - name: Code
+      value: ""
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \    \"VoucherCode\" : \"PKGZYRRL\",\r
+
+      \    \"BranchId\" : 1,\r
+
+      \    \"TherapistId\" : 1,\r
+
+      \    \"RoomId\" : 1,\r
+
+      \    \"Notes\" : null\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

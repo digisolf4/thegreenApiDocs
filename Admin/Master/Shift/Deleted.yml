@@ -1,0 +1,104 @@
+info:
+  name: Deleted
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/shifts/:Id"
+  params:
+    - name: Id
+      value: "4"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/shifts/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "400"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"SHIFT01\",\r
+
+          \  \"name\": \"Shift Pagi\",\r
+
+          \  \"description\": \"Shift kerja pagi untuk operasional\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 01:51:30 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 1dcc12b3-86cf-4df5-a9ac-d63f5560e0b9
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Shift with ID '400' not found."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/shifts/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "4"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 01:52:17 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: a669219f-668e-4f58-a4f5-d45ba71a44ef
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Shift deleted successfully."
+              },
+              "data": null
+          }

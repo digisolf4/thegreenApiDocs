@@ -1,0 +1,136 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/positions/:Id"
+  params:
+    - name: Id
+      value: "7"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"code\": \"POS001\",\r
+
+      \  \"name\": \"Manager Operasional update\",\r
+
+      \  \"description\": \"Mengelola operasional harian cabang\",\r
+
+      \  \"baseSalary\": 15000000\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/positions/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "700"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"POS001\",\r
+
+          \  \"name\": \"Manager Operasional update\",\r
+
+          \  \"description\": \"Mengelola operasional harian cabang\",\r
+
+          \  \"baseSalary\": 15000000\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:13:26 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: dcf9ee81-9628-41f9-a3a7-0828cdd56cfe
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Position with ID '700' not found."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/positions/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "7"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"POS001\",\r
+
+          \  \"name\": \"Manager Operasional update\",\r
+
+          \  \"description\": \"Mengelola operasional harian cabang\",\r
+
+          \  \"baseSalary\": 15000000\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:13:42 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: a95a03f4-044e-49dd-9de4-293dcc28cefb
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Position updated successfully."
+              },
+              "data": {
+                  "id": 7,
+                  "companyId": 1,
+                  "code": "POS001",
+                  "name": "Manager Operasional update",
+                  "description": "Mengelola operasional harian cabang",
+                  "baseSalary": 15000000,
+                  "employeeCount": 0,
+                  "createdAt": "2026-04-17T07:11:55.405986Z",
+                  "updatedAt": "2026-04-17T07:13:42.8939258Z"
+              }
+          }

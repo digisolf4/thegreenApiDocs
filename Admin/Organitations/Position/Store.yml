@@ -1,0 +1,124 @@
+info:
+  name: Store
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/positions"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"code\": \"POS001\",\r
+
+      \  \"name\": \"Manager Operasional\",\r
+
+      \  \"description\": \"Mengelola operasional harian cabang\",\r
+
+      \  \"baseSalary\": 15000000\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/positions"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"POS001\",\r
+
+          \  \"name\": \"Manager Operasional\",\r
+
+          \  \"description\": \"Mengelola operasional harian cabang\",\r
+
+          \  \"baseSalary\": 15000000\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:11:54 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 064e93e9-c327-4b15-a052-11a1c73edf16
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Position created successfully."
+              },
+              "data": {
+                  "id": 7,
+                  "companyId": 1,
+                  "code": "POS001",
+                  "name": "Manager Operasional",
+                  "description": "Mengelola operasional harian cabang",
+                  "baseSalary": 15000000,
+                  "employeeCount": 0,
+                  "createdAt": "2026-04-17T07:11:55.4059864Z",
+                  "updatedAt": "2026-04-17T07:11:55.4059864Z"
+              }
+          }
+  - name: "400"
+    request:
+      url: "{{endpoint}}/master/positions"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"POS001\",\r
+
+          \  \"name\": \"Manager Operasional\",\r
+
+          \  \"description\": \"Mengelola operasional harian cabang\",\r
+
+          \  \"baseSalary\": 15000000\r
+
+          }"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:12:04 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 8eabeb8a-bec2-4dd0-b606-d807498c9a0d
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40000,
+                  "message": "Position with code 'POS001' already exists."
+              },
+              "data": null
+          }

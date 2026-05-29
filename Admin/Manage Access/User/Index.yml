@@ -1,0 +1,164 @@
+info:
+  name: Index
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/users?Page=1&PageSize=10&SortColumn=createdat&SortDirection=desc"
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+      disabled: true
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+    - name: IsActive
+      value: "false"
+      type: query
+      disabled: true
+    - name: Role
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/users?Page=1&PageSize=10&SortColumn=createdat&SortDirection=desc&Role"
+      method: GET
+      params:
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: SortColumn
+          value: createdat
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+        - name: IsActive
+          value: "false"
+          type: query
+          disabled: true
+        - name: Role
+          value: ""
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 02:41:25 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 6523a35f-3359-4ac1-a42a-efc1f9c55726
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/master/users",
+                      "total": 5,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 5,
+                          "username": "therapist1",
+                          "email": "therapist1@thegreenspa.com",
+                          "role": "therapist",
+                          "isActive": true,
+                          "lastLoginAt": null,
+                          "createdAt": "2026-04-17T03:49:59.681748Z"
+                      },
+                      {
+                          "id": 6,
+                          "username": "therapist2",
+                          "email": "therapist2@thegreenspa.com",
+                          "role": "therapist",
+                          "isActive": true,
+                          "lastLoginAt": null,
+                          "createdAt": "2026-04-17T03:49:59.681748Z"
+                      },
+                      {
+                          "id": 1,
+                          "username": "owner",
+                          "email": "owner@thegreenspa.com",
+                          "role": "owner",
+                          "isActive": true,
+                          "lastLoginAt": null,
+                          "createdAt": "2026-04-17T03:49:58.668613Z"
+                      },
+                      {
+                          "id": 2,
+                          "username": "admin",
+                          "email": "admin@thegreenspa.com",
+                          "role": "admin",
+                          "isActive": true,
+                          "lastLoginAt": "2026-04-18T02:22:33.427386Z",
+                          "createdAt": "2026-04-17T03:49:58.668613Z"
+                      },
+                      {
+                          "id": 3,
+                          "username": "office",
+                          "email": "office@thegreenspa.com",
+                          "role": "office",
+                          "isActive": true,
+                          "lastLoginAt": null,
+                          "createdAt": "2026-04-17T03:49:58.668613Z"
+                      }
+                  ]
+              }
+          }
+
+docs: |-
+  ``` csharp
+  public enum UserRole
+  {
+      Owner,
+      Admin,
+      Therapist,
+      Member,
+      Office,
+      Cashier,
+  }
+
+   ```

@@ -1,0 +1,261 @@
+info:
+  name: Store
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{endpoint}}/pos/sales"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"SaleType\": 0,\r
+
+      \    \"BranchId\": 1,\r
+
+      \    \"PaymentMethodId\": 11,\r
+
+      \    \"notes\": \"Paid in full\",\r
+
+      \    \"amountPaid\": 150000,\r
+
+      \    \"Items\": [\r
+
+      \        {\r
+
+      \            \"ItemType\": 0,\r
+
+      \            \"BranchServiceVariantId\": 1,\r
+
+      \            \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+      \            \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+      \            \"Notes\": null,\r
+
+      \            \"AppointmentDate\": null, // 2026-04-30\r
+
+      \            \"StartTime\": null, //  \"08:00\"\r
+
+      \            \"AppointmentNotes\": null\r
+
+      \        }\r
+
+      \    ]\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/sales"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 11,\r
+
+          \    \"AmountPaid\" : 150000,\r
+
+          \    \"Items\": [\r
+
+          \        {\r
+
+          \            \"ItemType\": 0,\r
+
+          \            \"BranchServiceVariantId\": 1,\r
+
+          \            \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \            \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \            \"Notes\": null,\r
+
+          \            \"AppointmentDate\": null, // 2026-04-30\r
+
+          \            \"StartTime\": null, //  \"08:00\"\r
+
+          \            \"AppointmentNotes\": null\r
+
+          \        }\r
+
+          \    ]\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Mon, 27 Apr 2026 01:42:22 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: beec8bb1-2eb4-46c5-baed-9d6f80629884
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 14,
+                  "saleCode": "SO/202604/4942-27084223",
+                  "saleType": "walkIn",
+                  "saleTypeName": "WalkIn",
+                  "cashierSessionId": 1,
+                  "memberId": null,
+                  "memberName": null,
+                  "memberPhone": null,
+                  "subtotal": 150000,
+                  "discountAmount": 0,
+                  "discountPercent": null,
+                  "taxAmount": 0,
+                  "grandTotal": 150000,
+                  "amountPaid": 0,
+                  "changeAmount": 0,
+                  "paymentStatus": "pending",
+                  "paymentStatusName": "Pending",
+                  "notes": null,
+                  "saleDate": "2026-04-27T01:42:23.1536276Z",
+                  "createdAt": "2026-04-27T01:42:23.1928088Z",
+                  "sessionCode": "CS20260422001",
+                  "itemCount": 1,
+                  "paymentMethods": "CIMB",
+                  "payments": [
+                      {
+                          "id": 7,
+                          "saleId": 14,
+                          "paymentMethodId": 11,
+                          "paymentMethodCode": "cimb",
+                          "paymentMethodName": "CIMB",
+                          "isCash": false,
+                          "amount": 150000,
+                          "referenceNumber": "SO/202604/4942-27084223",
+                          "notes": "POS payment",
+                          "createdAt": "2026-04-27T01:42:23.4622374Z"
+                      }
+                  ],
+                  "items": [
+                      {
+                          "id": 14,
+                          "itemType": "service",
+                          "itemTypeName": "Service",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Balinese Massage",
+                          "packageId": null,
+                          "packageName": null,
+                          "creditPackageId": null,
+                          "creditPackageName": null,
+                          "quantity": 1,
+                          "unitPrice": 150000,
+                          "discountAmount": 0,
+                          "subtotal": 150000,
+                          "notes": null
+                      }
+                  ]
+              }
+          }
+  - name: "422"
+    request:
+      url: "{{endpoint}}/pos/sales"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 11,\r
+
+          \    \"AmountPaid\" : 10000,\r
+
+          \    \"Items\": [\r
+
+          \        {\r
+
+          \            \"ItemType\": 0,\r
+
+          \            \"BranchServiceVariantId\": 1,\r
+
+          \            \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \            \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \            \"Notes\": null,\r
+
+          \            \"AppointmentDate\": null, // 2026-04-30\r
+
+          \            \"StartTime\": null, //  \"08:00\"\r
+
+          \            \"AppointmentNotes\": null\r
+
+          \        }\r
+
+          \    ]\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity (WebDAV) (RFC 4918)
+      headers:
+        - name: :status
+          value: "422"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Mon, 27 Apr 2026 02:03:10 GMT
+        - name: server
+          value: Kestrel
+        - name: cache-control
+          value: no-cache,no-store
+        - name: expires
+          value: "-1"
+        - name: pragma
+          value: no-cache
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "AmountPaid (10000) cannot be less than grandTotal (150000.00)"
+              },
+              "data": null
+          }
+
+docs: |-
+  ``` csharp
+  public enum SaleItemType
+  {
+      Service,        // Walk-in service purchase
+      ServicePackage, // Service package purchase
+      CreditPackage   // Credit top-up purchase
+  }
+
+
+   ```

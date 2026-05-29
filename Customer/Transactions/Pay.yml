@@ -1,0 +1,101 @@
+info:
+  name: Pay
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{endpoint}}/customer/transactions/pay/:code"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: code
+      value: SO/202605/0921-08092451
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/transactions/:code/pay"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: code
+          value: INV-20260414085138-0001
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 15 Apr 2026 02:35:06 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: db73b69f-7a78-4b45-a697-5304082d9c24
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 0,
+                  "orderNo": "INV-20260414085138-0001",
+                  "paymentStatus": "Pending",
+                  "paymentType": "bank_transfer",
+                  "amount": "150000.00",
+                  "chargeResponseBill": "09902127605605864022126",
+                  "expiredAt": "2026-04-14 16:21:38",
+                  "paymentInformations": [
+                      {
+                          "id": 7,
+                          "type": "how_to_pay",
+                          "content": "\r\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank BCA menggunakan Virtual Account.</p>\r\n<h4>Via Mobile / Internet Banking</h4>\r\n<ol>\r\n  <li>Login ke aplikasi mobile banking / internet banking BCA.</li>\r\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\r\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\r\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\r\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\r\n</ol>\r\n<h4>Via ATM</h4>\r\n<ol>\r\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\r\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\r\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 8,
+                          "type": "term",
+                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 10,000</li>\r\n  <li>Maksimum transaksi: Rp 100,000,000</li>\r\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\r\n  <li>Penerima: The Green Spa</li>\r\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\r\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\r\n</ul>\r\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+
+docs: |-
+  ``` csharp
+  switch (request.Type?.ToLower())
+          {
+              case "walk_in":
+                  query = query.Where(s => s.SaleType == SaleType.WalkIn);
+                  break;
+              case "package":
+                  query = query.Where(s => s.SaleType == SaleType.Package);
+                  break;
+              case "credit_purchase":
+                  query = query.Where(s => s.SaleType == SaleType.CreditPurchase);
+                  break;
+          }
+
+   ```

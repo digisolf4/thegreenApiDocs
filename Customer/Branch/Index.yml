@@ -1,0 +1,916 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/branches/nearby?Latitude=3.5619548&Longitude=98.7050461&page=1&PageSize=10"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Latitude
+      value: "3.5619548"
+      type: query
+      description: required
+    - name: Longitude
+      value: "98.7050461"
+      type: query
+      description: required
+    - name: page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: MaxDistanceKm
+      value: "10"
+      type: query
+      description: "default 10 km "
+      disabled: true
+    - name: Search
+      value: Cabang Medan Utama
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branches/nearby?Latitude=3.5872628&Longitude=98.7129643&page=1&PageSize=10"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Latitude
+          value: "3.5872628"
+          type: query
+          description: required
+        - name: Longitude
+          value: "98.7129643"
+          type: query
+          description: required
+        - name: page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: MaxDistanceKm
+          value: "10"
+          type: query
+          description: "default 10 km "
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 06:28:46 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 8c477c49-1079-4832-b9bd-af7174eb6e9c
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/master/branches/nearby",
+                      "total": 8,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 1,
+                          "name": "Setia Budi",
+                          "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                          "latitude": 3.5863656,
+                          "longitude": 98.7027376,
+                          "operatingHours": [
+                              {
+                                  "id": 7,
+                                  "branchId": 1,
+                                  "dayOfWeek": 0,
+                                  "dayName": "Sunday",
+                                  "openTime": "10:00",
+                                  "closeTime": "20:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 1,
+                                  "branchId": 1,
+                                  "dayOfWeek": 1,
+                                  "dayName": "Monday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 2,
+                                  "branchId": 1,
+                                  "dayOfWeek": 2,
+                                  "dayName": "Tuesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 3,
+                                  "branchId": 1,
+                                  "dayOfWeek": 3,
+                                  "dayName": "Wednesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 4,
+                                  "branchId": 1,
+                                  "dayOfWeek": 4,
+                                  "dayName": "Thursday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 5,
+                                  "branchId": 1,
+                                  "dayOfWeek": 5,
+                                  "dayName": "Friday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 6,
+                                  "branchId": 1,
+                                  "dayOfWeek": 6,
+                                  "dayName": "Saturday",
+                                  "openTime": "09:00",
+                                  "closeTime": "22:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              }
+                          ],
+                          "distance": 1.14
+                      },
+                      {
+                          "id": 2,
+                          "name": "Centre Point",
+                          "address": "Mall Centre Point Lt. 3, Jl. Jend. A. Yani No. 9, Medan",
+                          "latitude": 3.5887,
+                          "longitude": 98.6765,
+                          "operatingHours": [
+                              {
+                                  "id": 14,
+                                  "branchId": 2,
+                                  "dayOfWeek": 0,
+                                  "dayName": "Sunday",
+                                  "openTime": "10:00",
+                                  "closeTime": "20:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 8,
+                                  "branchId": 2,
+                                  "dayOfWeek": 1,
+                                  "dayName": "Monday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 9,
+                                  "branchId": 2,
+                                  "dayOfWeek": 2,
+                                  "dayName": "Tuesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 10,
+                                  "branchId": 2,
+                                  "dayOfWeek": 3,
+                                  "dayName": "Wednesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 11,
+                                  "branchId": 2,
+                                  "dayOfWeek": 4,
+                                  "dayName": "Thursday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 12,
+                                  "branchId": 2,
+                                  "dayOfWeek": 5,
+                                  "dayName": "Friday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 13,
+                                  "branchId": 2,
+                                  "dayOfWeek": 6,
+                                  "dayName": "Saturday",
+                                  "openTime": "09:00",
+                                  "closeTime": "22:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              }
+                          ],
+                          "distance": 4.05
+                      },
+                      {
+                          "id": 4,
+                          "name": "Cambridge",
+                          "address": "Jl. Cambridge No. 10, Medan Sunggal",
+                          "latitude": 3.5678,
+                          "longitude": 98.6812,
+                          "operatingHours": [
+                              {
+                                  "id": 28,
+                                  "branchId": 4,
+                                  "dayOfWeek": 0,
+                                  "dayName": "Sunday",
+                                  "openTime": "10:00",
+                                  "closeTime": "20:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 22,
+                                  "branchId": 4,
+                                  "dayOfWeek": 1,
+                                  "dayName": "Monday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 23,
+                                  "branchId": 4,
+                                  "dayOfWeek": 2,
+                                  "dayName": "Tuesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 24,
+                                  "branchId": 4,
+                                  "dayOfWeek": 3,
+                                  "dayName": "Wednesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 25,
+                                  "branchId": 4,
+                                  "dayOfWeek": 4,
+                                  "dayName": "Thursday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 26,
+                                  "branchId": 4,
+                                  "dayOfWeek": 5,
+                                  "dayName": "Friday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 27,
+                                  "branchId": 4,
+                                  "dayOfWeek": 6,
+                                  "dayName": "Saturday",
+                                  "openTime": "09:00",
+                                  "closeTime": "22:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              }
+                          ],
+                          "distance": 4.14
+                      },
+                      {
+                          "id": 5,
+                          "name": "Thamrin Plaza",
+                          "address": "Thamrin Plaza Lt. 4, Jl. Thamrin No. 1, Medan",
+                          "latitude": 3.5834,
+                          "longitude": 98.6712,
+                          "operatingHours": [
+                              {
+                                  "id": 35,
+                                  "branchId": 5,
+                                  "dayOfWeek": 0,
+                                  "dayName": "Sunday",
+                                  "openTime": "10:00",
+                                  "closeTime": "20:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 29,
+                                  "branchId": 5,
+                                  "dayOfWeek": 1,
+                                  "dayName": "Monday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 30,
+                                  "branchId": 5,
+                                  "dayOfWeek": 2,
+                                  "dayName": "Tuesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 31,
+                                  "branchId": 5,
+                                  "dayOfWeek": 3,
+                                  "dayName": "Wednesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 32,
+                                  "branchId": 5,
+                                  "dayOfWeek": 4,
+                                  "dayName": "Thursday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 33,
+                                  "branchId": 5,
+                                  "dayOfWeek": 5,
+                                  "dayName": "Friday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 34,
+                                  "branchId": 5,
+                                  "dayOfWeek": 6,
+                                  "dayName": "Saturday",
+                                  "openTime": "09:00",
+                                  "closeTime": "22:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              }
+                          ],
+                          "distance": 4.65
+                      },
+                      {
+                          "id": 6,
+                          "name": "Ring Road",
+                          "address": "Jl. Ring Road Utara No. 200, Medan Petisah",
+                          "latitude": 3.5623,
+                          "longitude": 98.6789,
+                          "operatingHours": [
+                              {
+                                  "id": 42,
+                                  "branchId": 6,
+                                  "dayOfWeek": 0,
+                                  "dayName": "Sunday",
+                                  "openTime": "10:00",
+                                  "closeTime": "20:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 36,
+                                  "branchId": 6,
+                                  "dayOfWeek": 1,
+                                  "dayName": "Monday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 37,
+                                  "branchId": 6,
+                                  "dayOfWeek": 2,
+                                  "dayName": "Tuesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 38,
+                                  "branchId": 6,
+                                  "dayOfWeek": 3,
+                                  "dayName": "Wednesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 39,
+                                  "branchId": 6,
+                                  "dayOfWeek": 4,
+                                  "dayName": "Thursday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 40,
+                                  "branchId": 6,
+                                  "dayOfWeek": 5,
+                                  "dayName": "Friday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 41,
+                                  "branchId": 6,
+                                  "dayOfWeek": 6,
+                                  "dayName": "Saturday",
+                                  "openTime": "09:00",
+                                  "closeTime": "22:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              }
+                          ],
+                          "distance": 4.69
+                      },
+                      {
+                          "id": 7,
+                          "name": "Deli Park",
+                          "address": "Deli Park Mall Lt. 3, Jl. Gatot Subroto No. 28, Medan Petisah",
+                          "latitude": 3.5689,
+                          "longitude": 98.6734,
+                          "operatingHours": [
+                              {
+                                  "id": 49,
+                                  "branchId": 7,
+                                  "dayOfWeek": 0,
+                                  "dayName": "Sunday",
+                                  "openTime": "10:00",
+                                  "closeTime": "20:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 43,
+                                  "branchId": 7,
+                                  "dayOfWeek": 1,
+                                  "dayName": "Monday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 44,
+                                  "branchId": 7,
+                                  "dayOfWeek": 2,
+                                  "dayName": "Tuesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 45,
+                                  "branchId": 7,
+                                  "dayOfWeek": 3,
+                                  "dayName": "Wednesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 46,
+                                  "branchId": 7,
+                                  "dayOfWeek": 4,
+                                  "dayName": "Thursday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 47,
+                                  "branchId": 7,
+                                  "dayOfWeek": 5,
+                                  "dayName": "Friday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 48,
+                                  "branchId": 7,
+                                  "dayOfWeek": 6,
+                                  "dayName": "Saturday",
+                                  "openTime": "09:00",
+                                  "closeTime": "22:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              }
+                          ],
+                          "distance": 4.84
+                      },
+                      {
+                          "id": 8,
+                          "name": "Sun Plaza",
+                          "address": "Sun Plaza Lt. 4, Jl. KH. Zainul Arifin No. 7, Medan Petisah",
+                          "latitude": 3.5723,
+                          "longitude": 98.6678,
+                          "operatingHours": [
+                              {
+                                  "id": 56,
+                                  "branchId": 8,
+                                  "dayOfWeek": 0,
+                                  "dayName": "Sunday",
+                                  "openTime": "10:00",
+                                  "closeTime": "20:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 50,
+                                  "branchId": 8,
+                                  "dayOfWeek": 1,
+                                  "dayName": "Monday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 51,
+                                  "branchId": 8,
+                                  "dayOfWeek": 2,
+                                  "dayName": "Tuesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 52,
+                                  "branchId": 8,
+                                  "dayOfWeek": 3,
+                                  "dayName": "Wednesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 53,
+                                  "branchId": 8,
+                                  "dayOfWeek": 4,
+                                  "dayName": "Thursday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 54,
+                                  "branchId": 8,
+                                  "dayOfWeek": 5,
+                                  "dayName": "Friday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 55,
+                                  "branchId": 8,
+                                  "dayOfWeek": 6,
+                                  "dayName": "Saturday",
+                                  "openTime": "09:00",
+                                  "closeTime": "22:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              }
+                          ],
+                          "distance": 5.28
+                      },
+                      {
+                          "id": 3,
+                          "name": "Padang Bulan",
+                          "address": "Jl. Padang Bulan No. 45, Medan Baru",
+                          "latitude": 3.5749,
+                          "longitude": 98.6589,
+                          "operatingHours": [
+                              {
+                                  "id": 21,
+                                  "branchId": 3,
+                                  "dayOfWeek": 0,
+                                  "dayName": "Sunday",
+                                  "openTime": "10:00",
+                                  "closeTime": "20:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 15,
+                                  "branchId": 3,
+                                  "dayOfWeek": 1,
+                                  "dayName": "Monday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 16,
+                                  "branchId": 3,
+                                  "dayOfWeek": 2,
+                                  "dayName": "Tuesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 17,
+                                  "branchId": 3,
+                                  "dayOfWeek": 3,
+                                  "dayName": "Wednesday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 18,
+                                  "branchId": 3,
+                                  "dayOfWeek": 4,
+                                  "dayName": "Thursday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 19,
+                                  "branchId": 3,
+                                  "dayOfWeek": 5,
+                                  "dayName": "Friday",
+                                  "openTime": "09:00",
+                                  "closeTime": "21:00",
+                                  "isOpen": true,
+                                  "breakStartTime": "12:00",
+                                  "breakEndTime": "13:00",
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              },
+                              {
+                                  "id": 20,
+                                  "branchId": 3,
+                                  "dayOfWeek": 6,
+                                  "dayName": "Saturday",
+                                  "openTime": "09:00",
+                                  "closeTime": "22:00",
+                                  "isOpen": true,
+                                  "breakStartTime": null,
+                                  "breakEndTime": null,
+                                  "createdAt": "2026-04-20T04:04:30.078364Z",
+                                  "updatedAt": "2026-04-20T04:04:30.078364Z"
+                              }
+                          ],
+                          "distance": 6.16
+                      }
+                  ]
+              }
+          }

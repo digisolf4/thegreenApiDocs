@@ -1,0 +1,6 @@
+name: Ngrok
+variables:
+  - name: endpoint
+    value: " https://fun-pegasus-helpful.ngrok-free.app/api"
+  - secret: true
+    name: accessToken

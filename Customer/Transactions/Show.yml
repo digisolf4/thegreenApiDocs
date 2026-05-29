@@ -1,0 +1,163 @@
+info:
+  name: Show
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{endpoint}}/customer/transactions/:saleNumber"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: saleNumber
+      value: SO/202605/0921-20030424
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \    \"SaleType\" : 0,\r
+
+      \    \"BranchId\" : 1,\r
+
+      \    \"PaymentMethodId\" : 1,\r
+
+      \    \"PaymentType\" : \"bank_transfer\",\r
+
+      \    \"Items\" : [\r
+
+      \        {\r
+
+      \            \"ItemType\" : 0,\r
+
+      \            \"ServiceVariantId\" : 1,\r
+
+      \            \"Notes\" : null\r
+
+      \        }\r
+
+      \    ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/transactions/:code"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: code
+          value: INV-20260414085138-0001
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 15 Apr 2026 02:34:02 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c0cd6919-7887-46fc-a1d2-9c7d00c49c27
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 62,
+                  "saleCode": "INV-20260414085138-0001",
+                  "saleType": "walkIn",
+                  "saleTypeName": "WalkIn",
+                  "cashierSessionId": 1,
+                  "memberId": 4,
+                  "memberName": "Alex",
+                  "memberPhone": "85277532508",
+                  "subtotal": 150000,
+                  "discountAmount": 0,
+                  "discountPercent": null,
+                  "taxAmount": 0,
+                  "grandTotal": 150000,
+                  "amountPaid": 0,
+                  "changeAmount": 0,
+                  "paymentStatus": "pending",
+                  "paymentStatusName": "Pending",
+                  "notes": null,
+                  "saleDate": "2026-04-14T08:51:38.15882Z",
+                  "createdAt": "2026-04-14T08:51:38.158988Z",
+                  "sessionCode": "CS20260414001",
+                  "itemCount": 1,
+                  "paymentMethods": "BCA",
+                  "payments": [
+                      {
+                          "id": 18,
+                          "saleId": 62,
+                          "paymentMethodId": 4,
+                          "paymentMethodCode": "bca",
+                          "paymentMethodName": "BCA",
+                          "isCash": false,
+                          "amount": 150000,
+                          "referenceNumber": "INV-20260414085138-0001",
+                          "notes": "Midtrans payment initiated",
+                          "createdAt": "2026-04-14T08:51:40.033413Z"
+                      }
+                  ],
+                  "items": [
+                      {
+                          "id": 59,
+                          "itemType": "service",
+                          "itemTypeName": "Service",
+                          "serviceVariantId": 1,
+                          "serviceVariantName": "Standard",
+                          "serviceName": "Balinese Massage",
+                          "packageId": null,
+                          "packageName": null,
+                          "creditPackageId": null,
+                          "creditPackageName": null,
+                          "quantity": 1,
+                          "unitPrice": 150000,
+                          "discountAmount": 0,
+                          "subtotal": 150000,
+                          "notes": null
+                      }
+                  ]
+              }
+          }
+
+docs: |-
+  ``` csharp
+  switch (request.Type?.ToLower())
+          {
+              case "walk_in":
+                  query = query.Where(s => s.SaleType == SaleType.WalkIn);
+                  break;
+              case "package":
+                  query = query.Where(s => s.SaleType == SaleType.Package);
+                  break;
+              case "credit_purchase":
+                  query = query.Where(s => s.SaleType == SaleType.CreditPurchase);
+                  break;
+          }
+
+   ```

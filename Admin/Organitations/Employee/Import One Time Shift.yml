@@ -1,0 +1,125 @@
+info:
+  name: Import One Time Shift
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/employee-one-time-shifts/import"
+  body:
+    type: multipart-form
+    data:
+      - name: File
+        type: file
+        value:
+          - /C:/Users/WIN 11/Downloads/TemplateImportOneTimeShift.xlsx
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/employee-one-time-shifts/import"
+      method: POST
+      body:
+        type: multipart-form
+        data:
+          - name: File
+            type: file
+            value:
+              - /C:/Users/WIN 11/Downloads/TemplateImportOneTimeShift.xlsx
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 02:10:36 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 382c9e32-caee-49a1-8c90-df38f220d39f
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Successfully imported 1 employee one-time shifts."
+              },
+              "data": {
+                  "successCount": 1,
+                  "failureCount": 0,
+                  "importedShifts": [
+                      {
+                          "id": 12,
+                          "employeeId": 2,
+                          "date": "2026-10-01",
+                          "startTime": "08:00",
+                          "endTime": "08:00",
+                          "breakMinutes": 0,
+                          "createdAt": "2026-04-18T02:10:36.5937111Z",
+                          "updatedAt": "2026-04-18T02:10:36.5937111Z"
+                      }
+                  ],
+                  "errors": []
+              }
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/employee-one-time-shifts/import"
+      method: POST
+      body:
+        type: multipart-form
+        data:
+          - name: File
+            type: file
+            value:
+              - /C:/Users/WIN 11/Downloads/TemplateImportOneTimeShift.xlsx
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 02:19:01 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 4503372e-dbd5-4afc-9065-4adb2b4bf98c
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Import completed with 0 successful and 1 failed records."
+              },
+              "data": {
+                  "successCount": 0,
+                  "failureCount": 1,
+                  "importedShifts": [],
+                  "errors": [
+                      {
+                          "rowNumber": 2,
+                          "employeeCode": "EMP-002",
+                          "errorMessage": "Employee already has a one-time shift on 2026-10-01"
+                      }
+                  ]
+              }
+          }
+
+docs: "# Please check the excel template import in ERP Digisolft"

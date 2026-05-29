@@ -1,0 +1,87 @@
+info:
+  name: Deleted
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/members/:Id"
+  params:
+    - name: Id
+      value: "10"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "404"
+    request:
+      url: "{{endpoint}}/members/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "4"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: :status
+          value: "404"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Tue, 28 Apr 2026 03:57:42 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: 82b0c83e-fe0a-44d1-8158-37447f66f44d
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Member with ID '4' not found."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/members/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "10"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Tue, 28 Apr 2026 03:57:57 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: cb247d92-1321-4a8d-8eed-68acdd374a53
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Member deleted successfully."
+              },
+              "data": null
+          }

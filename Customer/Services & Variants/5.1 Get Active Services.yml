@@ -1,0 +1,385 @@
+info:
+  name: 5.1 Get Active Services
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/services/active?branchId=3"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: branchId
+      value: "3"
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 5.1 Get Active Services
+    request:
+      url: "{{base_url}}/services/active"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 23 Feb 2026 10:02:35 GMT
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Connection
+          value: keep-alive
+        - name: Server
+          value: cloudflare
+        - name: Nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: X-Correlation-ID
+          value: fd0bf2ea-866e-498b-9456-122408b24d6f
+        - name: X-Served-By
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: Strict-Transport-Security
+          value: max-age=0; includeSubDomains; preload
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Report-To
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=XSv5GK14Kdx%2FosMnTLGB3sqDGbRHI5ZUs7HuXy1lOhpFbJ5MSSJES8tVVIhi8Uxy7u3Ln87WSqtqm3Fn3Wg8LBWRr563CBufM%2FB6odj2me%2FMOyDCnfRCgbxJVKvAc2HDqh9KLaeJrAKcfA%3D%3D"}]}'
+        - name: Content-Encoding
+          value: br
+        - name: CF-RAY
+          value: 9d25e375f907561c-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 1,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Balinese Massage",
+                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body.",
+                      "icon": "fa-spa",
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "variantCount": 3,
+                      "minPrice": 150000,
+                      "maxPrice": 250000,
+                      "minDuration": 60,
+                      "maxDuration": 120,
+                      "price": null
+                  },
+                  {
+                      "id": 2,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Swedish Massage",
+                      "description": "Classic Western massage using long gliding strokes, kneading, friction, tapping, and vibration techniques to relax muscles and improve circulation.",
+                      "icon": "fa-hands",
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "variantCount": 3,
+                      "minPrice": 175000,
+                      "maxPrice": 275000,
+                      "minDuration": 60,
+                      "maxDuration": 120,
+                      "price": null
+                  },
+                  {
+                      "id": 3,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Aromatherapy Massage",
+                      "description": "Relaxing massage using essential oils extracted from herbs and flowers to promote healing and relaxation.",
+                      "icon": "fa-leaf",
+                      "sortOrder": 3,
+                      "isActive": true,
+                      "variantCount": 3,
+                      "minPrice": 180000,
+                      "maxPrice": 280000,
+                      "minDuration": 60,
+                      "maxDuration": 120,
+                      "price": null
+                  },
+                  {
+                      "id": 4,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Shiatsu Massage",
+                      "description": "Japanese massage therapy using finger pressure on specific points to relieve stress and tension.",
+                      "icon": "fa-hand-fist",
+                      "sortOrder": 4,
+                      "isActive": true,
+                      "variantCount": 3,
+                      "minPrice": 200000,
+                      "maxPrice": 300000,
+                      "minDuration": 60,
+                      "maxDuration": 120,
+                      "price": null
+                  },
+                  {
+                      "id": 5,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Hot Stone Massage",
+                      "description": "Therapeutic massage using smooth, heated stones to warm up tight muscles and promote deep relaxation.",
+                      "icon": "fa-fire",
+                      "sortOrder": 5,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 200000,
+                      "maxPrice": 300000,
+                      "minDuration": 60,
+                      "maxDuration": 90,
+                      "price": null
+                  },
+                  {
+                      "id": 6,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "name": "Reflexology",
+                      "description": "Foot massage focusing on pressure points in the feet that correspond to different organs and systems in the body.",
+                      "icon": "fa-shoe-prints",
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 100000,
+                      "maxPrice": 125000,
+                      "minDuration": 60,
+                      "maxDuration": 90,
+                      "price": null
+                  },
+                  {
+                      "id": 7,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "name": "Deep Tissue Massage",
+                      "description": "Intensive massage focusing on realigning deeper layers of muscles and connective tissue. Great for chronic pain and stiffness.",
+                      "icon": "fa-hand-holding-heart",
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 200000,
+                      "maxPrice": 275000,
+                      "minDuration": 60,
+                      "maxDuration": 90,
+                      "price": null
+                  },
+                  {
+                      "id": 8,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "name": "Sports Massage",
+                      "description": "Specialized massage for athletes and active individuals to prevent and treat injuries, improve flexibility, and enhance performance.",
+                      "icon": "fa-running",
+                      "sortOrder": 3,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 225000,
+                      "maxPrice": 300000,
+                      "minDuration": 60,
+                      "maxDuration": 90,
+                      "price": null
+                  },
+                  {
+                      "id": 9,
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "name": "Post Natal Care",
+                      "description": "Traditional post-pregnancy massage to help new mothers recover, improve circulation, and regain strength.",
+                      "icon": "fa-baby",
+                      "sortOrder": 4,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 150000,
+                      "maxPrice": 200000,
+                      "minDuration": 60,
+                      "maxDuration": 90,
+                      "price": null
+                  },
+                  {
+                      "id": 10,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "name": "Body Scrub",
+                      "description": "Exfoliating treatment to remove dead skin cells, improve circulation, and leave skin smooth and radiant.",
+                      "icon": "fa-pump-soap",
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 125000,
+                      "maxPrice": 150000,
+                      "minDuration": 45,
+                      "maxDuration": 60,
+                      "price": null
+                  },
+                  {
+                      "id": 11,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "name": "Body Mask",
+                      "description": "Nourishing body treatment using natural ingredients to hydrate, detoxify, and rejuvenate the skin.",
+                      "icon": "fa-mask",
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 150000,
+                      "maxPrice": 175000,
+                      "minDuration": 45,
+                      "maxDuration": 60,
+                      "price": null
+                  },
+                  {
+                      "id": 12,
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "name": "Body Wrap",
+                      "description": "Detoxifying treatment where the body is wrapped in natural ingredients to remove toxins, hydrate skin, and slim the body.",
+                      "icon": "fa-scroll",
+                      "sortOrder": 3,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 175000,
+                      "maxPrice": 175000,
+                      "minDuration": 45,
+                      "maxDuration": 60,
+                      "price": null
+                  },
+                  {
+                      "id": 13,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "name": "Basic Facial",
+                      "description": "Rejuvenating facial treatment that cleanses, exfoliates, and nourishes the skin for a healthy glow.",
+                      "icon": "fa-face-smile",
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 150000,
+                      "maxPrice": 200000,
+                      "minDuration": 45,
+                      "maxDuration": 60,
+                      "price": null
+                  },
+                  {
+                      "id": 14,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "name": "Whitening Facial",
+                      "description": "Specialized facial treatment to brighten skin tone, reduce dark spots, and improve complexion.",
+                      "icon": "fa-star",
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 200000,
+                      "maxPrice": 200000,
+                      "minDuration": 45,
+                      "maxDuration": 60,
+                      "price": null
+                  },
+                  {
+                      "id": 15,
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "name": "Anti-Aging Facial",
+                      "description": "Advanced facial treatment to reduce fine lines, wrinkles, and signs of aging using premium anti-aging products.",
+                      "icon": "fa-hourglass-half",
+                      "sortOrder": 3,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 250000,
+                      "maxPrice": 250000,
+                      "minDuration": 45,
+                      "maxDuration": 60,
+                      "price": null
+                  },
+                  {
+                      "id": 16,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "name": "Paket Relax",
+                      "description": "Perfect combination for ultimate relaxation. Includes Balinese Massage and Body Scrub.",
+                      "icon": "fa-peace",
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 250000,
+                      "maxPrice": 300000,
+                      "minDuration": 120,
+                      "maxDuration": 150,
+                      "price": null
+                  },
+                  {
+                      "id": 17,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "name": "Paket Spa",
+                      "description": "Complete spa experience. Includes Aromatherapy Massage, Body Scrub, and Facial.",
+                      "icon": "fa-spa",
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 350000,
+                      "maxPrice": 400000,
+                      "minDuration": 150,
+                      "maxDuration": 180,
+                      "price": null
+                  },
+                  {
+                      "id": 18,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "name": "Paket Premium",
+                      "description": "Luxury spa package with Hot Stone Massage, Body Wrap, and Anti-Aging Facial.",
+                      "icon": "fa-crown",
+                      "sortOrder": 3,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 500000,
+                      "maxPrice": 575000,
+                      "minDuration": 180,
+                      "maxDuration": 210,
+                      "price": null
+                  },
+                  {
+                      "id": 19,
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "name": "Paket Couple",
+                      "description": "Romantic couple experience. Includes Swedish Massage and Body Scrub for two people in VIP room.",
+                      "icon": "fa-heart",
+                      "sortOrder": 4,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 500000,
+                      "maxPrice": 600000,
+                      "minDuration": 120,
+                      "maxDuration": 150,
+                      "price": null
+                  }
+              ]
+          }
+
+docs: ✅ Langsung pakai. Return semua service aktif dengan info min/max price & duration.

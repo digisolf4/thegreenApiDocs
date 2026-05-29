@@ -1,0 +1,138 @@
+info:
+  name: Store
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/shifts"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"code\": \"SHIFT01\",\r
+
+      \  \"name\": \"Shift Pagi\",\r
+
+      \  \"description\": \"Shift kerja pagi untuk operasional\",\r
+
+      \  \"startTime\": \"08:00\",\r
+
+      \  \"endTime\": \"17:00\",\r
+
+      \  \"breakMinutes\": 60\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/shifts"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"SHIFT01\",\r
+
+          \  \"name\": \"Shift Pagi\",\r
+
+          \  \"description\": \"Shift kerja pagi untuk operasional\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 01:50:13 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 74ca05cc-0fa3-4431-b6c0-2d2cc8d66ae8
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Shift created successfully."
+              },
+              "data": {
+                  "id": 4,
+                  "companyId": 1,
+                  "code": "SHIFT01",
+                  "name": "Shift Pagi",
+                  "description": "Shift kerja pagi untuk operasional",
+                  "startTime": "08:00",
+                  "endTime": "17:00",
+                  "breakMinutes": 60,
+                  "employeeCount": 0,
+                  "createdAt": "2026-04-18T01:50:12.9977001Z",
+                  "updatedAt": "2026-04-18T01:50:12.9977001Z"
+              }
+          }
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/shifts"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"SHIFT01\",\r
+
+          \  \"name\": \"Shift Pagi\",\r
+
+          \  \"description\": \"Shift kerja pagi untuk operasional\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 01:50:29 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 762897fb-b393-42c9-b618-b9e4210659c5
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "Shift with code 'SHIFT01' already exists in this company."
+              },
+              "data": null
+          }

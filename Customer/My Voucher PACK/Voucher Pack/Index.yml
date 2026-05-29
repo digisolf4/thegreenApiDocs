@@ -1,0 +1,1386 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/customer/service-packages?Page=1&PageSize=10"
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/customer/service-packages?Page=1&PageSize=10"
+      method: GET
+      params:
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 24 Apr 2026 01:50:29 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 35a373bc-981c-4ac4-b9fa-eff67b200f77
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 2,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/customer/service-packages",
+                      "total": 11,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 11,
+                          "code": "PGK/002",
+                          "codePrefix": "JKW",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 1,
+                          "name": "10 Hair Treatment Voucher Pack",
+                          "description": "Paket hemat untuk perawatan rambut lengkap",
+                          "icon": "hair-package-icon",
+                          "color": "#FF5733",
+                          "sortOrder": 1,
+                          "basicPrice": 120000,
+                          "price": 120000,
+                          "durationExpired": 1,
+                          "duration": "year",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 1,
+                          "branchServiceVariantId": 1,
+                          "quantity": 10,
+                          "servicePackageRules": [
+                              {
+                                  "id": 81,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-23T02:24:27.587535Z",
+                                  "updatedAt": "2026-04-23T02:24:27.587535Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 1,
+                              "name": "Massage",
+                              "description": "Various massage treatments",
+                              "icon": "fa-hand-sparkles",
+                              "color": "#8b5cf6",
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 1,
+                              "categoryId": 1,
+                              "categoryName": "",
+                              "name": "Balinese Massage",
+                              "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body.",
+                              "icon": null,
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 1,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 1,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 150000,
+                              "isActive": true,
+                              "sortOrder": 1,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-23T02:24:27.587535Z",
+                          "updatedAt": "2026-04-23T02:24:27.587535Z"
+                      },
+                      {
+                          "id": 1,
+                          "code": "PKG-BALI-001",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 1,
+                          "name": "5 Balinese Massage Voucher",
+                          "description": "Voucher untuk lima sesi Balinese Massage 60 menit. Cocok untuk relaksasi dan menghilangkan stres.",
+                          "icon": "fa-spa",
+                          "color": "#8b5cf6",
+                          "sortOrder": 1,
+                          "basicPrice": 150000,
+                          "price": 150000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 1,
+                          "branchServiceVariantId": 1,
+                          "quantity": 5,
+                          "servicePackageRules": [
+                              {
+                                  "id": 1,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 2,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 3,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 4,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 5,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 6,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 7,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 8,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 1,
+                              "name": "Massage",
+                              "description": "Various massage treatments",
+                              "icon": "fa-hand-sparkles",
+                              "color": "#8b5cf6",
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 1,
+                              "categoryId": 1,
+                              "categoryName": "",
+                              "name": "Balinese Massage",
+                              "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body.",
+                              "icon": null,
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 1,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 1,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 150000,
+                              "isActive": true,
+                              "sortOrder": 1,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      },
+                      {
+                          "id": 5,
+                          "code": "PKG-AROM-005",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 1,
+                          "name": "5 Aromatherapy Massage Voucher",
+                          "description": "Voucher untuk lima sesi Aromatherapy Massage 60 menit. Pijat dengan minyak esensial untuk relaksasi maksimal.",
+                          "icon": "fa-crown",
+                          "color": "#06b6d4",
+                          "sortOrder": 5,
+                          "basicPrice": 180000,
+                          "price": 180000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 3,
+                          "branchServiceVariantId": 7,
+                          "quantity": 5,
+                          "servicePackageRules": [
+                              {
+                                  "id": 33,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 34,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 35,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 36,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 37,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 38,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 39,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 40,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 1,
+                              "name": "Massage",
+                              "description": "Various massage treatments",
+                              "icon": "fa-hand-sparkles",
+                              "color": "#8b5cf6",
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 3,
+                              "categoryId": 1,
+                              "categoryName": "",
+                              "name": "Aromatherapy Massage",
+                              "description": "Relaxing massage using essential oils extracted from herbs and flowers to promote healing and relaxation.",
+                              "icon": null,
+                              "sortOrder": 3,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 7,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 7,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 180000,
+                              "isActive": true,
+                              "sortOrder": 3,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      },
+                      {
+                          "id": 6,
+                          "code": "PKG-SWED-006",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 1,
+                          "name": "10 Swedish Massage Voucher",
+                          "description": "Voucher untuk sepuluh sesi Swedish Massage 60 menit. Teknik pijat klasik untuk relaksasi dan sirkulasi darah.",
+                          "icon": "fa-heart",
+                          "color": "#ef4444",
+                          "sortOrder": 6,
+                          "basicPrice": 175000,
+                          "price": 175000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 2,
+                          "branchServiceVariantId": 4,
+                          "quantity": 10,
+                          "servicePackageRules": [
+                              {
+                                  "id": 41,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 42,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 43,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 44,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 45,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 46,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 47,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 48,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 1,
+                              "name": "Massage",
+                              "description": "Various massage treatments",
+                              "icon": "fa-hand-sparkles",
+                              "color": "#8b5cf6",
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 2,
+                              "categoryId": 1,
+                              "categoryName": "",
+                              "name": "Swedish Massage",
+                              "description": "Classic Western massage using long gliding strokes, kneading, friction, tapping, and vibration techniques to relax muscles and improve circulation.",
+                              "icon": null,
+                              "sortOrder": 2,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 4,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 4,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 175000,
+                              "isActive": true,
+                              "sortOrder": 2,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      },
+                      {
+                          "id": 2,
+                          "code": "PKG-DEEP-002",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 2,
+                          "name": "10 Deep Tissue Massage Voucher",
+                          "description": "Voucher untuk sepuluh sesi Deep Tissue Massage 60 menit. Terapi untuk mengatasi nyeri otot dan ketegangan.",
+                          "icon": "fa-heart-pulse",
+                          "color": "#f97316",
+                          "sortOrder": 2,
+                          "basicPrice": 200000,
+                          "price": 200000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 7,
+                          "branchServiceVariantId": 17,
+                          "quantity": 10,
+                          "servicePackageRules": [
+                              {
+                                  "id": 9,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 10,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 11,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 12,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 13,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 14,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 15,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 16,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 2,
+                              "name": "Therapy",
+                              "description": "Therapeutic treatments",
+                              "icon": "fa-heart-pulse",
+                              "color": "#f97316",
+                              "sortOrder": 2,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 7,
+                              "categoryId": 2,
+                              "categoryName": "",
+                              "name": "Deep Tissue Massage",
+                              "description": "Intensive massage focusing on realigning deeper layers of muscles and connective tissue. Great for chronic pain and stiffness.",
+                              "icon": null,
+                              "sortOrder": 2,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 17,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 17,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 200000,
+                              "isActive": true,
+                              "sortOrder": 7,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      },
+                      {
+                          "id": 7,
+                          "code": "PKG-HOTS-007",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 2,
+                          "name": "5 Hot Stone Massage Voucher",
+                          "description": "Voucher untuk lima sesi Hot Stone Massage 75 menit. Terapi panas batu untuk relaksasi mendalam.",
+                          "icon": "fa-fire",
+                          "color": "#f59e0b",
+                          "sortOrder": 7,
+                          "basicPrice": 200000,
+                          "price": 200000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 5,
+                          "branchServiceVariantId": 13,
+                          "quantity": 5,
+                          "servicePackageRules": [
+                              {
+                                  "id": 49,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 50,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 51,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 52,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 53,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 54,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 55,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 56,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 2,
+                              "name": "Therapy",
+                              "description": "Therapeutic treatments",
+                              "icon": "fa-heart-pulse",
+                              "color": "#f97316",
+                              "sortOrder": 2,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 5,
+                              "categoryId": 1,
+                              "categoryName": "",
+                              "name": "Hot Stone Massage",
+                              "description": "Therapeutic massage using smooth, heated stones to warm up tight muscles and promote deep relaxation.",
+                              "icon": null,
+                              "sortOrder": 5,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 13,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 13,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 200000,
+                              "isActive": true,
+                              "sortOrder": 5,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      },
+                      {
+                          "id": 9,
+                          "code": "PKG-REFL-009",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 2,
+                          "name": "5 Reflexology Voucher",
+                          "description": "Voucher untuk lima sesi Reflexology 45 menit. Pijat titik refleksi kaki untuk kesehatan tubuh.",
+                          "icon": "fa-shoe-prints",
+                          "color": "#6366f1",
+                          "sortOrder": 9,
+                          "basicPrice": 125000,
+                          "price": 125000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 6,
+                          "branchServiceVariantId": 15,
+                          "quantity": 5,
+                          "servicePackageRules": [
+                              {
+                                  "id": 65,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 66,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 67,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 68,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 69,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 70,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 71,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 72,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 2,
+                              "name": "Therapy",
+                              "description": "Therapeutic treatments",
+                              "icon": "fa-heart-pulse",
+                              "color": "#f97316",
+                              "sortOrder": 2,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 6,
+                              "categoryId": 2,
+                              "categoryName": "",
+                              "name": "Reflexology",
+                              "description": "Foot massage focusing on pressure points in the feet that correspond to different organs and systems in the body.",
+                              "icon": null,
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 15,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 15,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 125000,
+                              "isActive": true,
+                              "sortOrder": 6,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      },
+                      {
+                          "id": 3,
+                          "code": "PKG-BODY-003",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 3,
+                          "name": "5 Body Scrub Voucher",
+                          "description": "Voucher untuk lima sesi Body Scrub 45 menit. Mengangkat sel kulit mati dan melembutkan kulit.",
+                          "icon": "fa-pump-soap",
+                          "color": "#059669",
+                          "sortOrder": 3,
+                          "basicPrice": 125000,
+                          "price": 125000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 10,
+                          "branchServiceVariantId": 23,
+                          "quantity": 5,
+                          "servicePackageRules": [
+                              {
+                                  "id": 17,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 18,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 19,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 20,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 21,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 22,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 23,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 24,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 3,
+                              "name": "Body Care",
+                              "description": "Body care treatments",
+                              "icon": "fa-pump-soap",
+                              "color": "#059669",
+                              "sortOrder": 3,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 10,
+                              "categoryId": 3,
+                              "categoryName": "",
+                              "name": "Body Scrub",
+                              "description": "Exfoliating treatment to remove dead skin cells, improve circulation, and leave skin smooth and radiant.",
+                              "icon": null,
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 23,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 23,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 125000,
+                              "isActive": true,
+                              "sortOrder": 10,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      },
+                      {
+                          "id": 10,
+                          "code": "PKG-MASK-010",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 3,
+                          "name": "10 Body Mask Voucher",
+                          "description": "Voucher untuk sepuluh sesi Body Mask 45 menit. Masker tubuh untuk nutrisi dan kelembaban kulit.",
+                          "icon": "fa-spray-can",
+                          "color": "#14b8a6",
+                          "sortOrder": 10,
+                          "basicPrice": 150000,
+                          "price": 150000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 11,
+                          "branchServiceVariantId": 25,
+                          "quantity": 10,
+                          "servicePackageRules": [
+                              {
+                                  "id": 73,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 74,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 75,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 76,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 77,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 78,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 79,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 80,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 3,
+                              "name": "Body Care",
+                              "description": "Body care treatments",
+                              "icon": "fa-pump-soap",
+                              "color": "#059669",
+                              "sortOrder": 3,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 11,
+                              "categoryId": 3,
+                              "categoryName": "",
+                              "name": "Body Mask",
+                              "description": "Nourishing body treatment using natural ingredients to hydrate, detoxify, and rejuvenate the skin.",
+                              "icon": null,
+                              "sortOrder": 2,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 25,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 25,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 150000,
+                              "isActive": true,
+                              "sortOrder": 11,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      },
+                      {
+                          "id": 4,
+                          "code": "PKG-FACE-004",
+                          "codePrefix": "PKG",
+                          "companyId": 1,
+                          "branchId": 0,
+                          "categoryId": 4,
+                          "name": "10 Basic Facial Voucher",
+                          "description": "Voucher untuk sepuluh sesi Basic Facial 60 menit. Perawatan wajah dasar untuk kulit sehat dan bersih.",
+                          "icon": "fa-face-smile",
+                          "color": "#ec4899",
+                          "sortOrder": 4,
+                          "basicPrice": 150000,
+                          "price": 150000,
+                          "durationExpired": 90,
+                          "duration": "day",
+                          "validFrom": null,
+                          "validUntil": null,
+                          "maxUsage": null,
+                          "maxUsagePerUser": null,
+                          "usedCount": 0,
+                          "serviceId": 13,
+                          "branchServiceVariantId": 29,
+                          "quantity": 10,
+                          "servicePackageRules": [
+                              {
+                                  "id": 25,
+                                  "entityType": "Branch",
+                                  "entityId": 1,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 26,
+                                  "entityType": "Branch",
+                                  "entityId": 2,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 27,
+                                  "entityType": "Branch",
+                                  "entityId": 3,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 28,
+                                  "entityType": "Branch",
+                                  "entityId": 4,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 29,
+                                  "entityType": "Branch",
+                                  "entityId": 5,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 30,
+                                  "entityType": "Branch",
+                                  "entityId": 6,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 31,
+                                  "entityType": "Branch",
+                                  "entityId": 7,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              },
+                              {
+                                  "id": 32,
+                                  "entityType": "Branch",
+                                  "entityId": 8,
+                                  "name": "",
+                                  "createdAt": "2026-04-22T09:57:55.991045Z",
+                                  "updatedAt": "2026-04-22T09:57:55.991045Z"
+                              }
+                          ],
+                          "category": {
+                              "id": 4,
+                              "name": "Facial",
+                              "description": "Facial treatments",
+                              "icon": "fa-face-smile",
+                              "color": "#ec4899",
+                              "sortOrder": 4,
+                              "isActive": true,
+                              "serviceCount": 0
+                          },
+                          "service": {
+                              "id": 13,
+                              "categoryId": 4,
+                              "categoryName": "",
+                              "name": "Basic Facial",
+                              "description": "Rejuvenating facial treatment that cleanses, exfoliates, and nourishes the skin for a healthy glow.",
+                              "icon": null,
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "branchId": null,
+                              "branchName": null
+                          },
+                          "branchServiceVariant": {
+                              "id": 29,
+                              "branchId": 1,
+                              "branchName": null,
+                              "serviceVariantId": 29,
+                              "serviceVariantLabel": null,
+                              "serviceVariantDuration": null,
+                              "serviceVariantDefaultPrice": null,
+                              "serviceName": null,
+                              "price": 150000,
+                              "isActive": true,
+                              "sortOrder": 13,
+                              "notes": null,
+                              "serviceVariant": null,
+                              "createdAt": "2026-04-22T09:57:52.228999Z",
+                              "updatedAt": "2026-04-22T09:57:52.228999Z"
+                          },
+                          "createdAt": "2026-04-22T09:57:55.945886Z",
+                          "updatedAt": "2026-04-22T09:57:55.945886Z"
+                      }
+                  ]
+              }
+          }

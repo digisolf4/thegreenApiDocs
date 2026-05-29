@@ -1,0 +1,160 @@
+info:
+  name: Store
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/companies"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: "{\r
+
+      \  \"code\": \"COMP001\",\r
+
+      \  \"name\": \"PT Contoh Perusahaan\",\r
+
+      \  \"parentId\": 1,\r
+
+      \  \"description\": \"Perusahaan bergerak di bidang teknologi\",\r
+
+      \  \"address\": \"Jl. Sudirman No. 123, Jakarta\",\r
+
+      \  \"phone\": \"081234567890\",\r
+
+      \  \"email\": \"info@contoh.com\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/companies"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"COMP002\",\r
+
+          \  \"name\": \"PT Contoh Perusahaan\",\r
+
+          \  \"parentId\": 1,\r
+
+          \  \"description\": \"Perusahaan bergerak di bidang teknologi\",\r
+
+          \  \"address\": \"Jl. Sudirman No. 123, Jakarta\",\r
+
+          \  \"phone\": \"081234567890\",\r
+
+          \  \"email\": \"info@contoh.com\"\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 16 Apr 2026 07:02:05 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: e89acbfc-1e66-4632-a116-973a9125c8b5
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Company created successfully."
+              },
+              "data": {
+                  "id": 3,
+                  "code": "COMP002",
+                  "name": "PT Contoh Perusahaan",
+                  "parentId": 1,
+                  "description": "Perusahaan bergerak di bidang teknologi",
+                  "address": "Jl. Sudirman No. 123, Jakarta",
+                  "phone": "081234567890",
+                  "email": "info@contoh.com",
+                  "branchCount": 0,
+                  "departmentCount": 0,
+                  "positionCount": 0,
+                  "shiftCount": 0,
+                  "employeeCount": 0,
+                  "childCompanies": [],
+                  "createdAt": "2026-04-16T07:02:05.8115795Z",
+                  "updatedAt": "2026-04-16T07:02:05.8115795Z"
+              }
+          }
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/companies"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"COMP001\",\r
+
+          \  \"name\": \"PT Contoh Perusahaan\",\r
+
+          \  \"parentId\": 1,\r
+
+          \  \"description\": \"Perusahaan bergerak di bidang teknologi\",\r
+
+          \  \"address\": \"Jl. Sudirman No. 123, Jakarta\",\r
+
+          \  \"phone\": \"081234567890\",\r
+
+          \  \"email\": \"info@contoh.com\"\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 16 Apr 2026 07:02:19 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 9b38ba71-fb27-4fc9-9b9e-2b85b810125e
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "Company with code 'COMP001' already exists."
+              },
+              "data": null
+          }

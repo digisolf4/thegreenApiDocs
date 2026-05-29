@@ -1,0 +1,82 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/user-has-branches/?userId=1"
+  params:
+    - name: userId
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/user-has-branches/?userId=2"
+      method: GET
+      params:
+        - name: userId
+          value: "2"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 03:27:30 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: e2462cd2-8068-4ac1-9d54-cf3da21122d1
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 9,
+                      "userId": 2,
+                      "branchId": 1,
+                      "branchName": "Setia Budi",
+                      "isActive": true,
+                      "createdAt": "2026-04-17T03:49:58.823788Z",
+                      "updatedAt": "2026-04-17T03:49:58.823788Z"
+                  },
+                  {
+                      "id": 10,
+                      "userId": 2,
+                      "branchId": 2,
+                      "branchName": "Centre Point",
+                      "isActive": true,
+                      "createdAt": "2026-04-17T03:49:58.823788Z",
+                      "updatedAt": "2026-04-17T03:49:58.823788Z"
+                  },
+                  {
+                      "id": 11,
+                      "userId": 2,
+                      "branchId": 3,
+                      "branchName": "Padang Bulan",
+                      "isActive": true,
+                      "createdAt": "2026-04-17T03:49:58.823788Z",
+                      "updatedAt": "2026-04-17T03:49:58.823788Z"
+                  }
+              ]
+          }

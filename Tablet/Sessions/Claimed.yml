@@ -1,0 +1,127 @@
+info:
+  name: Claimed
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{endpoint}}/tablet/sessions/claim-by-code"
+  headers:
+    - name: X-Device-Token
+      value: "{{deviceToken}}"
+  body:
+    type: json
+    data: |-
+      {
+          "SessionCode" : "SES/202605/0061"
+      }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/tablet/sessions/claim-by-code"
+      method: POST
+      headers:
+        - name: X-Device-Token
+          value: "{{deviceToken}}"
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SessionCode\" : \"SES/202604/0001\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 04 May 2026 07:03:44 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 83347e69-6861-4fbe-b52e-cb2c275fb9b9
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Sesi berhasil diklaim"
+              },
+              "data": {
+                  "id": 1,
+                  "sessionCode": "SES/202604/0001",
+                  "saleId": 2,
+                  "saleCode": "SO/202604/0001-28114158",
+                  "saleItemId": 2,
+                  "voucherId": null,
+                  "voucherCode": null,
+                  "memberId": 4,
+                  "memberName": "Alex",
+                  "memberPhone": "85277532508",
+                  "therapistId": 5,
+                  "therapistName": "Linda Kusuma",
+                  "therapistCode": "EMP-005",
+                  "serviceVariantId": 1,
+                  "serviceVariantName": "Standard",
+                  "serviceName": "Balinese Massage Standard",
+                  "serviceDuration": 60,
+                  "servicePrice": 150000,
+                  "roomId": 1,
+                  "roomName": "Room 1",
+                  "bodyPreferences": [
+                      "{\"areas\": [\"Shoulder\", \"Back\"], \"intensity\": \"Medium\"}"
+                  ],
+                  "sessionDate": "2026-04-28",
+                  "scheduledTime": "13:48:31.1288070",
+                  "startTime": "2026-04-30T08:02:28.5513Z",
+                  "endTime": "2026-04-28T07:39:36.047348Z",
+                  "durationActual": 22,
+                  "status": "claimed",
+                  "statusName": "Claimed",
+                  "rating": 5,
+                  "ratingComment": "asas",
+                  "ratingAt": "2026-04-29T07:59:16Z",
+                  "commissionAmount": 37500,
+                  "commissionRate": null,
+                  "commissionBonus": 0,
+                  "commissionIsPaid": false,
+                  "notes": "Redeemed from voucher: PKGZYRRL",
+                  "totalVisited": 5,
+                  "lastVisited": [
+                      {
+                          "sessionCode": "SES/202604/0002",
+                          "date": "2026-04-28",
+                          "rate": 5
+                      },
+                      {
+                          "sessionCode": "SES/202604/0003",
+                          "date": "2026-04-28",
+                          "rate": 5
+                      },
+                      {
+                          "sessionCode": "SES/202604/0004",
+                          "date": "2026-04-28",
+                          "rate": 5
+                      },
+                      {
+                          "sessionCode": "SES/202604/0005",
+                          "date": "2026-04-28",
+                          "rate": 5
+                      }
+                  ],
+                  "createdAt": "2026-04-28T06:48:31.23182Z"
+              }
+          }

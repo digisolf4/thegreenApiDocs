@@ -1,0 +1,316 @@
+info:
+  name: Index
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/employees?Page=1&PageSize=10&SortColumn=createdat&SortDirection=desc"
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: Test
+      type: query
+      disabled: true
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+    - name: DepartmentId
+      value: "1"
+      type: query
+      disabled: true
+    - name: PositionId
+      value: "1"
+      type: query
+      disabled: true
+    - name: EmploymentStatus
+      value: "1"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/employees?Page=1&PageSize=10&SortColumn=FullName&SortDirection=desc"
+      method: GET
+      params:
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: SortColumn
+          value: FullName
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+        - name: DepartmentId
+          value: "1"
+          type: query
+          disabled: true
+        - name: PositionId
+          value: "1"
+          type: query
+          disabled: true
+        - name: EmploymentStatus
+          value: "1"
+          type: query
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:47:11 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 58d952ef-9714-44ca-9176-4a497e214c90
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/master/employees",
+                      "total": 8,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 2,
+                          "companyId": 1,
+                          "departmentId": 2,
+                          "positionId": 2,
+                          "employeeCode": "EMP-002",
+                          "fullName": "Siti Aminah",
+                          "nickname": "Bu Siti",
+                          "gender": 0,
+                          "dateOfBirth": null,
+                          "phone": "081111000002",
+                          "email": "siti@thegreenspa.co.id",
+                          "address": "Jl. Setia Budi No. 100, Medan",
+                          "hireDate": "2021-03-10",
+                          "employmentStatus": 0,
+                          "bankAccountNumber": null,
+                          "bankName": null,
+                          "emergencyContactName": null,
+                          "emergencyContactPhone": null,
+                          "emergencyContactRelationship": null,
+                          "photoUrl": null,
+                          "notes": null,
+                          "createdAt": "2026-04-17T03:49:57.935421Z",
+                          "updatedAt": "2026-04-17T03:49:57.935421Z"
+                      },
+                      {
+                          "id": 6,
+                          "companyId": 1,
+                          "departmentId": 2,
+                          "positionId": 4,
+                          "employeeCode": "EMP-006",
+                          "fullName": "Rina Wijaya",
+                          "nickname": "Mbak Rina",
+                          "gender": 0,
+                          "dateOfBirth": null,
+                          "phone": "081111000006",
+                          "email": "rina@thegreenspa.co.id",
+                          "address": "Jl. Asia No. 50, Medan",
+                          "hireDate": "2023-04-10",
+                          "employmentStatus": 0,
+                          "bankAccountNumber": null,
+                          "bankName": null,
+                          "emergencyContactName": null,
+                          "emergencyContactPhone": null,
+                          "emergencyContactRelationship": null,
+                          "photoUrl": null,
+                          "notes": null,
+                          "createdAt": "2026-04-17T03:49:57.935421Z",
+                          "updatedAt": "2026-04-17T03:49:57.935421Z"
+                      },
+                      {
+                          "id": 1,
+                          "companyId": 1,
+                          "departmentId": 1,
+                          "positionId": 1,
+                          "employeeCode": "EMP-001",
+                          "fullName": "Rahmat Hidayat",
+                          "nickname": "Pak Rahmat",
+                          "gender": 1,
+                          "dateOfBirth": null,
+                          "phone": "081111000001",
+                          "email": "rahmat@thegreenspa.co.id",
+                          "address": "Jl. Setia Budi No. 50, Medan",
+                          "hireDate": "2020-01-15",
+                          "employmentStatus": 0,
+                          "bankAccountNumber": null,
+                          "bankName": null,
+                          "emergencyContactName": null,
+                          "emergencyContactPhone": null,
+                          "emergencyContactRelationship": null,
+                          "photoUrl": null,
+                          "notes": null,
+                          "createdAt": "2026-04-17T03:49:57.935421Z",
+                          "updatedAt": "2026-04-17T03:49:57.935421Z"
+                      },
+                      {
+                          "id": 5,
+                          "companyId": 1,
+                          "departmentId": 2,
+                          "positionId": 4,
+                          "employeeCode": "EMP-005",
+                          "fullName": "Linda Kusuma",
+                          "nickname": "Mbak Linda",
+                          "gender": 0,
+                          "dateOfBirth": null,
+                          "phone": "081111000005",
+                          "email": "linda@thegreenspa.co.id",
+                          "address": "Jl. Sudirman No. 25, Medan",
+                          "hireDate": "2023-02-01",
+                          "employmentStatus": 0,
+                          "bankAccountNumber": null,
+                          "bankName": null,
+                          "emergencyContactName": null,
+                          "emergencyContactPhone": null,
+                          "emergencyContactRelationship": null,
+                          "photoUrl": null,
+                          "notes": null,
+                          "createdAt": "2026-04-17T03:49:57.935421Z",
+                          "updatedAt": "2026-04-17T03:49:57.935421Z"
+                      },
+                      {
+                          "id": 7,
+                          "companyId": 1,
+                          "departmentId": 2,
+                          "positionId": 5,
+                          "employeeCode": "EMP-007",
+                          "fullName": "Joko Susilo",
+                          "nickname": "Pak Joko",
+                          "gender": 1,
+                          "dateOfBirth": null,
+                          "phone": "081111000007",
+                          "email": "joko@thegreenspa.co.id",
+                          "address": "Jl. Imam Bonjol No. 35, Medan",
+                          "hireDate": "2023-01-05",
+                          "employmentStatus": 0,
+                          "bankAccountNumber": null,
+                          "bankName": null,
+                          "emergencyContactName": null,
+                          "emergencyContactPhone": null,
+                          "emergencyContactRelationship": null,
+                          "photoUrl": null,
+                          "notes": null,
+                          "createdAt": "2026-04-17T03:49:57.935421Z",
+                          "updatedAt": "2026-04-17T03:49:57.935421Z"
+                      },
+                      {
+                          "id": 3,
+                          "companyId": 1,
+                          "departmentId": 2,
+                          "positionId": 3,
+                          "employeeCode": "EMP-003",
+                          "fullName": "Dewi Sartika",
+                          "nickname": "Mbak Dewi",
+                          "gender": 0,
+                          "dateOfBirth": null,
+                          "phone": "081111000003",
+                          "email": "dewi@thegreenspa.co.id",
+                          "address": "Jl. Gatot Subroto No. 15, Medan",
+                          "hireDate": "2022-06-01",
+                          "employmentStatus": 0,
+                          "bankAccountNumber": null,
+                          "bankName": null,
+                          "emergencyContactName": null,
+                          "emergencyContactPhone": null,
+                          "emergencyContactRelationship": null,
+                          "photoUrl": null,
+                          "notes": null,
+                          "createdAt": "2026-04-17T03:49:57.935421Z",
+                          "updatedAt": "2026-04-17T03:49:57.935421Z"
+                      },
+                      {
+                          "id": 8,
+                          "companyId": 1,
+                          "departmentId": 2,
+                          "positionId": 6,
+                          "employeeCode": "EMP-008",
+                          "fullName": "Bambang Pratama",
+                          "nickname": "Pak Bambang",
+                          "gender": 1,
+                          "dateOfBirth": null,
+                          "phone": "081111000008",
+                          "email": "bambang@thegreenspa.co.id",
+                          "address": "Jl. Diponegoro No. 75, Medan",
+                          "hireDate": "2022-11-20",
+                          "employmentStatus": 0,
+                          "bankAccountNumber": null,
+                          "bankName": null,
+                          "emergencyContactName": null,
+                          "emergencyContactPhone": null,
+                          "emergencyContactRelationship": null,
+                          "photoUrl": null,
+                          "notes": null,
+                          "createdAt": "2026-04-17T03:49:57.935421Z",
+                          "updatedAt": "2026-04-17T03:49:57.935421Z"
+                      },
+                      {
+                          "id": 4,
+                          "companyId": 1,
+                          "departmentId": 2,
+                          "positionId": 3,
+                          "employeeCode": "EMP-004",
+                          "fullName": "Ahmad Fauzi",
+                          "nickname": "Bang Ahmad",
+                          "gender": 1,
+                          "dateOfBirth": null,
+                          "phone": "081111000004",
+                          "email": "ahmad@thegreenspa.co.id",
+                          "address": "Jl. Padang Bulan No. 20, Medan",
+                          "hireDate": "2022-08-15",
+                          "employmentStatus": 0,
+                          "bankAccountNumber": null,
+                          "bankName": null,
+                          "emergencyContactName": null,
+                          "emergencyContactPhone": null,
+                          "emergencyContactRelationship": null,
+                          "photoUrl": null,
+                          "notes": null,
+                          "createdAt": "2026-04-17T03:49:57.935421Z",
+                          "updatedAt": "2026-04-17T03:49:57.935421Z"
+                      }
+                  ]
+              }
+          }
+
+docs: StartFragment   /// Filter by employment status (0 = Active, 1 = On Leave, 2 = Terminated)EndFragment

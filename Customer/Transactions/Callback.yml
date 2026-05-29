@@ -1,0 +1,124 @@
+info:
+  name: Callback
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{endpoint}}/transactions/callback"
+  body:
+    type: json
+    data: |-
+      {
+        "va_numbers": [
+          {
+            "va_number": "9881634031619285",
+            "bank": "bni"
+          }
+        ],
+        "transaction_time": "2026-05-28 16:49:22",
+        "transaction_status": "pending",
+        "transaction_id": "8ad313e2-3a3f-44d2-a36e-6962f079c6f1",
+        "status_message": "midtrans payment notification",
+        "status_code": "201",
+        "signature_key": "02184431e1f5c9f89574fe9d3291f382e8ecb3c32f18847a04d4d24960c50638da7ee1e46eb15da72eb766fa07910df1a41356108bdabc6147badcf65fd4c86a",
+        "payment_type": "bank_transfer",
+        "payment_amounts": [],
+        "order_id": "INV/202605/0057",
+        "merchant_id": "G205216340",
+        "gross_amount": "125000.00",
+        "fraud_status": "accept",
+        "expiry_time": "2026-05-28 17:19:48",
+        "customer_details": {
+          "full_name": "John Doe",
+          "email": "john@gmail.com"
+        },
+        "currency": "IDR"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/transactions/callback"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"va_numbers\": [\r
+
+          \    {\r
+
+          \      \"va_number\": \"6340982536273567\",\r
+
+          \      \"bank\": \"cimb\"\r
+
+          \    }\r
+
+          \  ],\r
+
+          \  \"transaction_time\": \"2026-04-25 11:06:05\",\r
+
+          \  \"transaction_status\": \"settlement\",\r
+
+          \  \"transaction_id\": \"389a3243-899f-4af8-837a-f0851a56d51d\",\r
+
+          \  \"status_message\": \"midtrans payment notification\",\r
+
+          \  \"status_code\": \"200\",\r
+
+          \  \"signature_key\": \"4e931cf4b77b43e074482a19b0ef16759214c928b8e975d9530b5e2e0de411406575b0a02f8d5790b2f4860310f8ef21c2fca13d8db09b974fcc7ef11b912d89\",\r
+
+          \  \"settlement_time\": \"2026-04-25 11:06:58\",\r
+
+          \  \"payment_type\": \"bank_transfer\",\r
+
+          \  \"payment_amounts\": [],\r
+
+          \  \"order_id\": \"SO/202604/4942-25110635\",\r
+
+          \  \"merchant_id\": \"G205216340\",\r
+
+          \  \"gross_amount\": \"150000.00\",\r
+
+          \  \"fraud_status\": \"accept\",\r
+
+          \  \"expiry_time\": \"2026-04-25 11:36:35\",\r
+
+          \  \"customer_details\": {},\r
+
+          \  \"currency\": \"IDR\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Sat, 25 Apr 2026 04:08:16 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: eec88b15-d549-4215-b0f9-7041cb21baf6
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": "Callback processed successfully"
+          }

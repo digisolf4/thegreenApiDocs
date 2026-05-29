@@ -1,0 +1,165 @@
+info:
+  name: Index
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/pos/service/branch/:Id/category?categoryId=4"
+  params:
+    - name: categoryId
+      value: "4"
+      type: query
+    - name: Id
+      value: "1"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/service/branch/:Id/category?categoryId=4"
+      method: GET
+      params:
+        - name: categoryId
+          value: "4"
+          type: query
+        - name: Id
+          value: "1"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Sat, 25 Apr 2026 06:30:08 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: e573513e-08ed-45e9-b93b-b718a4889a22
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 29,
+                      "branchId": 1,
+                      "branchName": "Setia Budi",
+                      "serviceVariantId": 29,
+                      "serviceVariantLabel": "Standard",
+                      "serviceVariantDuration": 45,
+                      "serviceVariantDefaultPrice": 150000,
+                      "serviceName": "Basic Facial",
+                      "price": 150000,
+                      "isActive": true,
+                      "sortOrder": 13,
+                      "notes": null,
+                      "serviceVariant": null,
+                      "createdAt": "2026-04-22T09:57:52.228999Z",
+                      "updatedAt": "2026-04-22T09:57:52.228999Z"
+                  },
+                  {
+                      "id": 30,
+                      "branchId": 1,
+                      "branchName": "Setia Budi",
+                      "serviceVariantId": 30,
+                      "serviceVariantLabel": "Extended",
+                      "serviceVariantDuration": 60,
+                      "serviceVariantDefaultPrice": 200000,
+                      "serviceName": "Basic Facial",
+                      "price": 200000,
+                      "isActive": true,
+                      "sortOrder": 13,
+                      "notes": null,
+                      "serviceVariant": null,
+                      "createdAt": "2026-04-22T09:57:52.228999Z",
+                      "updatedAt": "2026-04-22T09:57:52.228999Z"
+                  },
+                  {
+                      "id": 31,
+                      "branchId": 1,
+                      "branchName": "Setia Budi",
+                      "serviceVariantId": 31,
+                      "serviceVariantLabel": "Standard",
+                      "serviceVariantDuration": 45,
+                      "serviceVariantDefaultPrice": 200000,
+                      "serviceName": "Whitening Facial",
+                      "price": 200000,
+                      "isActive": true,
+                      "sortOrder": 14,
+                      "notes": null,
+                      "serviceVariant": null,
+                      "createdAt": "2026-04-22T09:57:52.228999Z",
+                      "updatedAt": "2026-04-22T09:57:52.228999Z"
+                  },
+                  {
+                      "id": 32,
+                      "branchId": 1,
+                      "branchName": "Setia Budi",
+                      "serviceVariantId": 32,
+                      "serviceVariantLabel": "Extended",
+                      "serviceVariantDuration": 60,
+                      "serviceVariantDefaultPrice": 200000,
+                      "serviceName": "Whitening Facial",
+                      "price": 200000,
+                      "isActive": true,
+                      "sortOrder": 14,
+                      "notes": null,
+                      "serviceVariant": null,
+                      "createdAt": "2026-04-22T09:57:52.228999Z",
+                      "updatedAt": "2026-04-22T09:57:52.228999Z"
+                  },
+                  {
+                      "id": 33,
+                      "branchId": 1,
+                      "branchName": "Setia Budi",
+                      "serviceVariantId": 33,
+                      "serviceVariantLabel": "Standard",
+                      "serviceVariantDuration": 45,
+                      "serviceVariantDefaultPrice": 250000,
+                      "serviceName": "Anti-Aging Facial",
+                      "price": 250000,
+                      "isActive": true,
+                      "sortOrder": 15,
+                      "notes": null,
+                      "serviceVariant": null,
+                      "createdAt": "2026-04-22T09:57:52.228999Z",
+                      "updatedAt": "2026-04-22T09:57:52.228999Z"
+                  },
+                  {
+                      "id": 34,
+                      "branchId": 1,
+                      "branchName": "Setia Budi",
+                      "serviceVariantId": 34,
+                      "serviceVariantLabel": "Extended",
+                      "serviceVariantDuration": 60,
+                      "serviceVariantDefaultPrice": 250000,
+                      "serviceName": "Anti-Aging Facial",
+                      "price": 250000,
+                      "isActive": true,
+                      "sortOrder": 15,
+                      "notes": null,
+                      "serviceVariant": null,
+                      "createdAt": "2026-04-22T09:57:52.228999Z",
+                      "updatedAt": "2026-04-22T09:57:52.228999Z"
+                  }
+              ]
+          }

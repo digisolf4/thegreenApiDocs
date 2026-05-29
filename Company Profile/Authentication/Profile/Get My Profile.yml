@@ -1,0 +1,97 @@
+info:
+  name: Get My Profile
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/customer/profile"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/profile"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 23 Feb 2026 09:59:41 GMT
+        - name: Content-Type
+          value: application/json
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Connection
+          value: keep-alive
+        - name: Server
+          value: cloudflare
+        - name: Nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: X-Correlation-ID
+          value: f9f1dda7-d531-49e4-93d3-982029a9efed
+        - name: X-Served-By
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: Strict-Transport-Security
+          value: max-age=0; includeSubDomains; preload
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Report-To
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=HKwctW%2FK3CjRJj7kiBmOrUBAr2TyZT5DLElfimnbUDdFU9IXByl2f5bfHKN5h%2F4TC%2BD0hnsaA%2FmUUSzn5pZgOAfUKr2dtmSPrIVmoNcORGv3SVh5MsSwGcT%2B7ldNCjnMSTR5fHgNqfOt7Q%3D%3D"}]}'
+        - name: Content-Encoding
+          value: br
+        - name: CF-RAY
+          value: 9d25df334be3fd29-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 2,
+                  "code": "MEM-97460974",
+                  "name": "Immanuel",
+                  "phone": "81263206428",
+                  "email": "immanuel@gmail.com",
+                  "address": null,
+                  "gender": 0,
+                  "genderDisplay": "Male",
+                  "birthDate": "1990-01-01",
+                  "joinDate": "2026-02-21",
+                  "profileImageUrl": null,
+                  "creditBalance": 0,
+                  "stats": {
+                      "totalSessions": 0,
+                      "totalVouchers": 0,
+                      "totalSpent": 0,
+                      "activeVouchers": 0,
+                      "memberSince": "Baru bergabung"
+                  },
+                  "bodyPreferences": []
+              }
+          }
+
+docs: Ambil profil member berdasarkan memberId dari JWT claim.

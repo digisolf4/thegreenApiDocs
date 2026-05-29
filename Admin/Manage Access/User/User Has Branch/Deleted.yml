@@ -1,0 +1,87 @@
+info:
+  name: Deleted
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/user-has-branches/:Id"
+  params:
+    - name: Id
+      value: "15"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/user-has-branches/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "15"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 03:31:29 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c6f64e02-f7a3-4d41-9ba1-ee91d28936b4
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "User-branch association deleted successfully."
+              },
+              "data": null
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/user-has-branches/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "15"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 03:31:39 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: e1bf9689-cbd8-47f7-ba30-aae905e3e6bc
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "User-branch association with ID '15' not found."
+              },
+              "data": null
+          }

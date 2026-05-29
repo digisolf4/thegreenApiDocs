@@ -1,0 +1,1221 @@
+info:
+  name: Summary
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/customer/sale-summary"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "SaleType": 3,
+          "BranchId": 1,
+          "PaymentMethodId": 4,
+          "IsVipRoom" : true,
+          "Items": [
+              {
+                  "ItemType": 0,
+                  "BranchServiceVariantId": 1,
+                  "ServicePackageId": null, // di gunakan untuk pembelian voucher package
+                  "CreditPackageId": null, // di gunakan untuk pembelian CreditPackage
+                  "Notes": null,
+                  "AppointmentDate": "2026-06-30", // 2026-04-30
+                  "StartTime": "08:00", //  "08:00"
+                  "AppointmentNotes": null,
+                  "PersonName" : "Guest1" // jika tidak disi beri default Guest1 dan Guest2 dst
+              },
+              {
+                  "ItemType": 0,
+                  "BranchServiceVariantId": 1,
+                  "ServicePackageId": null, // di gunakan untuk pembelian voucher package
+                  "CreditPackageId": null, // di gunakan untuk pembelian CreditPackage
+                  "Notes": null,
+                  "AppointmentDate": "2026-06-30", // 2026-04-30
+                  "StartTime": "08:00", //  "08:00"
+                  "AppointmentNotes": null,
+                  "PersonName" : "Guest2" // jika tidak disi beri default Guest1 dan Guest2 dst
+              }
+          ]
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: E-wallet
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\" : 0,\r
+
+          \    \"BranchId\" : 1,\r
+
+          \    \"PaymentMethodId\" : 1,\r
+
+          \    \"Items\" : [\r
+
+          \        {\r
+
+          \            \"ItemType\" : 0,\r
+
+          \            \"ServiceVariantId\" : 1,\r
+
+          \            \"Notes\" : null\r
+
+          \        }\r
+
+          \    ]\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 14 Apr 2026 08:50:04 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ade8d56c-a4a0-4f78-b58a-092fbbcd87e3
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 61,
+                  "orderNo": "INV-20260414085004-0001",
+                  "paymentStatus": "Pending",
+                  "paymentType": "qris",
+                  "amount": "150000.00",
+                  "chargeResponseBill": "https://api.sandbox.midtrans.com/v2/qris/ec73baaa-3ed1-4918-9e7a-773f3862c2b0/qr-code",
+                  "expiredAt": "2026-04-14 16:20:04",
+                  "paymentInformations": [
+                      {
+                          "id": 1,
+                          "type": "how_to_pay",
+                          "content": "\r\n<p>Gunakan QRIS melalui aplikasi dompet digital atau mobile banking yang mendukung QRIS.</p>\r\n<ol>\r\n  <li>Buka aplikasi pembayaran di ponsel Anda (contoh: Gopay, OVO, DANA, ShopeePay, mobile banking).</li>\r\n  <li>Pilih menu <em>Scan QR</em> atau <em>Bayar</em>.</li>\r\n  <li>Pindai QR Code yang tampil pada halaman checkout kami.</li>\r\n  <li>Periksa nominal transaksi, lalu konfirmasi pembayaran.</li>\r\n  <li>Masukkan PIN/OTP bila diminta oleh aplikasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot) sampai status pesanan Anda terverifikasi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Pastikan koneksi internet stabil. Jika pembayaran belum terverifikasi setelah beberapa menit, hubungi layanan pelanggan kami dengan bukti transaksi.</p>\r\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 2,
+                          "type": "term",
+                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 1,000</li>\r\n  <li>Maksimum transaksi: Rp 10,000,000</li>\r\n  <li>Waktu proses: Pembayaran umumnya diproses secara instan.</li>\r\n  <li>Biaya admin: Mengikuti kebijakan penyedia layanan (jika ada).</li>\r\n  <li>Pengembalian dana: Mengikuti kebijakan toko dan penyedia pembayaran. Simpan bukti pembayaran untuk klaim.</li>\r\n</ul>\r\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: VA
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\" : 0,\r
+
+          \    \"BranchId\" : 1,\r
+
+          \    \"PaymentMethodId\" : 4,\r
+
+          \    \"Items\" : [\r
+
+          \        {\r
+
+          \            \"ItemType\" : 0,\r
+
+          \            \"ServiceVariantId\" : 1,\r
+
+          \            \"Notes\" : null\r
+
+          \        }\r
+
+          \    ]\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 14 Apr 2026 08:51:39 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 5e778b38-4970-4f38-8eff-674c41896cd8
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 0,
+                  "orderNo": "INV-20260414085138-0001",
+                  "paymentStatus": "Pending",
+                  "paymentType": "bank_transfer",
+                  "amount": "150000.00",
+                  "chargeResponseBill": "09902127605605864022126",
+                  "expiredAt": "2026-04-14 16:21:38",
+                  "paymentInformations": [
+                      {
+                          "id": 7,
+                          "type": "how_to_pay",
+                          "content": "\r\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank BCA menggunakan Virtual Account.</p>\r\n<h4>Via Mobile / Internet Banking</h4>\r\n<ol>\r\n  <li>Login ke aplikasi mobile banking / internet banking BCA.</li>\r\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\r\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\r\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\r\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\r\n</ol>\r\n<h4>Via ATM</h4>\r\n<ol>\r\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\r\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\r\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 8,
+                          "type": "term",
+                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 10,000</li>\r\n  <li>Maksimum transaksi: Rp 100,000,000</li>\r\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\r\n  <li>Penerima: The Green Spa</li>\r\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\r\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\r\n</ul>\r\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: Kredit
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 2,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": null,\r
+
+          \        \"StartTime\": null,\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 21 Apr 2026 07:28:43 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: d050ff3b-38ca-4c0f-9a49-f90b3913510d
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": true
+          }
+  - name: QRIS
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 3,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:14:01 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: bf48abe8-2a17-4309-a4f4-6450cdda25a4
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0cwb7zwow37klnusS5ozHTOOq%2BptzIXidpaXDG2TIm4nA3TfGchIjVudj7J4yYwaptWf0u%2FFbwu0OE%2F9cxBLyIXov6si31nNYZ%2BLPCibRvM%2FeswuPbxD7czrihLEQPm6wCZB8xPpcUt%2B2uTJ5EmMBrl9tMFJJukk42sItFA%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12f721f9fa0c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 35,
+                  "orderNo": "SO/202604/4122-24061401",
+                  "paymentStatus": "Pending",
+                  "paymentType": "qris",
+                  "amount": 142500,
+                  "chargeResponseBill": "https://api.sandbox.midtrans.com/v2/qris/0706fada-a03f-42bd-be6f-7b7df411d189/qr-code",
+                  "expiredAt": "2026-04-24 13:44:01",
+                  "paymentInformations": [
+                      {
+                          "id": 5,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Gunakan QRIS melalui aplikasi dompet digital atau mobile banking yang mendukung QRIS.</p>\n<ol>\n  <li>Buka aplikasi pembayaran di ponsel Anda (contoh: Gopay, OVO, DANA, ShopeePay, mobile banking).</li>\n  <li>Pilih menu <em>Scan QR</em> atau <em>Bayar</em>.</li>\n  <li>Pindai QR Code yang tampil pada halaman checkout kami.</li>\n  <li>Periksa nominal transaksi, lalu konfirmasi pembayaran.</li>\n  <li>Masukkan PIN/OTP bila diminta oleh aplikasi.</li>\n  <li>Simpan bukti pembayaran (screenshot) sampai status pesanan Anda terverifikasi.</li>\n</ol>\n<p><strong>Catatan:</strong> Pastikan koneksi internet stabil. Jika pembayaran belum terverifikasi setelah beberapa menit, hubungi layanan pelanggan kami dengan bukti transaksi.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 6,
+                          "type": "term",
+                          "content": "\n<ul>\n  <li>Minimum transaksi: Rp 1,000</li>\n  <li>Maksimum transaksi: Rp 10,000,000</li>\n  <li>Waktu proses: Pembayaran umumnya diproses secara instan.</li>\n  <li>Biaya admin: Mengikuti kebijakan penyedia layanan (jika ada).</li>\n  <li>Pengembalian dana: Mengikuti kebijakan toko dan penyedia pembayaran. Simpan bukti pembayaran untuk klaim.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: GoPay
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 4,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:14:28 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: 6c0c5db4-7556-41c9-b118-3d5fd2335e84
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VbmHNqe6mNu6%2BfGmx1mJpKjvaqHH5wQyedaWQ30fNM%2BRoNp%2BDARdHji445dNjWry%2BTppAvst8RDEmioHJnOX0t6ba9R2%2Bjx0IzTiw5O2d1xtnPtGPtPC2qy3H75cvnKIPG78l3%2FH4JxQtXhw6zWeRE40L6vMYHkEZavOgPQ%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12f7c95fab0c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 36,
+                  "orderNo": "SO/202604/4122-24061428",
+                  "paymentStatus": "Pending",
+                  "paymentType": "gopay",
+                  "amount": 142500,
+                  "chargeResponseBill": "https://simulator.sandbox.midtrans.com/v2/deeplink/detail?tref=A120260424061428zhy7P9CzGhID&callbackUrl=someapps%3A%2F%2Fcallback%3Forder_id%3DSO%252F202604%252F4122-24061428",
+                  "expiredAt": "2026-04-24 13:44:28",
+                  "paymentInformations": [
+                      {
+                          "id": 7,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Bayar menggunakan GoPay (aplikasi Gojek).</p>\n<ol>\n  <li>Buka aplikasi Gojek dan pastikan saldo GoPay mencukupi.</li>\n  <li>Pilih menu <em>Bayar / Scan</em> atau fitur pembayaran dalam aplikasi.</li>\n  <li>Pindai QR Code pada halaman checkout atau pilih metode pembayaran GoPay saat checkout.</li>\n  <li>Periksa jumlah, lalu konfirmasi. Masukkan PIN GoPay jika diminta.</li>\n  <li>Simpan bukti transaksi (screenshot) sampai status terverifikasi.</li>\n</ol>\n<p><strong>Catatan:</strong> Jika saldo tidak mencukupi, top up GoPay terlebih dahulu sebelum membayar.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 8,
+                          "type": "term",
+                          "content": "\n<ul>\n  <li>Minimum transaksi: Rp 1,000</li>\n  <li>Maksimum transaksi: Rp 10,000,000</li>\n  <li>Waktu proses: Instan setelah konfirmasi di aplikasi.</li>\n  <li>Pengembalian dana: Mengikuti kebijakan toko & GoPay. Hubungi support jika perlu.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: ShoopePay
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 5,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:14:49 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: 3111556b-30a3-4670-9746-bb13c8681f72
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=sLkktFN3fdIioVwzLbMS3eDvwjDcLbgUCC58h0%2BStor9nYckR2G1OSO7qKXLNS4RXAvCz4vwWMt%2FkuClamv%2FqHflgrsheUswKUTGpTeuhGvCbqAOWoGSf3NiPcNCppDnfE06ozk5BnCZYU4a75Ucr9r4n8m6SRJiTAXUpEE%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12f848cb3b0c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 37,
+                  "orderNo": "SO/202604/4122-24061448",
+                  "paymentStatus": "Pending",
+                  "paymentType": "shopeepay",
+                  "amount": 142500,
+                  "chargeResponseBill": "https://simulator.sandbox.midtrans.com/shopeepay/payment-pin?referenceId=A120260424061448jtysQjXQWjID-1",
+                  "expiredAt": "2026-04-24 13:44:48",
+                  "paymentInformations": [
+                      {
+                          "id": 9,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Bayar menggunakan ShopeePay.</p>\n<ol>\n  <li>Buka aplikasi Shopee dan pastikan ShopeePay Anda aktif serta saldo mencukupi.</li>\n  <li>Pilih menu <em>Scan</em> atau pilih ShopeePay saat proses checkout.</li>\n  <li>Pindai QR atau konfirmasi pembayaran di halaman payment gateway.</li>\n  <li>Masukkan PIN/OTP ShopeePay bila diminta.</li>\n  <li>Simpan bukti pembayaran hingga status pesanan terverifikasi.</li>\n</ol>\n<p><strong>Catatan:</strong> Jika memakai voucher atau diskon, pastikan sudah terpakai sebelum konfirmasi pembayaran.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 10,
+                          "type": "term",
+                          "content": "\n<h3>Syarat & Ketentuan — ShopeePay</h3>\n<ul>\n  <li>Minimum transaksi: Rp 1,000</li>\n  <li>Maksimum transaksi: Rp 10,000,000</li>\n  <li>Waktu proses: Instan.</li>\n  <li>Pengembalian dana: Mengikuti kebijakan ShopeePay & toko.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: BCA
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 6,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:15:12 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: d72f1cda-c570-4378-b38f-c1bf5d586991
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=15Ly4XKt1EeLhF0kSTxg464BvnQeYuPNnf6aF5G97WEeT%2F7EwNjTN%2FoQdfPO9C5DRDE%2Bls7HcrqTKsSzvUmglLRvpWfdSI8Yvujz9KCwQpEXYSi1nNoIV2z4g0lcDrURbbumfxScmE2%2B8ILVjoFRFgiDsk22YIfLpuXbcu0%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12f8de3e6a0c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 0,
+                  "orderNo": "SO/202604/4122-24061512",
+                  "paymentStatus": "Pending",
+                  "paymentType": "bank_transfer",
+                  "amount": 142500,
+                  "chargeResponseBill": "16340915352339944707180",
+                  "expiredAt": "2026-04-24 13:45:12",
+                  "paymentInformations": [
+                      {
+                          "id": 11,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank BCA menggunakan Virtual Account.</p>\n<h4>Via Mobile / Internet Banking</h4>\n<ol>\n  <li>Login ke aplikasi mobile banking / internet banking BCA.</li>\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\n</ol>\n<h4>Via ATM</h4>\n<ol>\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\n</ol>\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 12,
+                          "type": "term",
+                          "content": "\n<ul>\n  <li>Minimum transaksi: Rp 10,000</li>\n  <li>Maksimum transaksi: Rp 100,000,000</li>\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\n  <li>Penerima: The Green Spa</li>\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: BNI
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 7,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:15:43 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: b8d846a5-ae3b-49e9-90e7-9b8f306b3fd0
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=kiYdm%2Bgx6zdvkL1ue3pA9rzHG%2FDLVVCjgelpfDrXWSKeT82itMPlTrS4CRCzvI5PtuEcfPfMJE37aLl%2BOPjCHzQi3gZMk5h2w31g7VQ4efr3SoJXBqABJ75RQRrTrMiz2L%2FSjcexJcu9xzqagoaSzW6FBnFy2AawJvALJTo%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12f99b7fd80c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 0,
+                  "orderNo": "SO/202604/4122-24061542",
+                  "paymentStatus": "Pending",
+                  "paymentType": "bank_transfer",
+                  "amount": 142500,
+                  "chargeResponseBill": "9881634058347039",
+                  "expiredAt": "2026-04-24 13:45:42",
+                  "paymentInformations": [
+                      {
+                          "id": 13,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank BNI menggunakan Virtual Account.</p>\n<h4>Via Mobile / Internet Banking</h4>\n<ol>\n  <li>Login ke aplikasi mobile banking / internet banking BNI.</li>\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\n</ol>\n<h4>Via ATM</h4>\n<ol>\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\n</ol>\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 14,
+                          "type": "term",
+                          "content": "\n<ul>\n  <li>Minimum transaksi: Rp 10,000</li>\n  <li>Maksimum transaksi: Rp 100,000,000</li>\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\n  <li>Penerima: The Green Spa</li>\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: BRI
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 8,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:16:07 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: d730e196-8998-46fd-b2b6-6f15c4fd1bd7
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=GFSp9ReXs85b0anail5Gz4sBw5D0%2B7%2BIIiI4ddxd0rwgT0VyP5rJugbDdOTu0vJa7WeI65t6WB%2FsHMt3MgQHLxmA7DGlIvgdgMcoWPGjuOCYjhNeFWoqSBzhGF1xI4dt0NPDe7W5bCWqIQLYDu%2FigQ5tAbkfj4r2wOWAjHo%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12fa334c7f0c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 0,
+                  "orderNo": "SO/202604/4122-24061606",
+                  "paymentStatus": "Pending",
+                  "paymentType": "bank_transfer",
+                  "amount": 142500,
+                  "chargeResponseBill": "163403405215420478",
+                  "expiredAt": "2026-04-24 13:46:06",
+                  "paymentInformations": [
+                      {
+                          "id": 15,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank BRI menggunakan Virtual Account.</p>\n<h4>Via Mobile / Internet Banking</h4>\n<ol>\n  <li>Login ke aplikasi mobile banking / internet banking BRI.</li>\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\n</ol>\n<h4>Via ATM</h4>\n<ol>\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\n</ol>\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 16,
+                          "type": "term",
+                          "content": "\n<ul>\n  <li>Minimum transaksi: Rp 10,000</li>\n  <li>Maksimum transaksi: Rp 100,000,000</li>\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\n  <li>Penerima: The Green Spa</li>\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: Mandiri
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 9,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:16:28 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: 0ee3c121-ead5-493f-8d84-14c5e3d66003
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=rx0cMMZcjWHLkKJir7unyqLDSt%2B%2BWvitwmtoe7e6MEXhA83lwe5c8RsYtvfWUrkIi9HB%2BLGHmHywUUrTBT8EpzOmRndlBkSXbddFknE9YhVvZgtqj8H4MJwy1TPbGJGPJez3xBd%2BYhyQn2JR2VqL%2BEQUJruhjyeD9bv04cQ%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12fab85abc0c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 0,
+                  "orderNo": "SO/202604/4122-24061628",
+                  "paymentStatus": "Pending",
+                  "paymentType": "bank_transfer",
+                  "amount": 142500,
+                  "chargeResponseBill": null,
+                  "expiredAt": "2026-04-24 13:46:28",
+                  "paymentInformations": [
+                      {
+                          "id": 17,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Metode <strong>e-channel</strong> biasanya menggunakan <em>bill key</em> dan <em>biller code</em>. Ikuti salah satu cara berikut:</p>\n<h4>Via ATM Mandiri</h4>\n<ol>\n  <li>Masukkan kartu dan PIN di ATM Mandiri.</li>\n  <li>Pilih <em>Bayar/Beli</em> → <em>Lainnya</em> → <em>Multipayment</em> atau opsi yang sesuai.</li>\n  <li>Masukkan <strong>Biller Code</strong> dan <strong>Bill Key / Nomor Invoice</strong> yang diberikan pada halaman checkout.</li>\n  <li>Periksa data merchant / penerima lalu lanjutkan untuk membayar.</li>\n</ol>\n<h4>Via Mandiri Online</h4>\n<ol>\n  <li>Login ke Mandiri Online atau aplikasi Mandiri.</li>\n  <li>Pilih menu <em>Pembayaran</em> → <em>Multipayment</em> atau opsi e-channel.</li>\n  <li>Isi Biller Code & Bill Key sesuai instruksi pada halaman checkout dan konfirmasi.</li>\n</ol>\n<p><strong>Catatan:</strong> Petunjuk Biller Code & Bill Key tampil di halaman checkout — gunakan data tersebut.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 18,
+                          "type": "term",
+                          "content": "\n<ul>\n  <li>Minimum transaksi: Rp 10,000</li>\n  <li>Maksimum transaksi: Rp 100,000,000</li>\n  <li>Waktu proses: Instan setelah pembayaran diverifikasi oleh sistem bank.</li>\n  <li>Pengembalian dana: Mengikuti kebijakan toko dan pihak bank.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: Permata
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 10,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:16:50 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: e7e5f7b5-0ec4-41b0-8ea7-5144a8ab5e03
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=K0Yfzw%2BKXCs%2F2R%2FDBSfALoG4dGuIQznJKG5IHUJE95uEgwzgKBzv7ZpHgKVeY7e7JO28XMRfuZC1f7j%2FS%2F%2BLBoex9g6cnH30WA5JHXw823BU%2Br0988R7PjqlVq6QSLBJK7eODZIYdTrPdLuHNv8yYgGEtTliAvE9x%2BQmmHk%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12fb409b710c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 0,
+                  "orderNo": "SO/202604/4122-24061650",
+                  "paymentStatus": "Pending",
+                  "paymentType": "bank_transfer",
+                  "amount": 142500,
+                  "chargeResponseBill": "1630090583498474",
+                  "expiredAt": "2026-04-24 13:46:50",
+                  "paymentInformations": [
+                      {
+                          "id": 19,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank Permata menggunakan Virtual Account.</p>\n<h4>Via Mobile / Internet Banking</h4>\n<ol>\n  <li>Login ke aplikasi mobile banking / internet banking Permata.</li>\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\n</ol>\n<h4>Via ATM</h4>\n<ol>\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\n</ol>\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 20,
+                          "type": "term",
+                          "content": "\n<ul>\n  <li>Minimum transaksi: Rp 10,000</li>\n  <li>Maksimum transaksi: Rp 100,000,000</li>\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\n  <li>Penerima: The Green Spa</li>\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+  - name: CIMB
+    request:
+      url: "{{endpoint}}/customer/transactions"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \    \"SaleType\": 0,\r
+
+          \    \"BranchId\": 1,\r
+
+          \    \"PaymentMethodId\": 11,\r
+
+          \    \"Item\": {\r
+
+          \        \"ItemType\": 0,\r
+
+          \        \"BranchServiceVariantId\": 55,\r
+
+          \        \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
+
+          \        \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
+
+          \        \"Notes\": null,\r
+
+          \        \"AppointmentDate\": \"2026-04-30\", // 2026-04-30\r
+
+          \        \"StartTime\": \"08:00\", //  \"08:00\"\r
+
+          \        \"AppointmentNotes\": null\r
+
+          \    }\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Fri, 24 Apr 2026 06:17:04 GMT
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: server
+          value: cloudflare
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: x-correlation-id
+          value: 64f886c1-baf2-4472-bcd0-b52225afe3eb
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=1KltNnfjygE5xfsmoKbEJ3dh2YS6zyC9TwS1JeXcr3pEHB0kSpOBN5eTWs0M6%2F1xYaWlpPf0T8YywVvsa2EB6fXQwZW9FnE94SfGSoWrxF0%2BSvbXp23rRCO5M62a%2FLkSDc1nvZvJkkQK9b7%2FXw4GUz8upVIPOFTV7JtQOEg%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9f12fb9a48b00c16-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "orderId": 0,
+                  "orderNo": "SO/202604/4122-24061704",
+                  "paymentStatus": "Pending",
+                  "paymentType": "bank_transfer",
+                  "amount": 142500,
+                  "chargeResponseBill": "6340117553422350",
+                  "expiredAt": "2026-04-24 13:47:04",
+                  "paymentInformations": [
+                      {
+                          "id": 21,
+                          "type": "how_to_pay",
+                          "content": "\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank CIMB menggunakan Virtual Account.</p>\n<h4>Via Mobile / Internet Banking</h4>\n<ol>\n  <li>Login ke aplikasi mobile banking / internet banking CIMB.</li>\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\n</ol>\n<h4>Via ATM</h4>\n<ol>\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\n</ol>\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\n",
+                          "isActive": false
+                      },
+                      {
+                          "id": 22,
+                          "type": "term",
+                          "content": "\n<ul>\n  <li>Minimum transaksi: Rp 10,000</li>\n  <li>Maksimum transaksi: Rp 100,000,000</li>\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\n  <li>Penerima: The Green Spa</li>\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\n</ul>\n",
+                          "isActive": false
+                      }
+                  ]
+              }
+          }
+
+docs: |-
+  ``` csharp
+  public enum SaleType
+  {
+      WalkIn,
+      Package,
+      CreditPurchase,
+      Booking,
+  }
+  public enum SaleItemType
+  {
+      Service,        // Walk-in service purchase
+      ServicePackage, // Service package purchase
+      CreditPackage   // Credit top-up purchase
+  }
+
+   ```

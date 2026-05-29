@@ -1,0 +1,70 @@
+info:
+  name: Register FCM token
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{endpoint}}/customer/notifications/register-device"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"FcmToken\" : \"aasoainsoiansio\",\r
+
+      \    \"Platform\" : \"android\",\r
+
+      \    \"DeviceName\" : null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/notifications/register-device"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"FcmToken\" : \"aasoainsoiansio\",\r
+
+          \    \"Platform\" : \"android\",\r
+
+          \    \"DeviceName\" : null\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 06 May 2026 08:04:05 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 6f556496-65a5-40e8-bd77-27080548375c
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Device berhasil didaftarkan"
+              },
+              "data": null
+          }

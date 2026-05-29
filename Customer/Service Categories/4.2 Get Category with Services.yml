@@ -1,0 +1,85 @@
+info:
+  name: 4.2 Get Category with Services
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/service-categories/1/services"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 4.2 Get Category with Services
+    request:
+      url: "{{base_url}}/service-categories/1/services"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 23 Feb 2026 10:02:17 GMT
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Connection
+          value: keep-alive
+        - name: Server
+          value: cloudflare
+        - name: Nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: X-Correlation-ID
+          value: 2b594610-cac2-4d6a-bceb-5fc3ff9c37b6
+        - name: X-Served-By
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: Strict-Transport-Security
+          value: max-age=0; includeSubDomains; preload
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Report-To
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=xtjJV%2Bee7dPKRdcxlt4k%2FIj87j%2FAMUpSu5zF2jzRag9OabEBaakI8lBBMQsfs%2Fgt0fFabpTCP2dlXU1GIfNpGRdZiJiqzuk4fWraz4K7kevBlx2Hy0ZAOLZ0k6ua3F0kmHhGt8r%2F%2BGy70Q%3D%3D"}]}'
+        - name: Content-Encoding
+          value: br
+        - name: CF-RAY
+          value: 9d25e3058baf561c-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 1,
+                  "name": "Massage",
+                  "description": "Various massage treatments",
+                  "icon": "fa-hand-sparkles",
+                  "color": "#8b5cf6",
+                  "sortOrder": 1,
+                  "isActive": true,
+                  "serviceCount": 5
+              }
+          }
+
+docs: ✅ Langsung pakai. Ganti '1' dengan ID kategori yang diinginkan.

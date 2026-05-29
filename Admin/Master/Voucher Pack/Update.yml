@@ -1,0 +1,261 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/service-packages/:Id"
+  params:
+    - name: Id
+      value: "9"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \    \"code\": \"PGK/002\",\r
+
+      \    \"codePrefix\": \"JKW\",\r
+
+      \    \"categoryId\": 1,\r
+
+      \    \"name\": \"10 Hair Treatment Voucher Pack\",\r
+
+      \    \"description\": \"Paket hemat untuk perawatan rambut lengkap\",\r
+
+      \    \"icon\": \"hair-package-icon\",\r
+
+      \    \"color\": \"#FF5733\",\r
+
+      \    \"sortOrder\": 1,\r
+
+      \    \"basicPrice\": 120000,\r
+
+      \    \"price\": 120000,\r
+
+      \    \"durationExpired\": 1,\r
+
+      \    \"duration\": \"year\",\r
+
+      \    \"validFrom\": null,\r
+
+      \    \"validUntil\": null,\r
+
+      \    \"maxUsage\": null,\r
+
+      \    \"maxUsagePerUser\": null,\r
+
+      \    \"serviceId\": 1,\r
+
+      \    \"branchServiceVariantId\": 1,\r
+
+      \    \"quantity\": 10,\r
+
+      \    \"servicePackageRules\": [\r
+
+      \        {\r
+
+      \            \"entityType\": \"Branch\",\r
+
+      \            \"entityId\": 1,\r
+
+      \            \"name\" : \"Johor\"\r
+
+      \        }\r
+
+      \    ]\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/service-packages/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "9"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"categoryId\": 1, // nullable\r
+
+          \  \"name\": \"Paket Hemat Hair Treatment\",\r
+
+          \  \"description\": \"Paket hemat untuk perawatan rambut lengkap\",\r
+
+          \  \"icon\": \"hair-package-icon\",\r
+
+          \  \"color\": \"#FF5733\",\r
+
+          \  \"sortOrder\": 1,\r
+
+          \  \"price\": 120000,\r
+
+          \  \"servicePackageDets\": [\r
+
+          \    {\r
+
+          \      \"serviceId\": 1,\r
+
+          \      \"serviceVariantId\": 1,\r
+
+          \      \"price\": 50000,\r
+
+          \      \"quantity\": 1\r
+
+          \    },\r
+
+          \    {\r
+
+          \      \"serviceId\": 2,\r
+
+          \      \"serviceVariantId\": 4,\r
+
+          \      \"price\": 30000,\r
+
+          \      \"quantity\": 2\r
+
+          \    }\r
+
+          \  ]\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 07:50:09 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: eb11b242-d483-4002-824b-37cb73757d5f
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Service package updated successfully."
+              },
+              "data": {
+                  "id": 9,
+                  "companyId": 1,
+                  "categoryId": 1,
+                  "name": "Paket Hemat Hair Treatment",
+                  "description": "Paket hemat untuk perawatan rambut lengkap",
+                  "icon": "hair-package-icon",
+                  "color": "#FF5733",
+                  "sortOrder": 1,
+                  "price": 120000,
+                  "serviceCount": 2,
+                  "category": {
+                      "id": 1,
+                      "name": "Massage",
+                      "description": "Various massage treatments",
+                      "icon": "fa-hand-sparkles",
+                      "color": "#8b5cf6",
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "serviceCount": 0
+                  },
+                  "servicePackageDets": [
+                      {
+                          "id": 19,
+                          "servicePackageId": 9,
+                          "companyId": 1,
+                          "serviceId": 1,
+                          "serviceVariantId": 1,
+                          "price": 50000,
+                          "quantity": 1,
+                          "service": {
+                              "id": 1,
+                              "categoryId": 1,
+                              "categoryName": "Massage",
+                              "name": "Balinese Massage",
+                              "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body.",
+                              "icon": null,
+                              "sortOrder": 0,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "price": null
+                          },
+                          "serviceVariant": {
+                              "id": 1,
+                              "serviceId": 1,
+                              "serviceName": "Balinese Massage",
+                              "categoryName": "Massage",
+                              "label": "Standard",
+                              "duration": 60,
+                              "price": 150000,
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "displayName": "Balinese Massage 60 menit"
+                          },
+                          "createdAt": "2026-04-18T07:49:39.036487Z",
+                          "updatedAt": "2026-04-18T07:49:39.036487Z"
+                      },
+                      {
+                          "id": 20,
+                          "servicePackageId": 9,
+                          "companyId": 1,
+                          "serviceId": 2,
+                          "serviceVariantId": 4,
+                          "price": 30000,
+                          "quantity": 2,
+                          "service": {
+                              "id": 2,
+                              "categoryId": 1,
+                              "categoryName": "Massage",
+                              "name": "Swedish Massage",
+                              "description": "Classic Western massage using long gliding strokes, kneading, friction, tapping, and vibration techniques to relax muscles and improve circulation.",
+                              "icon": null,
+                              "sortOrder": 0,
+                              "isActive": true,
+                              "variantCount": 0,
+                              "minPrice": null,
+                              "maxPrice": null,
+                              "minDuration": null,
+                              "maxDuration": null,
+                              "price": null
+                          },
+                          "serviceVariant": {
+                              "id": 4,
+                              "serviceId": 2,
+                              "serviceName": "Swedish Massage",
+                              "categoryName": "Massage",
+                              "label": "Standard",
+                              "duration": 60,
+                              "price": 175000,
+                              "sortOrder": 1,
+                              "isActive": true,
+                              "displayName": "Swedish Massage 60 menit"
+                          },
+                          "createdAt": "2026-04-18T07:49:39.036487Z",
+                          "updatedAt": "2026-04-18T07:49:39.036487Z"
+                      }
+                  ],
+                  "createdAt": "2026-04-18T07:49:39.036487Z",
+                  "updatedAt": "2026-04-18T07:50:09.8609731Z"
+              }
+          }

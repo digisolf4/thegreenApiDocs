@@ -1,0 +1,38 @@
+info:
+  name: Update
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{endpoint}}/payroll-periods/:Id"
+  params:
+    - name: Id
+      value: "26"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"baseCommission\": 150000,\r
+
+      \  \"bonusAmount\": 25000,\r
+
+      \  \"penaltyAmount\": 10000,\r
+
+      \  \"overtimeAmount\": 50000,\r
+
+      \  \"otherAdjustments\": 15000,\r
+
+      \  \"notes\": \"Bonus for excellent customer rating\",\r
+
+      \  \"adjustmentNotes\": \"Manual adjustment approved by HR manager\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

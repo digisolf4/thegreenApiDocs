@@ -1,0 +1,7 @@
+info:
+  name: One Time Shifts
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

@@ -1,0 +1,26 @@
+info:
+  name: Change Therapist
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{endpoint}}/pos/sessions/update-therapist"
+  headers:
+    - name: X-Device-Token
+      value: "{{deviceToken}}"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"SessionCode\" : \"SES/202605/0061\",\r
+
+      \    \"TherapistId\" : 2\r
+
+      }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

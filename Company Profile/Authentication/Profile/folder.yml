@@ -1,0 +1,11 @@
+info:
+  name: Profile
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+
+docs:
+  content: Endpoint self-service profil customer (berdasarkan JWT token)
+  type: text/markdown

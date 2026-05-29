@@ -1,0 +1,127 @@
+info:
+  name: Create Or Update
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/employee-recurring-shifts"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"employeeId\": 1,\r
+
+      \  \"dayOfWeek\": 0,\r
+
+      \  \"shiftId\": 1,\r
+
+      \  \"notes\": \"Shift pagi rutin setiap Senin\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/employee-recurring-shifts"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"employeeId\": 1,\r
+
+          \  \"dayOfWeek\": 0,\r
+
+          \  \"shiftId\": 1,\r
+
+          \  \"notes\": \"Shift pagi rutin setiap Senin\"\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 08:17:10 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 094ba0c5-d8c9-489c-b10b-7354c68d9a9f
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Employee recurring shift updated successfully."
+              },
+              "data": {
+                  "id": 1,
+                  "employeeId": 1,
+                  "dayOfWeek": 0,
+                  "shiftId": 1,
+                  "notes": "Shift pagi rutin setiap Senin",
+                  "createdAt": "2026-04-17T03:49:59.740041Z",
+                  "updatedAt": "2026-04-17T08:17:11.0760508Z",
+                  "shift": null
+              }
+          }
+  - name: "409"
+    request:
+      url: "{{endpoint}}/master/employee-recurring-shifts"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"employeeId\": 10,\r
+
+          \  \"dayOfWeek\": 0,\r
+
+          \  \"shiftId\": 1,\r
+
+          \  \"notes\": \"Shift pagi rutin setiap Senin\"\r
+
+          }"
+    response:
+      status: 409
+      statusText: Conflict
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 08:17:39 GMT
+        - name: Server
+          value: Kestrel
+        - name: Cache-Control
+          value: no-cache,no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40901,
+                  "message": "Referensi data tidak valid. Pastikan semua ID yang direferensikan ada di database."
+              },
+              "data": null
+          }

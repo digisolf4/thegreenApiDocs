@@ -1,0 +1,89 @@
+info:
+  name: Update My Profile
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{endpoint}}/customer/profile"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "Name": "John Doe",
+          "BirthDate": "1990-01-01",
+          "address": "GuguGaga",
+          "Gender": "Male",
+          "Email": "john@gmail.com"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/profile"
+      method: PUT
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: |-
+          {
+              "Name": "John Doe",
+              "BirthDate": "1990-01-01",
+              "address": "GuguGaga",
+              "Gender": "Male",
+              "Email": "john@gmail.com"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 07 May 2026 03:22:02 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: bff0b33e-5ebe-4653-995f-5669d3e67402
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Profil berhasil diperbarui"
+              },
+              "data": {
+                  "id": 11,
+                  "code": "MEM-19451310",
+                  "name": "John Doe",
+                  "phone": "",
+                  "email": "john@gmail.com",
+                  "address": "GuguGaga",
+                  "gender": "male",
+                  "birthDate": "1990-01-01"
+              }
+          }
+
+docs: Update profil member. Customer TIDAK bisa mengubah phone dan status.

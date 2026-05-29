@@ -1,0 +1,127 @@
+info:
+  name: Store
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/additional-costs"
+  body:
+    type: json
+    data: |-
+      {
+        "code": "DELIVERY_FEE",
+        "name": "Biaya Pengiriman",
+        "description": "Biaya tambahan untuk layanan pengiriman",
+        "costType": "shipping",
+        "defaultPrice": 15000,
+        "isPercentage": false,
+        "sortOrder": 1
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/additional-costs"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "code": "DELIVERY_FEE",
+            "name": "Biaya Pengiriman",
+            "description": "Biaya tambahan untuk layanan pengiriman",
+            "costType": "shipping",
+            "defaultPrice": 15000,
+            "isPercentage": false,
+            "sortOrder": 1
+          }
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Thu, 28 May 2026 04:20:52 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: 58250611-0dfd-4134-901e-6ab1c975e074
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": true,
+              "code": 20100,
+              "message": "AdditionalCost created successfully."
+            },
+            "data": {
+              "id": 9,
+              "companyId": 1,
+              "code": "DELIVERY_FEE",
+              "name": "Biaya Pengiriman",
+              "description": "Biaya tambahan untuk layanan pengiriman",
+              "costType": "shipping",
+              "defaultPrice": 15000,
+              "isPercentage": false,
+              "sortOrder": 1,
+              "isActive": true,
+              "createdAt": "2026-05-28T04:20:52.9420531Z",
+              "updatedAt": "2026-05-28T04:20:52.9420531Z",
+              "branchAdditionalCostCount": 0
+            }
+          }
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/additional-costs"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "code": "DELIVERY_FEE",
+            "name": "Biaya Pengiriman",
+            "description": "Biaya tambahan untuk layanan pengiriman",
+            "costType": "shipping",
+            "defaultPrice": 15000,
+            "isPercentage": false,
+            "sortOrder": 1
+          }
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Thu, 28 May 2026 04:21:08 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: 0b5c1551-16fc-4315-a824-f0fc7af3e855
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": false,
+              "code": 42200,
+              "message": "AdditionalCost with code 'DELIVERY_FEE' already exists in this company."
+            },
+            "data": null
+          }

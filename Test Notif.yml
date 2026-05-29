@@ -1,0 +1,38 @@
+info:
+  name: Test Notif
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{endpoint}}/firebase/send"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"fcmToken\": \"ditv_yF7QduHCo8rrQ2xpe:APA91bENmHz00aBKjWj3KrT0d0iJ5Dc3CnSFGQuA87lRai4kCXCsTToX4Vqqti3HViMQpl95EHXPan0Dw7qNEb2-rXUaSSPzv_FxS-TzI70hsbrJFl7MWt8\",\r
+
+      \    \"title\": \"Promo Spesial Hari Ini 🎉\",\r
+
+      \    \"body\": \"Diskon 20% untuk semua layanan massage\",\r
+
+      \    \"data\": {\r
+
+      \        \"type\": \"PROMO\",\r
+
+      \        \"promoId\": \"PROMO-20\",\r
+
+      \        \"navigateTo\": \"promo_page\"\r
+
+      \    }\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,87 @@
+info:
+  name: Deleted
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/positions/:Id"
+  params:
+    - name: Id
+      value: "7"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/positions/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "7"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:14:16 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 9064cf5e-5bab-49bd-9403-009d4da301e5
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Position deleted successfully."
+              },
+              "data": null
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/positions/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "7"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 07:14:28 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 0cd37e43-ec6d-4b1e-80b5-c4e17304adbb
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Position with ID '7' not found."
+              },
+              "data": null
+          }

@@ -1,0 +1,164 @@
+info:
+  name: 5.2 Get Services by Category
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/services/category/:Id?branchId=5"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: branchId
+      value: "5"
+      type: query
+    - name: Id
+      value: "1"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 5.2 Get Services by Category
+    request:
+      url: "{{base_url}}/services/category/1"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 23 Feb 2026 10:02:44 GMT
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Connection
+          value: keep-alive
+        - name: Server
+          value: cloudflare
+        - name: Nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: X-Correlation-ID
+          value: 178d489e-75b2-4aea-b929-01180fb7b91e
+        - name: X-Served-By
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: Strict-Transport-Security
+          value: max-age=0; includeSubDomains; preload
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Report-To
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Eyf2TOJAZIHH5Vs9qeMKxOdZaSAUvDbxL5uAzmNlZHXUWZZo1mva2tPXaNofFhXGvZzolOss5zgwaIlDLKXV48vqbhL3NbRnuenWBXhoJeskEtNBJcSR0UElgyFH1loumufe%2F58fTZUmYw%3D%3D"}]}'
+        - name: Content-Encoding
+          value: br
+        - name: CF-RAY
+          value: 9d25e3acebcb561c-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 1,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Balinese Massage",
+                      "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body.",
+                      "icon": "fa-spa",
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "variantCount": 3,
+                      "minPrice": 150000,
+                      "maxPrice": 250000,
+                      "minDuration": 60,
+                      "maxDuration": 120,
+                      "price": null
+                  },
+                  {
+                      "id": 2,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Swedish Massage",
+                      "description": "Classic Western massage using long gliding strokes, kneading, friction, tapping, and vibration techniques to relax muscles and improve circulation.",
+                      "icon": "fa-hands",
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "variantCount": 3,
+                      "minPrice": 175000,
+                      "maxPrice": 275000,
+                      "minDuration": 60,
+                      "maxDuration": 120,
+                      "price": null
+                  },
+                  {
+                      "id": 3,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Aromatherapy Massage",
+                      "description": "Relaxing massage using essential oils extracted from herbs and flowers to promote healing and relaxation.",
+                      "icon": "fa-leaf",
+                      "sortOrder": 3,
+                      "isActive": true,
+                      "variantCount": 3,
+                      "minPrice": 180000,
+                      "maxPrice": 280000,
+                      "minDuration": 60,
+                      "maxDuration": 120,
+                      "price": null
+                  },
+                  {
+                      "id": 4,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Shiatsu Massage",
+                      "description": "Japanese massage therapy using finger pressure on specific points to relieve stress and tension.",
+                      "icon": "fa-hand-fist",
+                      "sortOrder": 4,
+                      "isActive": true,
+                      "variantCount": 3,
+                      "minPrice": 200000,
+                      "maxPrice": 300000,
+                      "minDuration": 60,
+                      "maxDuration": 120,
+                      "price": null
+                  },
+                  {
+                      "id": 5,
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "name": "Hot Stone Massage",
+                      "description": "Therapeutic massage using smooth, heated stones to warm up tight muscles and promote deep relaxation.",
+                      "icon": "fa-fire",
+                      "sortOrder": 5,
+                      "isActive": true,
+                      "variantCount": 2,
+                      "minPrice": 200000,
+                      "maxPrice": 300000,
+                      "minDuration": 60,
+                      "maxDuration": 90,
+                      "price": null
+                  }
+              ]
+          }
+
+docs: ✅ Langsung pakai. Ganti '1' dengan categoryId.

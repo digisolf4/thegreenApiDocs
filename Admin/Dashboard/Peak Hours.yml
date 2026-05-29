@@ -1,0 +1,105 @@
+info:
+  name: Peak Hours
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{endpoint}}/dashboard/peak-hour?startDate=2026-05-01&endDate=2026-05-30"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: startDate
+      value: 2026-05-01
+      type: query
+    - name: endDate
+      value: 2026-05-30
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Peak Hours
+    request:
+      url: "{{endpoint}}/dashboard/peak-hour?startDate=2026-05-01&endDate=2026-05-30"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: startDate
+          value: 2026-05-01
+          type: query
+        - name: endDate
+          value: 2026-05-30
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 06 May 2026 04:35:15 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 3b19ca34-1721-4dbb-8fe5-c1430f57651e
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "labels": [
+                      "08:00",
+                      "09:00",
+                      "10:00",
+                      "11:00",
+                      "12:00",
+                      "13:00",
+                      "14:00",
+                      "15:00",
+                      "16:00",
+                      "17:00",
+                      "18:00",
+                      "19:00",
+                      "20:00",
+                      "21:00",
+                      "22:00",
+                      "23:00"
+                  ],
+                  "values": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                  ]
+              }
+          }

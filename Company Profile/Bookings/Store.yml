@@ -1,0 +1,188 @@
+info:
+  name: Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/compro/bookings"
+  body:
+    type: json
+    data: |-
+      {
+        "branchId": 4,
+        "appointmentDate": "2026-05-30",
+        "startTime": "18:30",
+        "SaleType": 3,
+        "PaymentMethodId": 7,
+        "member": {
+          "Name": "developer4 digisolf",
+          "phoneNumber": "0",
+          "CountryCode": "62",
+          "Email": "developer4.digisolf@gmail.com"
+        },
+        "items": [
+          {
+            "BranchServiceVariantId": 67,
+            "ItemType": 0,
+            "PersonName": "developer4 digisolf"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/compro/bookings"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"branchId\": 1,\r
+
+          \    \"appointmentDate\": \"2026-04-30\", \r
+
+          \    \"startTime\": \"08:00\",\r
+
+          \    \"SaleType\": 3,\r
+
+          \    \"PaymentMethodId\": 3,\r
+
+          \    \"member\" : {\r
+
+          \        \"Name\" : \"Alex Smith\",\r
+
+          \        \"phoneNumber\" : \"085277532508\",\r
+
+          \        \"CountryCode\" : \"62\",\r
+
+          \        \"Email\" : \"alex@gmail.com\"\r
+
+          \    }, \r
+
+          \    \"items\": [\r
+
+          \        {\r
+
+          \            \"BranchServiceVariantId\": 1, // Guest1\r
+
+          \            \"ItemType\": 0,\r
+
+          \            \"PersonName\": \"Guest1\"\r
+
+          \        },\r
+
+          \        {\r
+
+          \            \"BranchServiceVariantId\": 1, // Guest2\r
+
+          \            \"ItemType\": 0,\r
+
+          \            \"PersonName\": \"Guest2\"\r
+
+          \        }\r
+
+          \    ]\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 15 May 2026 03:03:43 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 438bf0be-652c-4559-99ca-e2ed06e47b19
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 4,
+                  "code": "BK/202605/0004",
+                  "date": "2026-04-30",
+                  "startTime": "08:00",
+                  "endTime": "09:00",
+                  "status": "Pending",
+                  "totalAmount": 300000,
+                  "isPaid": false,
+                  "branch": {
+                      "id": 1,
+                      "name": "Setia Budi",
+                      "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                      "phone": "061-1234567"
+                  },
+                  "member": {
+                      "id": 20,
+                      "code": "MEM-12805155",
+                      "name": "Alex Smith",
+                      "phone": "85277532508",
+                      "email": "alex@gmail.com"
+                  },
+                  "items": [
+                      {
+                          "id": 117,
+                          "personName": "Standard - Guest1",
+                          "service": {
+                              "id": 1,
+                              "name": "Standard - Guest1",
+                              "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                          },
+                          "price": 150000
+                      },
+                      {
+                          "id": 118,
+                          "personName": "Standard - Guest2",
+                          "service": {
+                              "id": 1,
+                              "name": "Standard - Guest2",
+                              "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body."
+                          },
+                          "price": 150000
+                      }
+                  ],
+                  "createdAt": "2026-05-15T03:03:43.836112Z",
+                  "paymentInfo": {
+                      "orderId": 136,
+                      "orderNo": "INV/202605/0001",
+                      "paymentStatus": "Pending",
+                      "paymentType": "qris",
+                      "amount": 300000,
+                      "chargeResponseBill": "https://api.sandbox.midtrans.com/v2/qris/ae4085f1-aae5-4fe2-b401-f89f7997f86f/qr-code",
+                      "expiredAt": "2026-05-15 10:33:43",
+                      "paymentInformations": [
+                          {
+                              "id": 5,
+                              "type": "how_to_pay",
+                              "content": "\n<p>Gunakan QRIS melalui aplikasi dompet digital atau mobile banking yang mendukung QRIS.</p>\n<ol>\n  <li>Buka aplikasi pembayaran di ponsel Anda (contoh: Gopay, OVO, DANA, ShopeePay, mobile banking).</li>\n  <li>Pilih menu <em>Scan QR</em> atau <em>Bayar</em>.</li>\n  <li>Pindai QR Code yang tampil pada halaman checkout kami.</li>\n  <li>Periksa nominal transaksi, lalu konfirmasi pembayaran.</li>\n  <li>Masukkan PIN/OTP bila diminta oleh aplikasi.</li>\n  <li>Simpan bukti pembayaran (screenshot) sampai status pesanan Anda terverifikasi.</li>\n</ol>\n<p><strong>Catatan:</strong> Pastikan koneksi internet stabil. Jika pembayaran belum terverifikasi setelah beberapa menit, hubungi layanan pelanggan kami dengan bukti transaksi.</p>\n",
+                              "isActive": false
+                          },
+                          {
+                              "id": 6,
+                              "type": "term",
+                              "content": "\n<ul>\n  <li>Minimum transaksi: Rp 1,000</li>\n  <li>Maksimum transaksi: Rp 10,000,000</li>\n  <li>Waktu proses: Pembayaran umumnya diproses secara instan.</li>\n  <li>Biaya admin: Mengikuti kebijakan penyedia layanan (jika ada).</li>\n  <li>Pengembalian dana: Mengikuti kebijakan toko dan penyedia pembayaran. Simpan bukti pembayaran untuk klaim.</li>\n</ul>\n",
+                              "isActive": false
+                          }
+                      ]
+                  }
+              }
+          }

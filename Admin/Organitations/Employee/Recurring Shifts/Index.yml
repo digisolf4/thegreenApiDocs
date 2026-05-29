@@ -1,0 +1,168 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/employee-recurring-shifts/employee/:Id"
+  params:
+    - name: Id
+      value: "1"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/master/employee-recurring-shifts/employee/:Id"
+      method: GET
+      params:
+        - name: Id
+          value: "1"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 08:15:26 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 58d9f50b-b6ac-4f90-b21d-0dc09628d3b7
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 1,
+                      "employeeId": 1,
+                      "dayOfWeek": 0,
+                      "shiftId": 1,
+                      "notes": null,
+                      "createdAt": "2026-04-17T03:49:59.740041Z",
+                      "updatedAt": "2026-04-17T03:49:59.740041Z",
+                      "shift": {
+                          "id": 1,
+                          "name": "Pagi",
+                          "startTime": "08:00",
+                          "endTime": "16:00",
+                          "breakMinutes": 60
+                      }
+                  },
+                  {
+                      "id": 2,
+                      "employeeId": 1,
+                      "dayOfWeek": 1,
+                      "shiftId": 1,
+                      "notes": null,
+                      "createdAt": "2026-04-17T03:49:59.740041Z",
+                      "updatedAt": "2026-04-17T03:49:59.740041Z",
+                      "shift": {
+                          "id": 1,
+                          "name": "Pagi",
+                          "startTime": "08:00",
+                          "endTime": "16:00",
+                          "breakMinutes": 60
+                      }
+                  },
+                  {
+                      "id": 3,
+                      "employeeId": 1,
+                      "dayOfWeek": 2,
+                      "shiftId": 1,
+                      "notes": null,
+                      "createdAt": "2026-04-17T03:49:59.740041Z",
+                      "updatedAt": "2026-04-17T03:49:59.740041Z",
+                      "shift": {
+                          "id": 1,
+                          "name": "Pagi",
+                          "startTime": "08:00",
+                          "endTime": "16:00",
+                          "breakMinutes": 60
+                      }
+                  },
+                  {
+                      "id": 4,
+                      "employeeId": 1,
+                      "dayOfWeek": 3,
+                      "shiftId": 1,
+                      "notes": null,
+                      "createdAt": "2026-04-17T03:49:59.740041Z",
+                      "updatedAt": "2026-04-17T03:49:59.740041Z",
+                      "shift": {
+                          "id": 1,
+                          "name": "Pagi",
+                          "startTime": "08:00",
+                          "endTime": "16:00",
+                          "breakMinutes": 60
+                      }
+                  },
+                  {
+                      "id": 5,
+                      "employeeId": 1,
+                      "dayOfWeek": 4,
+                      "shiftId": 1,
+                      "notes": "Friday review meeting",
+                      "createdAt": "2026-04-17T03:49:59.740041Z",
+                      "updatedAt": "2026-04-17T03:49:59.740041Z",
+                      "shift": {
+                          "id": 1,
+                          "name": "Pagi",
+                          "startTime": "08:00",
+                          "endTime": "16:00",
+                          "breakMinutes": 60
+                      }
+                  },
+                  {
+                      "id": 6,
+                      "employeeId": 1,
+                      "dayOfWeek": 5,
+                      "shiftId": 1,
+                      "notes": "Saturday management",
+                      "createdAt": "2026-04-17T03:49:59.740041Z",
+                      "updatedAt": "2026-04-17T03:49:59.740041Z",
+                      "shift": {
+                          "id": 1,
+                          "name": "Pagi",
+                          "startTime": "08:00",
+                          "endTime": "16:00",
+                          "breakMinutes": 60
+                      }
+                  },
+                  {
+                      "id": 7,
+                      "employeeId": 1,
+                      "dayOfWeek": 6,
+                      "shiftId": null,
+                      "notes": "Day off",
+                      "createdAt": "2026-04-17T03:49:59.740041Z",
+                      "updatedAt": "2026-04-17T03:49:59.740041Z",
+                      "shift": null
+                  }
+              ]
+          }
+
+docs: |-
+  # Tolong Genarete 0 - 6
+
+  # Day of the week (0 = Monday, 1 = Tuesday, 2 = Wednesday, 3 = Thursday, /// 4 = Friday, 5 = Saturday, 6 = Sunday)  
+    
+  jika data nya array kosong \[\]

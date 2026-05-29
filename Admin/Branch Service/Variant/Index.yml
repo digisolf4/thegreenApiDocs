@@ -1,0 +1,247 @@
+info:
+  name: Index
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/branch-service-variants?Page=1&PageSize=10&Search=Paket Couple&SortDirection=desc&BranchId=1&ServiceId=10"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: Paket Couple
+      type: query
+    - name: SortColumn
+      value: createdat
+      type: query
+      disabled: true
+    - name: SortDirection
+      value: desc
+      type: query
+    - name: BranchId
+      value: "1"
+      type: query
+    - name: ServiceId
+      value: "10"
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branch-service-variants"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 07:42:17 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 9f51be05-ce20-4367-a503-6c02f36680ad
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 13,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/master/branch-service-variants",
+                      "total": 126,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 3,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 3,
+                          "serviceVariantLabel": "Full",
+                          "serviceVariantDuration": 120,
+                          "serviceVariantDefaultPrice": 250000,
+                          "serviceName": "Balinese Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 1,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 1,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 1,
+                          "serviceVariantLabel": "Standard",
+                          "serviceVariantDuration": 60,
+                          "serviceVariantDefaultPrice": 150000,
+                          "serviceName": "Balinese Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 1,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 2,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 2,
+                          "serviceVariantLabel": "Extended",
+                          "serviceVariantDuration": 90,
+                          "serviceVariantDefaultPrice": 200000,
+                          "serviceName": "Balinese Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 1,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 4,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 4,
+                          "serviceVariantLabel": "Standard",
+                          "serviceVariantDuration": 60,
+                          "serviceVariantDefaultPrice": 175000,
+                          "serviceName": "Swedish Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 2,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 5,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 5,
+                          "serviceVariantLabel": "Extended",
+                          "serviceVariantDuration": 90,
+                          "serviceVariantDefaultPrice": 225000,
+                          "serviceName": "Swedish Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 2,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 6,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 6,
+                          "serviceVariantLabel": "Full",
+                          "serviceVariantDuration": 120,
+                          "serviceVariantDefaultPrice": 275000,
+                          "serviceName": "Swedish Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 2,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 8,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 8,
+                          "serviceVariantLabel": "Extended",
+                          "serviceVariantDuration": 90,
+                          "serviceVariantDefaultPrice": 230000,
+                          "serviceName": "Aromatherapy Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 3,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 9,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 9,
+                          "serviceVariantLabel": "Full",
+                          "serviceVariantDuration": 120,
+                          "serviceVariantDefaultPrice": 280000,
+                          "serviceName": "Aromatherapy Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 3,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 7,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 7,
+                          "serviceVariantLabel": "Standard",
+                          "serviceVariantDuration": 60,
+                          "serviceVariantDefaultPrice": 180000,
+                          "serviceName": "Aromatherapy Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 3,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      },
+                      {
+                          "id": 10,
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "serviceVariantId": 10,
+                          "serviceVariantLabel": "Standard",
+                          "serviceVariantDuration": 60,
+                          "serviceVariantDefaultPrice": 200000,
+                          "serviceName": "Shiatsu Massage",
+                          "price": 0,
+                          "isActive": true,
+                          "sortOrder": 4,
+                          "notes": null,
+                          "createdAt": "2026-04-20T07:38:36.737034Z",
+                          "updatedAt": "2026-04-20T07:38:36.737034Z"
+                      }
+                  ]
+              }
+          }

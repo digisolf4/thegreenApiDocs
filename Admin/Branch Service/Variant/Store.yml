@@ -1,0 +1,152 @@
+info:
+  name: Store
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/branch-service-variants"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: "{\r
+
+      \    \"branchId\": 2,\r
+
+      \    \"serviceVariantId\": 7,\r
+
+      \    \"price\": 180000,\r
+
+      \    \"sortOrder\": 1,\r
+
+      \    \"notes\": \"1212\",\r
+
+      \    \"isActive\": true\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/branch-service-variants"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"serviceVariantId\": 10,\r
+
+          \  \"price\": 50000,\r
+
+          \  \"isActive\": true,\r
+
+          \  \"sortOrder\": 1,\r
+
+          \  \"notes\": \"Special price for this branch\"\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 07:55:15 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 9265f2c7-4462-42eb-9398-777fcad23827
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "Service variant already configured for this branch."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branch-service-variants"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"serviceVariantId\": 10,\r
+
+          \  \"price\": 50000,\r
+
+          \  \"isActive\": true,\r
+
+          \  \"sortOrder\": 1,\r
+
+          \  \"notes\": \"Special price for this branch\"\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 07:56:32 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 5a2fc8ed-b278-43ac-ac77-b2c1577aaa9f
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Branch service variant created successfully."
+              },
+              "data": {
+                  "id": 127,
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "serviceVariantId": 10,
+                  "serviceVariantLabel": "Standard",
+                  "serviceVariantDuration": 60,
+                  "serviceVariantDefaultPrice": 200000,
+                  "serviceName": null,
+                  "price": 50000,
+                  "isActive": true,
+                  "sortOrder": 1,
+                  "notes": "Special price for this branch",
+                  "createdAt": "2026-04-20T07:56:32.4912512Z",
+                  "updatedAt": "2026-04-20T07:56:32.4912512Z"
+              }
+          }

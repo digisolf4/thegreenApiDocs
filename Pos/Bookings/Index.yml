@@ -1,0 +1,352 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/pos/bookings?StartDate=2026-01-01&EndDate=2026-12-01"
+  headers:
+    - name: X-Device-Token
+      value: "{{deviceToken}}"
+  params:
+    - name: StartDate
+      value: 2026-01-01
+      type: query
+    - name: EndDate
+      value: 2026-12-01
+      type: query
+    - name: BranchId
+      value: "2"
+      type: query
+      disabled: true
+    - name: Statuses
+      value: Confirmed
+      type: query
+      description: Confirmed,Completed
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/bookings"
+      method: GET
+      headers:
+        - name: X-Device-Token
+          value: "{{deviceToken}}"
+      params:
+        - name: StartDate
+          value: 2026-01-01
+          type: query
+          disabled: true
+        - name: EndDate
+          value: 2026-12-01
+          type: query
+          disabled: true
+        - name: BranchId
+          value: "1"
+          type: query
+          disabled: true
+        - name: Statuses
+          value: ""
+          type: query
+          description: Confirmed,Completed
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: date
+          value: Wed, 13 May 2026 06:51:37 GMT
+        - name: Content-Type
+          value: application/json
+        - name: server
+          value: cloudflare
+        - name: x-correlation-id
+          value: cc5730c1-f94f-46f5-8b4e-2956b0aa2aec
+        - name: x-served-by
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: strict-transport-security
+          value: max-age=0; includeSubDomains; preload
+        - name: x-content-type-options
+          value: nosniff
+        - name: speculation-rules
+          value: '"/cdn-cgi/speculation"'
+        - name: report-to
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=PRJC7j5sz9nSu%2F%2BUA3ZYKH3Epfv4T53uyrn%2BYLIUFxA1QUqeIF7SDPxkA8sxOB6BQ6zLoRaP76WQE20av01PjMf5uwzTiescbQMbJW3bZ%2F6uoP9Gii5V%2B61ebXgm%2Fzw7VnMdZWRD%2FNrWyYX7i8ikYNk%3D"}]}'
+        - name: content-encoding
+          value: br
+        - name: cf-ray
+          value: 9fafbc566b00b7c5-CGK
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 2,
+                      "currentPage": 1,
+                      "path": "http://green-api-staging.digisolf.com/api/pos/bookings",
+                      "total": 12,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 3,
+                          "code": "BK/202605/0003",
+                          "date": "2026-05-20",
+                          "startTime": "08:00",
+                          "endTime": "09:00",
+                          "status": "InProgress",
+                          "statusDisplay": "Berlangsung",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 17,
+                          "memberName": "John Doe",
+                          "memberPhone": "",
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 114,
+                          "totalAmount": 150000,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-12T03:00:41.578185Z",
+                          "updatedAt": "2026-05-12T03:03:31.187938Z"
+                      },
+                      {
+                          "id": 12,
+                          "code": "BK/202605/0012",
+                          "date": "2026-05-16",
+                          "startTime": "09:00",
+                          "endTime": "10:00",
+                          "status": "Confirmed",
+                          "statusDisplay": "Dikonfirmasi",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 37,
+                          "memberName": "Alfred",
+                          "memberPhone": "82381174107",
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 219,
+                          "totalAmount": 150000,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-13T06:34:39.307911Z",
+                          "updatedAt": "2026-05-13T06:34:44.449363Z"
+                      },
+                      {
+                          "id": 11,
+                          "code": "BK/202605/0011",
+                          "date": "2026-05-15",
+                          "startTime": "09:30",
+                          "endTime": "11:30",
+                          "status": "Confirmed",
+                          "statusDisplay": "Dikonfirmasi",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 37,
+                          "memberName": "Alfred",
+                          "memberPhone": "82381174107",
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 217,
+                          "totalAmount": 250000,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-13T06:31:36.560105Z",
+                          "updatedAt": "2026-05-13T06:31:38.469951Z"
+                      },
+                      {
+                          "id": 6,
+                          "code": "BK/202605/0006",
+                          "date": "2026-05-14",
+                          "startTime": "19:30",
+                          "endTime": "21:00",
+                          "status": "Confirmed",
+                          "statusDisplay": "Dikonfirmasi",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 37,
+                          "memberName": "Alfred",
+                          "memberPhone": "82381174107",
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 199,
+                          "totalAmount": 200000,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-13T02:32:48.01578Z",
+                          "updatedAt": "2026-05-13T02:32:50.730122Z"
+                      },
+                      {
+                          "id": 8,
+                          "code": "BK/202605/0008",
+                          "date": "2026-05-13",
+                          "startTime": "20:00",
+                          "endTime": "21:00",
+                          "status": "Confirmed",
+                          "statusDisplay": "Dikonfirmasi",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 37,
+                          "memberName": "Alfred",
+                          "memberPhone": "82381174107",
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 204,
+                          "totalAmount": 175000,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-13T03:32:46.74813Z",
+                          "updatedAt": "2026-05-13T03:33:06.331863Z"
+                      },
+                      {
+                          "id": 9,
+                          "code": "BK/202605/0009",
+                          "date": "2026-05-13",
+                          "startTime": "15:30",
+                          "endTime": "16:30",
+                          "status": "Confirmed",
+                          "statusDisplay": "Dikonfirmasi",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 37,
+                          "memberName": "Alfred",
+                          "memberPhone": "82381174107",
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 214,
+                          "totalAmount": 150000,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-13T06:29:52.977116Z",
+                          "updatedAt": "2026-05-13T06:29:58.230763Z"
+                      },
+                      {
+                          "id": 10,
+                          "code": "BK/202605/0010",
+                          "date": "2026-05-13",
+                          "startTime": "10:00",
+                          "endTime": "11:00",
+                          "status": "Confirmed",
+                          "statusDisplay": "Dikonfirmasi",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 37,
+                          "memberName": "Alfred",
+                          "memberPhone": "82381174107",
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 216,
+                          "totalAmount": 150000,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-13T06:30:36.737307Z",
+                          "updatedAt": "2026-05-13T06:30:39.040182Z"
+                      },
+                      {
+                          "id": 7,
+                          "code": "BK/202605/0007",
+                          "date": "2026-05-13",
+                          "startTime": "09:00",
+                          "endTime": "10:00",
+                          "status": "Confirmed",
+                          "statusDisplay": "Dikonfirmasi",
+                          "branchId": 2,
+                          "branchName": "Centre Point",
+                          "memberId": 34,
+                          "memberName": "ALFRED GERALDO",
+                          "memberPhone": null,
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 201,
+                          "totalAmount": 157500,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-13T02:36:47.223447Z",
+                          "updatedAt": "2026-05-13T02:37:00.127644Z"
+                      },
+                      {
+                          "id": 4,
+                          "code": "BK/202605/0004",
+                          "date": "2026-05-13",
+                          "startTime": "08:00",
+                          "endTime": "09:00",
+                          "status": "InProgress",
+                          "statusDisplay": "Berlangsung",
+                          "branchId": 2,
+                          "branchName": "Centre Point",
+                          "memberId": 34,
+                          "memberName": "ALFRED GERALDO",
+                          "memberPhone": null,
+                          "therapistId": null,
+                          "therapistName": null,
+                          "roomId": null,
+                          "roomName": null,
+                          "saleId": 196,
+                          "totalAmount": 157500,
+                          "isPaid": false,
+                          "notes": null,
+                          "cancelledAt": null,
+                          "cancelledBy": null,
+                          "createdAt": "2026-05-13T02:07:12.59053Z",
+                          "updatedAt": "2026-05-13T02:09:02.18816Z"
+                      }
+                  ]
+              }
+          }

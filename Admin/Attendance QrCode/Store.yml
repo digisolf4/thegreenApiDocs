@@ -1,0 +1,71 @@
+info:
+  name: Store
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/attendance-qr-sessions"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"branchId\" : 1,\r
+
+      \    \"ExpirationMinutes\" : 3 // in minute\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/attendance-qr-sessions"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"branchId\" : 1,\r
+
+          \    \"ExpirationMinutes\" : 3 // in minute\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 23 Apr 2026 06:54:39 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 5501f8fd-f19b-4556-bdb0-4109e56b9604
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Attendance QR session created successfully."
+              },
+              "data": {
+                  "id": 2,
+                  "token": "NNFI8J9AJDOKKUBK",
+                  "branchId": 1,
+                  "expiredAt": "2026-04-23T06:57:39.7132453Z",
+                  "createdAt": "2026-04-23T06:54:39.7134239Z",
+                  "isActive": true
+              }
+          }

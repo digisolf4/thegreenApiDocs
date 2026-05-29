@@ -1,0 +1,120 @@
+info:
+  name: Export
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{endpoint}}/export/excel/commissions?DateFilterType=Month&Month=4"
+  params:
+    - name: Search
+      value: ""
+      type: query
+      disabled: true
+    - name: DateFilterType
+      value: Month
+      type: query
+    - name: Month
+      value: "4"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/export/excel/commissions?DateFilterType=Month&Month=4"
+      method: GET
+      params:
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: DateFilterType
+          value: Month
+          type: query
+        - name: Month
+          value: "4"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Length
+          value: "6640"
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 05 May 2026 02:53:28 GMT
+        - name: Server
+          value: Kestrel
+        - name: X-Correlation-ID
+          value: a32284e0-939c-409d-8540-1e62a9e19c27
+        - name: Content-Disposition
+          value: attachment; filename=Commissions_20260505_095328.xlsx; filename*=UTF-8''Commissions_20260505_095328.xlsx
+      body:
+        type: json
+        data: "PK\x03\x04\x14\0\0\0\b\0�N�\\h�:��\0\0\0�\x01\0\0\x0f\0\0\0xl/workbook.xml���n� \f�_\x05���F�6E�=l�^�I��3\x05�A\x05\x1ca���'�F�v����?>h7c�⌉\x1dE\x05�E\x05\x02�!��A�)wO��Y�cs�t�\x13\x1d�\x18|�&)�s\x1e\x1a)��\x184/h�8\x06�Q
+
+          :��AR�9��dN\x01c�uU=˄^gG�{70�h�h<$Ԗ{�\x1c�\x15\x16���h���!�\x1f:��]���6\0!�^)�\x1d^�1T\x0eD�\x12�\x02WP��&�3��~�井ǽ\x12q��Bp\\��AL��U�\x04�\x1ag\x15���g�\x1d`�s\x11m�櫦�ޔ�ho�|�z�Wsp�^�\x02PK\x03\x04\x14\0\0\0\b\0�N�\\d�A�`\x01\0\0F\x03\0\0\x10\0\0\0docProps/app.xml��Ao�0\f����{�\v���U\x04�^�\x06M�\x1e\vN�\x13a�(�����\x17v�$��a�Mz�@�GA�}�]�bbK�R7���0\x18�mXUj#��gu�K��
+
+          <Q�$\x169�\v\\�R��H,��\x1a=��\"�λ��\a�\x11�UNMc\r>��x\f�ߎ�wyM���ߗۈ��� �o?�\x04C��u
+
+          \    <xT��i��\x1a\x10KA�&\x11S#ٗΠ+�z�/�8�f\x0eIX��\x14-\x1a���\0��l�\\dI*c�\v+�I\rР�\x19yo��#��A�X��'\e�u�\x10�\x11�9;��;=d9�\x0e�xD�q\x0e6}\x10��d!��8�]��z���O^#ʟ\x0e�Ȟ��D�\f���\x1d���\x06\x1e��\x19��BȏG�^\x1eq�����X<�Y��$+[=\x1e�S�'\x16\x06\x1c�\x12E݀c\x1c��6\\�\x1fB�\x01PK\x03\x04\x14\0\0\0\b\0�N�\\A����\0\0\0�\x01\0\0\x14\0\0\0xl/sharedStrings.xml���J\x041\x10D%��d� 2�̲.�\x14\x11�\a�N�N �\x1d�\x1d�/q�\"�{���GU����|B��4�ۮ�\x06��K��d��n\x1e�n\x1e� ��b$\x19�dW�48'�\x15�K�\t�b
+
+          \        <qF��q>;I\x19�\"+�btw}��\a�?Q���O�\"\x01�W�0��jz��7���i�?0b����\v�\x16��T�
+
+          ����\x15�\x1d.m����@�7�E
+
+          �Ͳ\x15�OA���#:\x03PK\x03\x04\x14\0\0\0\b\0�N�\\�Fq�\x02\0\0�\r\0\0\r\0\0\0xl/styles.xml�WmO�0\x10�+���5iahB\x04��*!!6\r&���\\R��\x1d�ג��'��\x056mT�ؘH?�~r����|q�O�\x1a�\x1a��Ze|:I9\x03��B�*�+*߾�'�푥\r��\x12�X[��GmƗD�Q��|\t��\x13݀jk,��\x05ى6Ub\e\x03���Vc2K�ä\x16Rq�Q��yM��z�(�\x11�BsQd<�,8<�\x05d���f�Ã��{o���I�zB���ȥV��u�k�`�\x03�J����/�\x05�
+
+          ��>��i\x04r��0S-2>����\x02\x145\x04�3�rad�KQK܄7�.�n��]\x04ۿ\x19L�\x04�$b��~�K\"��\x11D`�\\\"�ؿ�4�q�c��`�GRe�f:{�5�j�E��:\e�p��~��\x11�?v�J\x17�\x14`��N�\0�B�J+�_\e����\\�)\a8K���?(Q��mK\x12읉��r+�'8\e��6<�MX\x11���!\x06�3�ֽ\r��DWN�Q�+�\x03������?�~��q5P}W\"�np\x15\a�ips��\x17`�$��\f���a�ѳ\x06�?m5��\x0f�g�\tr
+
+          ��\a��\bC�߂�>�-eQ�τ���)�X�^l�#��C��m�O�\x01�_B���c�\x1d�]���|�T\x13�\x11[j#�\"���@�\x11�ݵ�d�m��pF��\x17M\"8I9�3�����@��O�rf\0\x05�5\\\f���%Yn.��K��cvi����s�ф��|�ג<ω~�{7z?�\x02=]�t�ٝ�\"0�]r��mw-w����K���g�3w����Kd\x1c%�b%�����~p�ß��\x1fPK\x03\x04\x14\0\0\0\b\0�N�\\bB�'�\x02\0\0�\a\0\0\x18\0\0\0xl/worksheets/sheet1.xml��]o�0\x14����{��&�Z-Cc�\x02\t�\t\x10\\��Ic���l�\x1f�5.�I�\x05d;m�\x11�]5����ׯ����}�v�$ـ�\x02uE�IJ\th������ysI�uL�L�����ҷ�W��\x16ͣm\x01\x1c�)���T�u�[$��-(f'؁�)٠Q��\t�u�M#8�!�\x15h��i:K\fH�\x04jۊ�ҁ��
+
+          ��!*�\rZl܄�\x1a`��\f�:XQ�#��
+
+          \            <a�\x12�\x17\x1f�\x1a\r[I�h \x1e���ƭb���pT\x1dsb%�p�����5���\x12ń�>��}0�\x13{'��\aCl�\x143�w q[ь\x1e\x1a_ĺu��\\_%g�k�@�%$\x06���d�e\x1ed�껀�=��_�\x15�/>�\x15Mϰ�\x03�a:\x0f��а^�/��\0��r�\x1f�2\f�(�\x12~/Q��.�nE�Z��\x14y1�����/JJ\t�C�cP�`\x11�\x0f��\b�O��<-��3�\x03cz22�\\���2?B�� �\0)N���l^��\x03�
+
+          \            <A�ϧ�\"d6@fO!\x17Y:��\x172IN�\x14���9�\v�[b�N똶\x15�\x16��=�o��~X\x01WQ\e�����6\x11yT�\eSfc�ۨ��)�1�ݘr:�|?�,Ɣ�1��2\t�<\t'�O8�\x1f�~����3��\x18\r'*�C�e���yߝ\vG5�_\v[\x1e��\x05w�#y�s:#�����MZ4�'j��-h\a\x06⭲\x01�\x04�l��'&\x06�6��$4�*�����33k�-�и�����\x12\x13o�X8�\x0e�+t\x0e���\b\a3\x14\r����\x1d�_��\x1d�X\a��\x19ϝ�,��4��k�M�Ը��Z��\e0��\x11�]x�*:܇��$�7���
+
+          \x17�_mX�M\t\a)oQ�\x17�VT�\x06J�\x184�����d{�\ak��2x�\x1d矯\af�%\x1c{\x1d��0\x1f���PK\x03\x04\x14\0\0\0\b\0�N�\\`L���\x05\0\0�\e\0\0\x13\0\0\0xl/theme/theme1.xml�Y�o�6\x14�W\b�WK��$�ZĎ�nM� �:��,�\x12\e�\x14H:�oC{\x1c0`X7�2`�\x1d�m\x05Z`����a��\v\x03)Y�l�u�\x14۰�`�����G򉒯�8�\x19:&RQ�=�^q0\"�\x17\x01塇�z��\x06�q�\x1al��\x04�ƌ�-�p�u��h(?\"1�+\"!�4f\x13!c�ꊐa#�pBy\x18�F�q��\x18(ǈCL<|w2�>A#c\x12��\a�Ąke\x06|&\x0f�iRbXlp�\x1f5S}&�10\x0f�P\x1e��\x119�\x181P�Ϥ�\x1d���q�Z#g1]C.\x10��3'f��i�2\x1c�Lw�޼��P�\b�W����?p\x17\x16-\x02|��̝\"�=�p{��\x02*m�Z�;\x1d��D((�V\b��^��Y&XT�l�\x106�n{�Y&XT��������e�E���
+
+          axu��^\"XT�(?Z���]LQ��\bv�\x12��8�F�\x16\x16�Fa��\x06��[w1<\x10r(���\f�r�g\t��O<܇x,)X\x05�\"P����ju��!�K�h\x0f�\0�\x05̫�߿z�\x14�z���ᳳ�?�=zt���*�-�a��������c���o^>������_�䗟?�A�\"�ŗO~{���W�����*���q\x11?�1Q�\x0e9A\a\"6�UH��<'e\x14\x01-Q \x121T!\a:*!�̀U\x02{���{��\x12ys����a$��V!oGq\t�'\x04�\tY\x1d�m+W�i��\x1a}9-\x02\x0f\0�+��K�<�&\x11��EZ�F���>\x03�!$�hd��#B�x�)-�w��R(1��>E=�Չ\x19ѱ�fݢ10�U�8�����{�'X��\x0e9.C���*�\x12V��M�j�����\x15����JG\x0fg�/%^i\t<$L�A@��$ݕ&�\x05�60Z�\x02��,.C��G��]\x10�\b�\x11G�\b��oʣ\"�}u$\x04\x03�/t�\x1f��gL_0
+
+          �~��Q�Ϲ�?�aT�X̕��W�R}�)]�ft,��]\x16�y^�%��$�%�\x16�\x1f-�;0���,�˺|Y�/��kv���xQ�\e�s�5\x18�\x1e�'��C=cdW�ҭ\x04���2f;��\x1fꓨ�r�\x120�`�H
+
+          �\x11��a\x04\t�k%B��\x0e\x15J��k��gS�u:��\x1f(aK��\x13A:�*=i�l/TE��1��\\���ʹ)rM=�S��y�^��SF9\x02����637�\x0f�\x04&�����\\�L�\b\x02�M�[\x1d��Z7w�q}�����3WE�v�`�\"&�Y�����d��C'\x1e��4;\x18��xx�@c��I�ae���B�a_gѼqo/�\\�@]�>�H\"��\x01\x15�4{))�\x17!4;mc�bb��Ok���p�Q?\x1a�3L&\x13�뚑E7�&����(8Ac6�\a\x10x�,Z\a��*���#=l2n{�:���W?�>\x01�D��(�]�\x18S�m�N�^��F��3��\x05���?�b�/�\x15ؗf\x10\x13\tȬS\x0f\v�#\x11JH\"�\x0f��ڊI�\x11\x03mK\x163�����P�R#i�\v#}@C$i�a\x1dIB�u\x16�\e���
+
+          �m��RVqr�U����1a#���&\x05\x18EyY�ra��\x13W�g�\x18���([;�>6,�R\v��\x15o\x02�{���zq�\epV�V\x04���o�\t�\b�/\x0f�T�lq\x06\x1e�\x03�k�8tj\x0f��\x1eI�ٖik�a7\eL匭w{�ZL�B�]\x1eO\v\x19o�e�Y�|z��g�R�K�\"ߍ�\rkNN�G\x1e�[��K�\x1f\x10_�\tL�V�{�S-�?�wbW�LӒ��\x05PK\x03\x04\x14\0\0\0\0\0�N�\\�E���\x01\0\0�\x01\0\0Q\0\0\0package/services/metadata/core-properties/5678c23d05c74922a421f3f1fde59927.psmdcp﻿
+
+          \                <?xml version=\"1.0\" encoding=\"utf-8\"?>
+
+          \                <coreProperties xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:dcterms=\"http://purl.org/dc/terms/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://schemas.openxmlformats.org/package/2006/metadata/core-properties\">
+
+          \                    <dcterms:created xsi:type=\"dcterms:W3CDTF\">2026-05-05T02:53:28.7823202Z</dcterms:created>
+
+          \                    <dcterms:modified xsi:type=\"dcterms:W3CDTF\">2026-05-05T02:53:28.7823490Z</dcterms:modified>
+
+          \                </coreProperties>PK\x03\x04\x14\0\0\0\0\0�N�\\��Ó�\x02\0\0�\x02\0\0\v\0\0\0_rels/.rels
+
+          \                <?xml version=\"1.0\" encoding=\"utf-8\"?>
+
+          \                <Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">
+
+          \                    <Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"/xl/workbook.xml\" Id=\"R0b39031b71c64688\" />
+
+          \                    <Relationship Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties\" Target=\"/docProps/app.xml\" Id=\"rId1\" />
+
+          \                    <Relationship Type=\"http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties\" Target=\"/package/services/metadata/core-properties/5678c23d05c74922a421f3f1fde59927.psmdcp\" Id=\"Rea7780d8675046e6\" />
+
+          \                </Relationships>PK\x03\x04\x14\0\0\0\b\0�N�\\\f�H��\0\0\0�\x02\0\0\x1a\0\0\0xl/_rels/workbook.xml.rels��=N\x031\x10\x05�Xӳ�\x04\x14!�M�4i!\x17����\x15��3\x01�l\x14\x1c�+ \x16\taDA��\x14o��O�y}��k��\x19\v�\x14\aXu=\b�:�.�\x01.<���~�}D�إH�e\x125�H\x03X�� %i�AQ�2�\x1a��JPL]*Ff��ʠ\\��F��\x1d�v��5�\x1a�49���/\x01#�Q,ɪ��\x13\x17\x17\r�8�b�\a�շ��\x06\x0f�8\x0eP��-\b����\x1eS�1�-ixI�L\x16�[�w�y7D^5���\"�\x18�����l!�\x19\"�/�}\0PK\x03\x04\x14\0\0\0\b\0�N�\\Z;R@9\x01\0\07\x04\0\0\x13\0\0\0[Content_Types].xml���J\x031\x10�_e�U6i=�H�=�W-�\v�dv74������y�|\x05�T�H�h{�\\&��\t���m�\x18��6��Rl�TND\x05�$�b׈5���X�g��\fT\r�GjDϜo�\"�C�$S�8\x04�&\f�I&�T�f�;P��ɕ2)2D�y�\x10��\x1d�z���\x1f\x18�\x0e;\x04/��]߈j���;�٥�6���ԩm�\x01��:@dI\x19A[�\x018xY�\f�ŋ\x12�\x0e23\x05k�߰�sI�\x10�)\x03�\x03�\r���\x10\x04_z�w�\v�\x01Dg�Zj�\a\x1d�\x11�&�ĔI�婻��݂=4�!��\x15�\x1a�>1�ؑ<�c~�>*�[\x0fg7(���/\tW�\x06�R�g���\x1f\x13�\x1e\x02���\x1dJ̞��70�\0PK\x01\x02\x14\0\x14\0\0\0\b\0�N�\\h�:��\0\0\0�\x01\0\0\x0f\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0xl/workbook.xmlPK\x01\x02\x14\0\x14\0\0\0\b\0�N�\\d�A�`\x01\0\0F\x03\0\0\x10\0\0\0\0\0\0\0\0\0\0\0\0\0,\x01\0\0docProps/app.xmlPK\x01\x02\x14\0\x14\0\0\0\b\0�N�\\A����\0\0\0�\x01\0\0\x14\0\0\0\0\0\0\0\0\0\0\0\0\0�\x02\0\0xl/sharedStrings.xmlPK\x01\x02\x14\0\x14\0\0\0\b\0�N�\\�Fq�\x02\0\0�\r\0\0\r\0\0\0\0\0\0\0\0\0\0\0\0\0�\x03\0\0xl/styles.xmlPK\x01\x02\x14\0\x14\0\0\0\b\0�N�\\bB�'�\x02\0\0�\a\0\0\x18\0\0\0\0\0\0\0\0\0\0\0\0\0|\x06\0\0xl/worksheets/sheet1.xmlPK\x01\x02\x14\0\x14\0\0\0\b\0�N�\\`L���\x05\0\0�\e\0\0\x13\0\0\0\0\0\0\0\0\0\0\0\0\0�\t\0\0xl/theme/theme1.xmlPK\x01\x02\x14\0\x14\0\0\0\0\0�N�\\�E���\x01\0\0�\x01\0\0Q\0\0\0\0\0\0\0\0\0\0\0\0\0�\x0f\0\0package/services/metadata/core-properties/5678c23d05c74922a421f3f1fde59927.psmdcpPK\x01\x02\x14\0\x14\0\0\0\0\0�N�\\��Ó�\x02\0\0�\x02\0\0\v\0\0\0\0\0\0\0\0\0\0\0\0\0�\x11\0\0_rels/.relsPK\x01\x02\x14\0\x14\0\0\0\b\0�N�\\\f�H��\0\0\0�\x02\0\0\x1a\0\0\0\0\0\0\0\0\0\0\0\0\0�\x14\0\0xl/_rels/workbook.xml.relsPK\x01\x02\x14\0\x14\0\0\0\b\0�N�\\Z;R@9\x01\0\07\x04\0\0\x13\0\0\0\0\0\0\0\0\0\0\0\0\0�\x15\0\0[Content_Types].xmlPK\x05\x06\0\0\0\0
+
+          \0
+
+          \0�\x02\0\0\x1a\x17\0\0\0\0"

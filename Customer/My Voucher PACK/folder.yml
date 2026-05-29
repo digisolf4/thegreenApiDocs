@@ -1,0 +1,7 @@
+info:
+  name: My Voucher PACK
+  type: folder
+  seq: 8
+
+request:
+  auth: inherit

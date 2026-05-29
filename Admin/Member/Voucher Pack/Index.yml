@@ -1,0 +1,184 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/members/:Id/service-packages?page=1&PageSize=10"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: Cabang Medan Utama
+      type: query
+      disabled: true
+    - name: Id
+      value: "27"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/members/:Id/service-packages?page=1&PageSize=10"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: Cabang Medan Utama
+          type: query
+          disabled: true
+        - name: Id
+          value: "27"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 13 May 2026 09:24:57 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: a0a847d0-966a-4008-a71b-55a8a9a6c2f7
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "http://localhost:5100/api/members/27/service-packages",
+                      "total": 1,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 110,
+                          "name": "5 Balinese Massage Voucher",
+                          "description": "Voucher untuk lima sesi Balinese Massage 60 menit. Cocok untuk relaksasi dan menghilangkan stres.",
+                          "serviceName": "Balinese Massage",
+                          "validFrom": "2026-05-13T09:24:17.763296Z",
+                          "validTo": "2026-08-11T09:24:17.763241Z",
+                          "totalSession": 5,
+                          "usedSession": 0,
+                          "packageRules": [
+                              {
+                                  "id": 1,
+                                  "entityId": 1,
+                                  "entityType": "Branch",
+                                  "name": "Setia Budi"
+                              },
+                              {
+                                  "id": 2,
+                                  "entityId": 2,
+                                  "entityType": "Branch",
+                                  "name": "Centre Point"
+                              },
+                              {
+                                  "id": 3,
+                                  "entityId": 3,
+                                  "entityType": "Branch",
+                                  "name": "Padang Bulan"
+                              },
+                              {
+                                  "id": 4,
+                                  "entityId": 4,
+                                  "entityType": "Branch",
+                                  "name": "Cambridge"
+                              },
+                              {
+                                  "id": 5,
+                                  "entityId": 5,
+                                  "entityType": "Branch",
+                                  "name": "Thamrin Plaza"
+                              },
+                              {
+                                  "id": 6,
+                                  "entityId": 6,
+                                  "entityType": "Branch",
+                                  "name": "Ring Road"
+                              },
+                              {
+                                  "id": 7,
+                                  "entityId": 7,
+                                  "entityType": "Branch",
+                                  "name": "Deli Park"
+                              },
+                              {
+                                  "id": 8,
+                                  "entityId": 8,
+                                  "entityType": "Branch",
+                                  "name": "Sun Plaza"
+                              }
+                          ],
+                          "packageVouchers": [
+                              {
+                                  "guid": "c3e87ca0-de5d-4255-8289-ccfb18a732b9",
+                                  "voucherCode": "PKGDKPDE",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "f3324a44-28b3-48e6-a1f9-9e3614f1a9ad",
+                                  "voucherCode": "PKGTYBKM",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "becdda48-6d3f-46c8-830e-0c081ef3f800",
+                                  "voucherCode": "PKGDXMOI",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "df11eb61-ad4b-499b-964b-f273aef00958",
+                                  "voucherCode": "PKGSMXHR",
+                                  "status": "Active",
+                                  "usedAt": null
+                              },
+                              {
+                                  "guid": "3974efd7-d395-4f53-9f8a-ccecb43b6839",
+                                  "voucherCode": "PKGMRNOZ",
+                                  "status": "Active",
+                                  "usedAt": null
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }

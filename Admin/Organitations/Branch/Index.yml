@@ -1,0 +1,242 @@
+info:
+  name: Index
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/branches?Page=1&PageSize=10&SortColumn=createdat&SortDirection=asc"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+      disabled: true
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: asc
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/master/branches?Page=1&PageSize=10&SortColumn=name&SortDirection=asc"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: SortColumn
+          value: name
+          type: query
+        - name: SortDirection
+          value: asc
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 03:56:59 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: b2e78fdc-548b-45bf-b65e-f97c522de17c
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/master/branches",
+                      "total": 8,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 4,
+                          "companyId": 1,
+                          "code": "MDN-CB",
+                          "name": "Cambridge",
+                          "description": "Cabang di area Cambridge Medan",
+                          "address": "Jl. Cambridge No. 10, Medan Sunggal",
+                          "city": "Medan",
+                          "province": "Sumatera Utara",
+                          "postalCode": "20154",
+                          "phone": "061-2345678",
+                          "email": "cambridge@thegreenspa.co.id",
+                          "latitude": 3.5678,
+                          "longitude": 98.6812,
+                          "isMainBranch": false,
+                          "createdAt": "2026-04-17T03:49:55.697308Z",
+                          "updatedAt": "2026-04-17T03:49:55.697308Z"
+                      },
+                      {
+                          "id": 2,
+                          "companyId": 1,
+                          "code": "MDN-CP",
+                          "name": "Centre Point",
+                          "description": "Cabang di pusat perbelanjaan Centre Point",
+                          "address": "Mall Centre Point Lt. 3, Jl. Jend. A. Yani No. 9, Medan",
+                          "city": "Medan",
+                          "province": "Sumatera Utara",
+                          "postalCode": "20212",
+                          "phone": "061-7654321",
+                          "email": "centrepoint@thegreenspa.co.id",
+                          "latitude": 3.5887,
+                          "longitude": 98.6765,
+                          "isMainBranch": false,
+                          "createdAt": "2026-04-17T03:49:55.697308Z",
+                          "updatedAt": "2026-04-17T03:49:55.697308Z"
+                      },
+                      {
+                          "id": 7,
+                          "companyId": 1,
+                          "code": "MDN-DP",
+                          "name": "Deli Park",
+                          "description": "Cabang di Deli Park Mall",
+                          "address": "Deli Park Mall Lt. 3, Jl. Gatot Subroto No. 28, Medan Petisah",
+                          "city": "Medan",
+                          "province": "Sumatera Utara",
+                          "postalCode": "20113",
+                          "phone": "061-5678901",
+                          "email": "delipark@thegreenspa.co.id",
+                          "latitude": 3.5689,
+                          "longitude": 98.6734,
+                          "isMainBranch": false,
+                          "createdAt": "2026-04-17T03:49:55.697308Z",
+                          "updatedAt": "2026-04-17T03:49:55.697308Z"
+                      },
+                      {
+                          "id": 3,
+                          "companyId": 1,
+                          "code": "MDN-PB",
+                          "name": "Padang Bulan",
+                          "description": "Cabang di area Padang Bulan, dekat USU",
+                          "address": "Jl. Padang Bulan No. 45, Medan Baru",
+                          "city": "Medan",
+                          "province": "Sumatera Utara",
+                          "postalCode": "20155",
+                          "phone": "061-8765432",
+                          "email": "padangbulan@thegreenspa.co.id",
+                          "latitude": 3.5749,
+                          "longitude": 98.6589,
+                          "isMainBranch": false,
+                          "createdAt": "2026-04-17T03:49:55.697308Z",
+                          "updatedAt": "2026-04-17T03:49:55.697308Z"
+                      },
+                      {
+                          "id": 6,
+                          "companyId": 1,
+                          "code": "MDN-RR",
+                          "name": "Ring Road",
+                          "description": "Cabang di kawasan Ring Road Medan",
+                          "address": "Jl. Ring Road Utara No. 200, Medan Petisah",
+                          "city": "Medan",
+                          "province": "Sumatera Utara",
+                          "postalCode": "20111",
+                          "phone": "061-4567890",
+                          "email": "ringroad@thegreenspa.co.id",
+                          "latitude": 3.5623,
+                          "longitude": 98.6789,
+                          "isMainBranch": false,
+                          "createdAt": "2026-04-17T03:49:55.697308Z",
+                          "updatedAt": "2026-04-17T03:49:55.697308Z"
+                      },
+                      {
+                          "id": 1,
+                          "companyId": 1,
+                          "code": "MDN-SB",
+                          "name": "Setia Budi",
+                          "description": "Cabang utama di pusat kota Medan",
+                          "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                          "city": "Medan",
+                          "province": "Sumatera Utara",
+                          "postalCode": "20152",
+                          "phone": "061-1234567",
+                          "email": "setiabudi@thegreenspa.co.id",
+                          "latitude": 3.5716,
+                          "longitude": 98.6724,
+                          "isMainBranch": true,
+                          "createdAt": "2026-04-17T03:49:55.697308Z",
+                          "updatedAt": "2026-04-17T03:49:55.697308Z"
+                      },
+                      {
+                          "id": 8,
+                          "companyId": 1,
+                          "code": "MDN-SP",
+                          "name": "Sun Plaza",
+                          "description": "Cabang di Sun Plaza Medan",
+                          "address": "Sun Plaza Lt. 4, Jl. KH. Zainul Arifin No. 7, Medan Petisah",
+                          "city": "Medan",
+                          "province": "Sumatera Utara",
+                          "postalCode": "20111",
+                          "phone": "061-6789012",
+                          "email": "sunplaza@thegreenspa.co.id",
+                          "latitude": 3.5723,
+                          "longitude": 98.6678,
+                          "isMainBranch": false,
+                          "createdAt": "2026-04-17T03:49:55.697308Z",
+                          "updatedAt": "2026-04-17T03:49:55.697308Z"
+                      },
+                      {
+                          "id": 5,
+                          "companyId": 1,
+                          "code": "MDN-TP",
+                          "name": "Thamrin Plaza",
+                          "description": "Cabang di pusat perbelanjaan Thamrin Plaza",
+                          "address": "Thamrin Plaza Lt. 4, Jl. Thamrin No. 1, Medan",
+                          "city": "Medan",
+                          "province": "Sumatera Utara",
+                          "postalCode": "20211",
+                          "phone": "061-3456789",
+                          "email": "thamrin@thegreenspa.co.id",
+                          "latitude": 3.5834,
+                          "longitude": 98.6712,
+                          "isMainBranch": false,
+                          "createdAt": "2026-04-17T03:49:55.697308Z",
+                          "updatedAt": "2026-04-17T03:49:55.697308Z"
+                      }
+                  ]
+              }
+          }

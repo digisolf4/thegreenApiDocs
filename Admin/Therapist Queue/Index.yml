@@ -1,0 +1,70 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/pos/therapists/today?branchId=1"
+  params:
+    - name: branchId
+      value: "1"
+      type: query
+    - name: positionId
+      value: "2"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/pos/therapists/today?branchId=1"
+      method: GET
+      params:
+        - name: branchId
+          value: "1"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 18 May 2026 06:39:29 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: d90e5f29-5a2b-4eac-90f5-c150e1d549de
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 5,
+                      "branchId": 1,
+                      "branchName": "Setia Budi",
+                      "employeeName": "Linda Kusuma",
+                      "position": "Therapist",
+                      "attendanceDate": "2026-05-18",
+                      "clockInTime": "2026-05-18T03:51:08.423053Z",
+                      "profilePhotoUrl": "https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778040215-ba572721.png",
+                      "status": "waiting"
+                  }
+              ]
+          }

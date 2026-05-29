@@ -1,0 +1,19 @@
+info:
+  name: Get Token
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: http://localhost:5100/hubs/notification/negotiate?negotiateVersion=1
+  params:
+    - name: negotiateVersion
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

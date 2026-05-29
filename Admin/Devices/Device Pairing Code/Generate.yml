@@ -1,0 +1,87 @@
+info:
+  name: Generate
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/device-pairing-codes/generate"
+  headers:
+    - name: X-Device-Token
+      value: MDN-SB-Room1-1-71908DA4
+  body:
+    type: json
+    data: "{\r
+
+      \    \"DeviceName\" : null,\r
+
+      \    \"ExpirationMinutes\" : null\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/device-pairing-codes/generate"
+      method: POST
+      headers:
+        - name: X-Device-Token
+          value: MDN-SB-Room1-1-71908DA4
+      body:
+        type: json
+        data: "{\r
+
+          \    \"DeviceName\" : null,\r
+
+          \    \"ExpirationMinutes\" : null\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 29 Apr 2026 06:19:00 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 38d061d7-18d5-4b4a-8caa-65219f08febb
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Device pairing code generated successfully."
+              },
+              "data": {
+                  "id": 2,
+                  "pairingCode": "140637",
+                  "qrToken": "1e5ace90e0f444cc8ebca11d73520b59",
+                  "deviceName": null,
+                  "expiresAt": "2026-04-29T06:24:00.6150292Z",
+                  "usedAt": null,
+                  "deviceId": null,
+                  "device": null,
+                  "createdBy": 2,
+                  "createdByUser": null,
+                  "createdAt": "2026-04-29T06:19:00.6150304Z",
+                  "isValid": true,
+                  "isExpired": false,
+                  "isUsed": false
+              }
+          }

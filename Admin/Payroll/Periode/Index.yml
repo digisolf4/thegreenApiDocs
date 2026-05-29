@@ -1,0 +1,99 @@
+info:
+  name: Index
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/payroll-periods?page=1&pageSize=10&Search&SortColumn=createdat&SortDirection=desc"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/payroll-periods"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 18 May 2026 09:01:51 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: f306592a-c9f2-470b-84e3-64f617b454bb
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "http://localhost:5100/api/payroll-periods",
+                      "total": 1,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 1,
+                          "periodCode": "JAN2026",
+                          "companyId": 1,
+                          "periodName": "January 2026",
+                          "startDate": "2026-01-01",
+                          "endDate": "2026-01-31",
+                          "frequency": "monthly",
+                          "status": "draft",
+                          "description": "Monthly payroll period for January 2026",
+                          "totalEmployees": 0,
+                          "totalSessions": 0,
+                          "totalGrossPay": 0,
+                          "totalDeductions": 0,
+                          "totalNetPay": 0,
+                          "calculatedAt": null,
+                          "calculatedBy": null,
+                          "calculatedByName": null,
+                          "approvedAt": null,
+                          "approvedBy": null,
+                          "approvedByName": null,
+                          "paidAt": null,
+                          "paidBy": null,
+                          "paidByName": null,
+                          "createdAt": "2026-05-18T08:49:45.836482Z",
+                          "updatedAt": "2026-05-18T08:49:45.836482Z"
+                      }
+                  ]
+              }
+          }

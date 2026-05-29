@@ -1,0 +1,158 @@
+info:
+  name: Store
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/employees"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"departmentId\": 1,\r
+
+      \  \"positionId\": 2,\r
+
+      \  \"employeeCode\": \"EMP001\",\r
+
+      \  \"fullName\": \"Budi Santoso\",\r
+
+      \  \"nickname\": \"Budi\",\r
+
+      \  \"gender\": 1,\r
+
+      \  \"dateOfBirth\": \"1995-08-15\",\r
+
+      \  \"phone\": \"081234567890\",\r
+
+      \  \"email\": \"budi.santoso@example.com\",\r
+
+      \  \"address\": \"Jl. Merdeka No. 123, Medan\",\r
+
+      \  \"hireDate\": \"2023-01-10\",\r
+
+      \  \"employmentStatus\": 1,\r
+
+      \  \"bankAccountNumber\": \"1234567890\",\r
+
+      \  \"bankName\": \"BCA\",\r
+
+      \  \"emergencyContactName\": \"Siti Santoso\",\r
+
+      \  \"emergencyContactPhone\": \"081298765432\",\r
+
+      \  \"emergencyContactRelationship\": \"Istri\",\r
+
+      \  \"photoUrl\": \"https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:chap-cdn/uploads/1777522495-a0aba773.jpg\",\r
+
+      \  \"notes\": \"Karyawan teladan\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201"
+    request:
+      url: "{{endpoint}}/master/employees"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"departmentId\": 1,\r
+
+          \  \"positionId\": 2,\r
+
+          \  \"employeeCode\": \"EMP001\",\r
+
+          \  \"fullName\": \"Budi Santoso\",\r
+
+          \  \"nickname\": \"Budi\",\r
+
+          \  \"gender\": 1,\r
+
+          \  \"dateOfBirth\": \"1995-08-15\",\r
+
+          \  \"phone\": \"081234567890\",\r
+
+          \  \"email\": \"budi.santoso@example.com\",\r
+
+          \  \"address\": \"Jl. Merdeka No. 123, Medan\",\r
+
+          \  \"hireDate\": \"2023-01-10\",\r
+
+          \  \"employmentStatus\": 1,\r
+
+          \  \"bankAccountNumber\": \"1234567890\",\r
+
+          \  \"bankName\": \"BCA\",\r
+
+          \  \"emergencyContactName\": \"Siti Santoso\",\r
+
+          \  \"emergencyContactPhone\": \"081298765432\",\r
+
+          \  \"emergencyContactRelationship\": \"Istri\",\r
+
+          \  \"photoUrl\": \"https://example.com/photos/budi.jpg\",\r
+
+          \  \"notes\": \"Karyawan teladan\"\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:48:43 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: f25e5946-dfd7-4dc1-9ae8-3ab0f53b3947
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Employee created successfully."
+              },
+              "data": {
+                  "id": 9,
+                  "companyId": 1,
+                  "departmentId": 1,
+                  "positionId": 2,
+                  "employeeCode": "EMP001",
+                  "fullName": "Budi Santoso",
+                  "nickname": "Budi",
+                  "gender": 1,
+                  "dateOfBirth": "1995-08-15",
+                  "phone": "081234567890",
+                  "email": "budi.santoso@example.com",
+                  "address": "Jl. Merdeka No. 123, Medan",
+                  "hireDate": "2023-01-10",
+                  "employmentStatus": 1,
+                  "bankAccountNumber": "1234567890",
+                  "bankName": "BCA",
+                  "emergencyContactName": "Siti Santoso",
+                  "emergencyContactPhone": "081298765432",
+                  "emergencyContactRelationship": "Istri",
+                  "photoUrl": "https://example.com/photos/budi.jpg",
+                  "notes": "Karyawan teladan",
+                  "createdAt": "2026-04-17T04:48:44.4123148Z",
+                  "updatedAt": "2026-04-17T04:48:44.4123148Z"
+              }
+          }
+
+docs: StartFragment   /// Filter by employment status (0 = Active, 1 = On Leave, 2 = Terminated)EndFragment

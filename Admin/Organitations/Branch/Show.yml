@@ -1,0 +1,79 @@
+info:
+  name: Show
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/branches/:Id"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Id
+      value: "10"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branches/:Id"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Id
+          value: "1"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 03:58:37 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 65f7682a-2b4b-4bf1-bcaa-39c1cfee5f7e
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 1,
+                  "companyId": 1,
+                  "code": "MDN-SB",
+                  "name": "Setia Budi",
+                  "description": "Cabang utama di pusat kota Medan",
+                  "address": "Jl. Setia Budi No. 123, Medan Sunggal",
+                  "city": "Medan",
+                  "province": "Sumatera Utara",
+                  "postalCode": "20152",
+                  "phone": "061-1234567",
+                  "email": "setiabudi@thegreenspa.co.id",
+                  "latitude": 3.5716,
+                  "longitude": 98.6724,
+                  "isMainBranch": true,
+                  "createdAt": "2026-04-17T03:49:55.697308Z",
+                  "updatedAt": "2026-04-17T03:49:55.697308Z"
+              }
+          }

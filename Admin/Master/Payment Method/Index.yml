@@ -1,0 +1,359 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/payment-methods/grouped"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/payment-methods/grouped"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 21 Apr 2026 08:49:41 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 428cd956-f191-4e06-a661-19544f31590c
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "groups": [
+                      {
+                          "id": 1,
+                          "code": "UTAMA",
+                          "name": "Utama",
+                          "description": "Metode pembayaran utama",
+                          "sortOrder": 1,
+                          "paymentMethods": [
+                              {
+                                  "id": 1,
+                                  "code": "cash",
+                                  "name": "Cash",
+                                  "description": null,
+                                  "imageUrl": null,
+                                  "requiresReference": false,
+                                  "isCash": true,
+                                  "sortOrder": 0,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 1,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Pembayaran tunai langsung di kasir atau loket pembayaran.</p>\r\n<ol>\r\n  <li>Siapkan uang tunai sesuai dengan total pembayaran.</li>\r\n  <li>Serahkan uang tunai kepada kasir saat proses checkout.</li>\r\n  <li>Kasir akan menghitung dan memberikan kembalian (jika ada).</li>\r\n  <li>Terima dan simpan bukti pembayaran (struk) sebagai tanda bukti transaksi yang sah.</li>\r\n  <li>Pastikan nominal pada struk sesuai dengan pembayaran yang Anda lakukan.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Pastikan uang tunai dalam kondisi baik dan tidak rusak. Pembayaran tunai langsung diverifikasi oleh kasir.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 2,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Pembayaran langsung di kasir / loket.</li>\r\n  <li>Uang tunai dalam kondisi baik dan tidak rusak.</li>\r\n  <li>Waktu proses: Instan saat kasir menerima pembayaran.</li>\r\n  <li>Bukti pembayaran: Struk fisik dari kasir.</li>\r\n  <li>Pengembalian dana: Sesuai kebijakan toko untuk pengembalian tunai (jika ada).</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 2,
+                                  "code": "kredit",
+                                  "name": "Kredit",
+                                  "description": null,
+                                  "imageUrl": null,
+                                  "requiresReference": false,
+                                  "isCash": false,
+                                  "sortOrder": 1,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 3,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Pembayaran menggunakan saldo kredit/saldo member yang tersedia di akun Anda.</p>\r\n<ol>\r\n  <li>Pastikan saldo kredit member Anda mencukupi untuk pembayaran.</li>\r\n  <li>Pilih metode pembayaran <strong>Kredit</strong> saat proses checkout.</li>\r\n  <li>Sistem akan otomatis memotong saldo kredit member Anda sesuai nominal transaksi.</li>\r\n  <li>Konfirmasi transaksi dan tunggu verifikasi sistem.</li>\r\n  <li>Simpan bukti pembayaran (struk atau notifikasi) sebagai referensi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Jika saldo kredit tidak mencukupi, sistem akan memberi peringatan. Anda dapat melakukan top-up kredit member sebelum melakukan pembayaran.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 4,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Pembayaran menggunakan saldo kredit member.</li>\r\n  <li>Saldo kredit harus mencukupi sebelum transaksi.</li>\r\n  <li>Waktu proses: Instan setelah konfirmasi.</li>\r\n  <li>Sisa saldo kredit akan otomatis terupdate setelah transaksi.</li>\r\n  <li>Pengembalian dana: Saldo dikembalikan ke akun kredit member sesuai kebijakan toko.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 3,
+                                  "code": "qris",
+                                  "name": "QRIS",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/qris.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 2,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 5,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Gunakan QRIS melalui aplikasi dompet digital atau mobile banking yang mendukung QRIS.</p>\r\n<ol>\r\n  <li>Buka aplikasi pembayaran di ponsel Anda (contoh: Gopay, OVO, DANA, ShopeePay, mobile banking).</li>\r\n  <li>Pilih menu <em>Scan QR</em> atau <em>Bayar</em>.</li>\r\n  <li>Pindai QR Code yang tampil pada halaman checkout kami.</li>\r\n  <li>Periksa nominal transaksi, lalu konfirmasi pembayaran.</li>\r\n  <li>Masukkan PIN/OTP bila diminta oleh aplikasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot) sampai status pesanan Anda terverifikasi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Pastikan koneksi internet stabil. Jika pembayaran belum terverifikasi setelah beberapa menit, hubungi layanan pelanggan kami dengan bukti transaksi.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 6,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 1,000</li>\r\n  <li>Maksimum transaksi: Rp 10,000,000</li>\r\n  <li>Waktu proses: Pembayaran umumnya diproses secara instan.</li>\r\n  <li>Biaya admin: Mengikuti kebijakan penyedia layanan (jika ada).</li>\r\n  <li>Pengembalian dana: Mengikuti kebijakan toko dan penyedia pembayaran. Simpan bukti pembayaran untuk klaim.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      },
+                      {
+                          "id": 2,
+                          "code": "EWALLET",
+                          "name": "E-Wallet",
+                          "description": "Metode pembayaran e-wallet",
+                          "sortOrder": 2,
+                          "paymentMethods": [
+                              {
+                                  "id": 4,
+                                  "code": "gopay",
+                                  "name": "GoPay",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/gopay.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 2,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 7,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Bayar menggunakan GoPay (aplikasi Gojek).</p>\r\n<ol>\r\n  <li>Buka aplikasi Gojek dan pastikan saldo GoPay mencukupi.</li>\r\n  <li>Pilih menu <em>Bayar / Scan</em> atau fitur pembayaran dalam aplikasi.</li>\r\n  <li>Pindai QR Code pada halaman checkout atau pilih metode pembayaran GoPay saat checkout.</li>\r\n  <li>Periksa jumlah, lalu konfirmasi. Masukkan PIN GoPay jika diminta.</li>\r\n  <li>Simpan bukti transaksi (screenshot) sampai status terverifikasi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Jika saldo tidak mencukupi, top up GoPay terlebih dahulu sebelum membayar.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 8,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 1,000</li>\r\n  <li>Maksimum transaksi: Rp 10,000,000</li>\r\n  <li>Waktu proses: Instan setelah konfirmasi di aplikasi.</li>\r\n  <li>Pengembalian dana: Mengikuti kebijakan toko & GoPay. Hubungi support jika perlu.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 5,
+                                  "code": "shopeepay",
+                                  "name": "ShopeePay",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/shopeepay.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 3,
+                                  "isActive": true,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 9,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Bayar menggunakan ShopeePay.</p>\r\n<ol>\r\n  <li>Buka aplikasi Shopee dan pastikan ShopeePay Anda aktif serta saldo mencukupi.</li>\r\n  <li>Pilih menu <em>Scan</em> atau pilih ShopeePay saat proses checkout.</li>\r\n  <li>Pindai QR atau konfirmasi pembayaran di halaman payment gateway.</li>\r\n  <li>Masukkan PIN/OTP ShopeePay bila diminta.</li>\r\n  <li>Simpan bukti pembayaran hingga status pesanan terverifikasi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Jika memakai voucher atau diskon, pastikan sudah terpakai sebelum konfirmasi pembayaran.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 10,
+                                          "type": "term",
+                                          "content": "\r\n<h3>Syarat & Ketentuan — ShopeePay</h3>\r\n<ul>\r\n  <li>Minimum transaksi: Rp 1,000</li>\r\n  <li>Maksimum transaksi: Rp 10,000,000</li>\r\n  <li>Waktu proses: Instan.</li>\r\n  <li>Pengembalian dana: Mengikuti kebijakan ShopeePay & toko.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      },
+                      {
+                          "id": 3,
+                          "code": "VIRTUAL_ACCOUNT",
+                          "name": "Virtual Account",
+                          "description": "Metode pembayaran virtual account",
+                          "sortOrder": 3,
+                          "paymentMethods": [
+                              {
+                                  "id": 6,
+                                  "code": "bca",
+                                  "name": "BCA",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/bca.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 4,
+                                  "isActive": false,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 11,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank BCA menggunakan Virtual Account.</p>\r\n<h4>Via Mobile / Internet Banking</h4>\r\n<ol>\r\n  <li>Login ke aplikasi mobile banking / internet banking BCA.</li>\r\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\r\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\r\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\r\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\r\n</ol>\r\n<h4>Via ATM</h4>\r\n<ol>\r\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\r\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 12,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 10,000</li>\r\n  <li>Maksimum transaksi: Rp 100,000,000</li>\r\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\r\n  <li>Penerima: The Green Spa</li>\r\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\r\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 7,
+                                  "code": "bni",
+                                  "name": "BNI",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/bni.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 5,
+                                  "isActive": false,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 13,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank BNI menggunakan Virtual Account.</p>\r\n<h4>Via Mobile / Internet Banking</h4>\r\n<ol>\r\n  <li>Login ke aplikasi mobile banking / internet banking BNI.</li>\r\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\r\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\r\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\r\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\r\n</ol>\r\n<h4>Via ATM</h4>\r\n<ol>\r\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\r\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 14,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 10,000</li>\r\n  <li>Maksimum transaksi: Rp 100,000,000</li>\r\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\r\n  <li>Penerima: The Green Spa</li>\r\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\r\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 8,
+                                  "code": "bri",
+                                  "name": "BRI",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/bri.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 6,
+                                  "isActive": false,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 15,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank BRI menggunakan Virtual Account.</p>\r\n<h4>Via Mobile / Internet Banking</h4>\r\n<ol>\r\n  <li>Login ke aplikasi mobile banking / internet banking BRI.</li>\r\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\r\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\r\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\r\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\r\n</ol>\r\n<h4>Via ATM</h4>\r\n<ol>\r\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\r\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 16,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 10,000</li>\r\n  <li>Maksimum transaksi: Rp 100,000,000</li>\r\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\r\n  <li>Penerima: The Green Spa</li>\r\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\r\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 9,
+                                  "code": "echannel",
+                                  "name": "Mandiri",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/mandiri.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 7,
+                                  "isActive": false,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 17,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Metode <strong>e-channel</strong> biasanya menggunakan <em>bill key</em> dan <em>biller code</em>. Ikuti salah satu cara berikut:</p>\r\n<h4>Via ATM Mandiri</h4>\r\n<ol>\r\n  <li>Masukkan kartu dan PIN di ATM Mandiri.</li>\r\n  <li>Pilih <em>Bayar/Beli</em> → <em>Lainnya</em> → <em>Multipayment</em> atau opsi yang sesuai.</li>\r\n  <li>Masukkan <strong>Biller Code</strong> dan <strong>Bill Key / Nomor Invoice</strong> yang diberikan pada halaman checkout.</li>\r\n  <li>Periksa data merchant / penerima lalu lanjutkan untuk membayar.</li>\r\n</ol>\r\n<h4>Via Mandiri Online</h4>\r\n<ol>\r\n  <li>Login ke Mandiri Online atau aplikasi Mandiri.</li>\r\n  <li>Pilih menu <em>Pembayaran</em> → <em>Multipayment</em> atau opsi e-channel.</li>\r\n  <li>Isi Biller Code & Bill Key sesuai instruksi pada halaman checkout dan konfirmasi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Petunjuk Biller Code & Bill Key tampil di halaman checkout — gunakan data tersebut.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 18,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 10,000</li>\r\n  <li>Maksimum transaksi: Rp 100,000,000</li>\r\n  <li>Waktu proses: Instan setelah pembayaran diverifikasi oleh sistem bank.</li>\r\n  <li>Pengembalian dana: Mengikuti kebijakan toko dan pihak bank.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 10,
+                                  "code": "permata",
+                                  "name": "Permata",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/permata.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 8,
+                                  "isActive": false,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 19,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank Permata menggunakan Virtual Account.</p>\r\n<h4>Via Mobile / Internet Banking</h4>\r\n<ol>\r\n  <li>Login ke aplikasi mobile banking / internet banking Permata.</li>\r\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\r\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\r\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\r\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\r\n</ol>\r\n<h4>Via ATM</h4>\r\n<ol>\r\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\r\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 20,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 10,000</li>\r\n  <li>Maksimum transaksi: Rp 100,000,000</li>\r\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\r\n  <li>Penerima: The Green Spa</li>\r\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\r\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              },
+                              {
+                                  "id": 11,
+                                  "code": "cimb",
+                                  "name": "CIMB",
+                                  "description": null,
+                                  "imageUrl": "https://sin1.contabostorage.com/assets/images/payments/cimb.png",
+                                  "requiresReference": true,
+                                  "isCash": false,
+                                  "sortOrder": 9,
+                                  "isActive": false,
+                                  "paymentInformations": [
+                                      {
+                                          "id": 22,
+                                          "type": "term",
+                                          "content": "\r\n<ul>\r\n  <li>Minimum transaksi: Rp 10,000</li>\r\n  <li>Maksimum transaksi: Rp 100,000,000</li>\r\n  <li>Waktu proses: Umumnya instan setelah dana masuk ke nomor Virtual Account.</li>\r\n  <li>Penerima: The Green Spa</li>\r\n  <li>Biaya admin: Mengikuti kebijakan bank (jika ada).</li>\r\n  <li>Pengembalian dana: Refund dilakukan sesuai kebijakan toko; simpan bukti pembayaran.</li>\r\n</ul>\r\n",
+                                          "isActive": true
+                                      },
+                                      {
+                                          "id": 21,
+                                          "type": "how_to_pay",
+                                          "content": "\r\n<p>Anda dapat melakukan pembayaran melalui Mobile Banking, Internet Banking, atau ATM bank CIMB menggunakan Virtual Account.</p>\r\n<h4>Via Mobile / Internet Banking</h4>\r\n<ol>\r\n  <li>Login ke aplikasi mobile banking / internet banking CIMB.</li>\r\n  <li>Pilih menu <em>Transfer</em> atau <em>Bayar</em> lalu pilih opsi <em>Virtual Account</em> atau <em>Transfer ke Virtual Account</em>.</li>\r\n  <li>Masukkan <strong>Nomor Virtual Account</strong> yang tampil pada halaman checkout.</li>\r\n  <li>Periksa nama penerima: <strong>The Green Spa</strong>.</li>\r\n  <li>Periksa jumlah transaksi lalu konfirmasi.</li>\r\n  <li>Simpan bukti pembayaran (screenshot/struk) sampai status terverifikasi.</li>\r\n</ol>\r\n<h4>Via ATM</h4>\r\n<ol>\r\n  <li>Pilih menu <em>Transfer</em> → <em>Ke Virtual Account</em> (atau sesuai menu bank).</li>\r\n  <li>Masukkan nomor Virtual Account dari halaman checkout, konfirmasi nama penerima, lalu lanjutkan sampai berakhir di bukti transaksi.</li>\r\n</ol>\r\n<p><strong>Catatan:</strong> Nomor VA biasanya muncul di halaman checkout — gunakan nomor tersebut, bukan nomor rekening umum.</p>\r\n",
+                                          "isActive": true
+                                      }
+                                  ]
+                              }
+                          ]
+                      }
+                  ]
+              }
+          }

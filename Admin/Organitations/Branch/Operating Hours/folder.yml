@@ -1,0 +1,7 @@
+info:
+  name: Operating Hours
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

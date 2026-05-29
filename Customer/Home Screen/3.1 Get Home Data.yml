@@ -1,0 +1,236 @@
+info:
+  name: 3.1 Get Home Data
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/customer/home"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 3.1 Get Home Data
+    request:
+      url: "{{endpoint}}/customer/home"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 14 Apr 2026 02:10:10 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: ed6901a0-9a09-476c-a590-7de77dadef08
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "member": {
+                      "id": 4,
+                      "name": "Alex",
+                      "creditBalance": 0,
+                      "activeVouchers": 0,
+                      "profileImageUrl": null
+                  },
+                  "banners": [
+                      {
+                          "id": 1,
+                          "title": "Diskon 30% Massage Spesial",
+                          "imageUrl": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800",
+                          "actionType": "service_category",
+                          "actionValue": "1",
+                          "isActive": true
+                      },
+                      {
+                          "id": 2,
+                          "title": "Paket Spa Couple Valentine",
+                          "imageUrl": "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=800",
+                          "actionType": "service_detail",
+                          "actionValue": "18",
+                          "isActive": true
+                      },
+                      {
+                          "id": 3,
+                          "title": "Top Up Credit Bonus 25%",
+                          "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",
+                          "actionType": "credit_topup",
+                          "actionValue": "",
+                          "isActive": true
+                      },
+                      {
+                          "id": 4,
+                          "title": "Member Baru Gratis Reflexology",
+                          "imageUrl": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=800",
+                          "actionType": "external_url",
+                          "actionValue": "https://thegreenspa.co.id/promo",
+                          "isActive": true
+                      },
+                      {
+                          "id": 5,
+                          "title": "Facial Glow Up Week",
+                          "imageUrl": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800",
+                          "actionType": "service_category",
+                          "actionValue": "4",
+                          "isActive": true
+                      }
+                  ],
+                  "quickMenus": [
+                      {
+                          "key": "booking",
+                          "label": "Booking",
+                          "icon": "calendar_month"
+                      },
+                      {
+                          "key": "vouchers",
+                          "label": "Voucher Saya",
+                          "icon": "confirmation_number"
+                      },
+                      {
+                          "key": "ewallet",
+                          "label": "E-Wallet",
+                          "icon": "account_balance_wallet"
+                      },
+                      {
+                          "key": "history",
+                          "label": "Riwayat",
+                          "icon": "history"
+                      }
+                  ],
+                  "categories": [
+                      {
+                          "id": 1,
+                          "name": "Massage",
+                          "icon": "fa-hand-sparkles",
+                          "color": "#8b5cf6",
+                          "serviceCount": 5
+                      },
+                      {
+                          "id": 2,
+                          "name": "Therapy",
+                          "icon": "fa-heart-pulse",
+                          "color": "#f97316",
+                          "serviceCount": 4
+                      },
+                      {
+                          "id": 3,
+                          "name": "Body Care",
+                          "icon": "fa-pump-soap",
+                          "color": "#059669",
+                          "serviceCount": 3
+                      },
+                      {
+                          "id": 4,
+                          "name": "Facial",
+                          "icon": "fa-face-smile",
+                          "color": "#ec4899",
+                          "serviceCount": 3
+                      },
+                      {
+                          "id": 5,
+                          "name": "Paket",
+                          "icon": "fa-gift",
+                          "color": "#06b6d4",
+                          "serviceCount": 4
+                      }
+                  ],
+                  "popularServices": [
+                      {
+                          "serviceId": 1,
+                          "name": "Balinese Massage",
+                          "categoryName": "Massage",
+                          "minPrice": 150000,
+                          "maxPrice": 250000,
+                          "minDuration": 60,
+                          "maxDuration": 120,
+                          "imageUrl": null,
+                          "rating": 0,
+                          "totalBooked": 0
+                      },
+                      {
+                          "serviceId": 2,
+                          "name": "Swedish Massage",
+                          "categoryName": "Massage",
+                          "minPrice": 175000,
+                          "maxPrice": 275000,
+                          "minDuration": 60,
+                          "maxDuration": 120,
+                          "imageUrl": null,
+                          "rating": 0,
+                          "totalBooked": 0
+                      },
+                      {
+                          "serviceId": 3,
+                          "name": "Aromatherapy Massage",
+                          "categoryName": "Massage",
+                          "minPrice": 180000,
+                          "maxPrice": 280000,
+                          "minDuration": 60,
+                          "maxDuration": 120,
+                          "imageUrl": null,
+                          "rating": 0,
+                          "totalBooked": 0
+                      },
+                      {
+                          "serviceId": 4,
+                          "name": "Shiatsu Massage",
+                          "categoryName": "Massage",
+                          "minPrice": 200000,
+                          "maxPrice": 300000,
+                          "minDuration": 60,
+                          "maxDuration": 120,
+                          "imageUrl": null,
+                          "rating": 0,
+                          "totalBooked": 0
+                      },
+                      {
+                          "serviceId": 5,
+                          "name": "Hot Stone Massage",
+                          "categoryName": "Massage",
+                          "minPrice": 200000,
+                          "maxPrice": 300000,
+                          "minDuration": 60,
+                          "maxDuration": 90,
+                          "imageUrl": null,
+                          "rating": 0,
+                          "totalBooked": 0
+                      }
+                  ],
+                  "topTherapists": [],
+                  "activeBooking": null,
+                  "unratedSessions": []
+              }
+          }
+
+docs: |-
+  Composite endpoint untuk Home Screen.
+
+  - activeBooking: session terdekat status Scheduled/Pending
+  - unratedSessions: session Completed tanpa rating, max 3 terbaru
+  - popularServices: sort by jumlah session 30 hari terakhir
+  - topTherapists: sort by rating tertinggi, min 10 review

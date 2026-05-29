@@ -1,0 +1,6 @@
+name: Staging
+variables:
+  - name: endpoint
+    value: https://green-api-staging.digisolf.com/api
+  - secret: true
+    name: accessToken

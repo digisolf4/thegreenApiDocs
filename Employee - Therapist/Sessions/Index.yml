@@ -1,0 +1,52 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/therapist-auth/sessions?page=1&pageSize=10&search&SortColumn=rating&SortDirection=desc&Status=5"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "10"
+      type: query
+    - name: search
+      value: ""
+      type: query
+    - name: SortColumn
+      value: rating
+      type: query
+      description: sessiondate | sessioncode | status | rating
+    - name: SortDirection
+      value: desc
+      type: query
+    - name: Status
+      value: "5"
+      type: query
+  body:
+    type: json
+    data: |-
+      {
+          "Name": "John Doe",
+          "BirthDate": "1990-01-01",
+          "address": "GuguGaga",
+          "Gender": "Male",
+          "Email": "john@gmail.com"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

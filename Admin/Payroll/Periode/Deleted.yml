@@ -1,0 +1,97 @@
+info:
+  name: Deleted
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/payroll-periods/:Id"
+  params:
+    - name: Id
+      value: "2"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/payroll-periods/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "2"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \    \"PeriodCode\": \"JAN2026\",\r
+
+          \    \"periodName\": \"January 2026\",\r
+
+          \    \"startDate\": \"2026-01-01\",\r
+
+          \    \"endDate\": \"2026-01-31\",\r
+
+          \    \"frequency\": 2,\r
+
+          \    \"description\": \"Monthly payroll period for January 2026\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 18 May 2026 09:03:29 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 7cab5bd6-3fe1-473a-9ecb-18be426f4e45
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 2,
+                  "periodCode": "JAN2026",
+                  "companyId": 1,
+                  "periodName": "January 2026",
+                  "startDate": "2026-01-01",
+                  "endDate": "2026-01-31",
+                  "frequency": "monthly",
+                  "status": "draft",
+                  "description": "Monthly payroll period for January 2026",
+                  "totalEmployees": 0,
+                  "totalSessions": 0,
+                  "totalGrossPay": 0,
+                  "totalDeductions": 0,
+                  "totalNetPay": 0,
+                  "calculatedAt": null,
+                  "calculatedBy": null,
+                  "calculatedByName": null,
+                  "approvedAt": null,
+                  "approvedBy": null,
+                  "approvedByName": null,
+                  "paidAt": null,
+                  "paidBy": null,
+                  "paidByName": null,
+                  "createdAt": "2026-05-18T09:02:35.492814Z",
+                  "updatedAt": "2026-05-18T09:03:29.9861318Z"
+              }
+          }

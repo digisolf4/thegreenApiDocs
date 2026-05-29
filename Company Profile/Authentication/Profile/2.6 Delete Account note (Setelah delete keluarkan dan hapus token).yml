@@ -1,0 +1,72 @@
+info:
+  name: 2.6 Delete Account note (Setelah delete keluarkan dan hapus token)
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/customer/profile"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "confirmPhone": "085277532508"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/profile"
+      method: DELETE
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: |-
+          {
+            "confirmPhone": "085277532508"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 07 May 2026 04:39:26 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 3584bdc6-7f17-4ad3-972d-fc2a9d256077
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Akun berhasil dihapus"
+              },
+              "data": null
+          }
+
+docs: Soft delete akun. Set Member.Status = Inactive, Member.IsActive = false.

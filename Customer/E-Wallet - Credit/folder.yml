@@ -1,0 +1,11 @@
+info:
+  name: E-Wallet / Credit
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit
+
+docs:
+  content: Modul credit/e-wallet customer
+  type: text/markdown

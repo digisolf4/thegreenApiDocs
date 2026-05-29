@@ -1,0 +1,152 @@
+info:
+  name: Store
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{endpoint}}/payroll-periods"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"PeriodCode\": \"MEI2026\",\r
+
+      \    \"periodName\": \"Mei 2026\",\r
+
+      \    \"startDate\": \"2026-05-01\",\r
+
+      \    \"endDate\": \"2026-05-31\",\r
+
+      \    \"frequency\": 2,\r
+
+      \    \"description\": \"Monthly payroll period for Mei 2026\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "400"
+    request:
+      url: "{{endpoint}}/payroll-periods"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"PeriodCode\": \"JAN2026\",\r
+
+          \    \"periodName\": \"January 2026\",\r
+
+          \    \"startDate\": \"2026-01-01\",\r
+
+          \    \"endDate\": \"2026-01-31\",\r
+
+          \    \"frequency\": 2,\r
+
+          \    \"description\": \"Monthly payroll period for January 2026\"\r
+
+          }"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 18 May 2026 09:02:08 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c8843ddd-22fd-48f1-b30f-ff420d99a35c
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40000,
+                  "message": "Payroll period with code 'JAN2026' already exists"
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/payroll-periods"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"PeriodCode\": \"JAN2026\",\r
+
+          \    \"periodName\": \"January 2026\",\r
+
+          \    \"startDate\": \"2026-01-01\",\r
+
+          \    \"endDate\": \"2026-01-31\",\r
+
+          \    \"frequency\": 2,\r
+
+          \    \"description\": \"Monthly payroll period for January 2026\"\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 18 May 2026 09:02:34 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: e2cb0bc7-6a6e-483b-afc8-be9bd34d91ab
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Resource created successfully"
+              },
+              "data": {
+                  "id": 2,
+                  "periodCode": "JAN2026",
+                  "companyId": 1,
+                  "periodName": "January 2026",
+                  "startDate": "2026-01-01",
+                  "endDate": "2026-01-31",
+                  "frequency": "monthly",
+                  "status": "draft",
+                  "description": "Monthly payroll period for January 2026",
+                  "totalEmployees": 0,
+                  "totalSessions": 0,
+                  "totalGrossPay": 0,
+                  "totalDeductions": 0,
+                  "totalNetPay": 0,
+                  "calculatedAt": null,
+                  "calculatedBy": null,
+                  "calculatedByName": null,
+                  "approvedAt": null,
+                  "approvedBy": null,
+                  "approvedByName": null,
+                  "paidAt": null,
+                  "paidBy": null,
+                  "paidByName": null,
+                  "createdAt": "2026-05-18T09:02:35.4928145Z",
+                  "updatedAt": "2026-05-18T09:02:35.4928145Z"
+              }
+          }

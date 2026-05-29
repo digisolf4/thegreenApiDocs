@@ -1,0 +1,100 @@
+info:
+  name: Variant Unregister
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/services/:Id/variants/unregistered?branchId=2"
+  params:
+    - name: branchId
+      value: "2"
+      type: query
+    - name: Id
+      value: "3"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/services/:Id/variants/unregistered?branchId=2"
+      method: GET
+      params:
+        - name: branchId
+          value: "2"
+          type: query
+        - name: Id
+          value: "3"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Tue, 19 May 2026 02:17:17 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: cb7ce6ba-ca52-4ad7-b154-9948d49af005
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 7,
+                      "serviceId": 3,
+                      "branchVariantId": 0,
+                      "serviceName": "Aromatherapy Massage",
+                      "categoryName": "Massage",
+                      "label": "Standard",
+                      "duration": 60,
+                      "price": 180000,
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "displayName": "Aromatherapy Massage 60 menit"
+                  },
+                  {
+                      "id": 8,
+                      "serviceId": 3,
+                      "branchVariantId": 0,
+                      "serviceName": "Aromatherapy Massage",
+                      "categoryName": "Massage",
+                      "label": "Extended",
+                      "duration": 90,
+                      "price": 230000,
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "displayName": "Aromatherapy Massage 90 menit"
+                  },
+                  {
+                      "id": 9,
+                      "serviceId": 3,
+                      "branchVariantId": 0,
+                      "serviceName": "Aromatherapy Massage",
+                      "categoryName": "Massage",
+                      "label": "Full",
+                      "duration": 120,
+                      "price": 280000,
+                      "sortOrder": 3,
+                      "isActive": true,
+                      "displayName": "Aromatherapy Massage 120 menit"
+                  }
+              ]
+          }

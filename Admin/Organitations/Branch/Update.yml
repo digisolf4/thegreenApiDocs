@@ -1,0 +1,132 @@
+info:
+  name: Update
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/branches/:Id"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Id
+      value: "3"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "imageUrl": null,
+        "code": "MDN-PB",
+        "isMainBranch": false,
+        "isActive": false,
+        "name": "Padang Bulan",
+        "address": "Jl. Padang Bulan No. 45, Medan Baru",
+        "city": "Medan",
+        "province": "Sumatera Utara",
+        "postalCode": "20155",
+        "email": "padangbulan@thegreenspa.co.id",
+        "phone": "061-8765432",
+        "description": "Cabang di area Padang Bulan, dekat USU",
+        "latitude": 3.5749,
+        "longitude": 98.6589,
+        "commissionType": "percentage",
+        "commissionAmount": 25,
+        "commissionBonusType": "percentage",
+        "commissionBonusAmount": 5,
+        "ImageGaleries": []
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branches/:Id"
+      method: PUT
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Id
+          value: "9"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"BR001\",\r
+
+          \  \"name\": \"Cabang Medan Utama\",\r
+
+          \  \"description\": \"Cabang pusat wilayah Medan\",\r
+
+          \  \"address\": \"Jl. Gatot Subroto No. 123\",\r
+
+          \  \"city\": \"Medan\",\r
+
+          \  \"province\": \"Sumatera Utara\",\r
+
+          \  \"postalCode\": \"20123\",\r
+
+          \  \"phone\": \"0611234567\",\r
+
+          \  \"email\": \"medan@thegreen.com\",\r
+
+          \  \"latitude\": 3.5952,\r
+
+          \  \"longitude\": 98.6722,\r
+
+          \  \"isMainBranch\": true\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 03:59:39 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 0e5d116b-d998-4a4d-b35c-7d9e92c5256f
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Branch updated successfully."
+              },
+              "data": {
+                  "id": 9,
+                  "companyId": 1,
+                  "code": "BR001",
+                  "name": "Cabang Medan Utama",
+                  "description": "Cabang pusat wilayah Medan",
+                  "address": "Jl. Gatot Subroto No. 123",
+                  "city": "Medan",
+                  "province": "Sumatera Utara",
+                  "postalCode": "20123",
+                  "phone": "0611234567",
+                  "email": "medan@thegreen.com",
+                  "latitude": 3.5952,
+                  "longitude": 98.6722,
+                  "isMainBranch": true,
+                  "createdAt": "2026-04-17T03:58:16.60657Z",
+                  "updatedAt": "2026-04-17T03:59:40.1874996Z"
+              }
+          }

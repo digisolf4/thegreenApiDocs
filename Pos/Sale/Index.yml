@@ -1,0 +1,213 @@
+info:
+  name: Index
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{endpoint}}/pos/sales?page=1&pageSize=10&startDate=2026-04-01&endDate=2026-05-30&branchId=1&statuses=2&SaleType=3"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "10"
+      type: query
+    - name: startDate
+      value: 2026-04-01
+      type: query
+    - name: endDate
+      value: 2026-05-30
+      type: query
+    - name: branchId
+      value: "1"
+      type: query
+    - name: statuses
+      value: "2"
+      type: query
+    - name: search
+      value: SO/202604/4942-25110635
+      type: query
+      disabled: true
+    - name: SaleType
+      value: "3"
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/sales?page=1&pageSize=10&startDate=2026-04-01&endDate=2026-04-25&branchId=1"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: page
+          value: "1"
+          type: query
+        - name: pageSize
+          value: "10"
+          type: query
+        - name: startDate
+          value: 2026-04-01
+          type: query
+        - name: endDate
+          value: 2026-04-25
+          type: query
+        - name: branchId
+          value: "1"
+          type: query
+        - name: statuses
+          value: ""
+          type: query
+          disabled: true
+        - name: search
+          value: ""
+          type: query
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Mon, 27 Apr 2026 01:41:54 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: 167023c0-375f-4d8b-b17a-8593bda6c361
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "pageInfo": {
+                      "lastPage": 1,
+                      "currentPage": 1,
+                      "path": "https://localhost:7100/api/pos/sales",
+                      "total": 3,
+                      "pageSize": 10
+                  },
+                  "pageData": [
+                      {
+                          "id": 9,
+                          "saleCode": "SO/202604/4942-24095134",
+                          "saleType": "walkIn",
+                          "saleTypeDisplay": "Walk-in",
+                          "saleDate": "2026-04-24 02:51:34",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 4,
+                          "memberName": "Alex",
+                          "memberPhone": "85277532508",
+                          "subtotal": 150000,
+                          "discountAmount": 0,
+                          "taxAmount": 0,
+                          "grandTotal": 150000,
+                          "amountPaid": 0,
+                          "changeAmount": 0,
+                          "paymentStatus": "Paid",
+                          "paymentStatusDisplay": "Lunas",
+                          "paymentMethods": "GoPay",
+                          "cashierSessionId": 1,
+                          "sessionCode": "CS20260422001",
+                          "notes": null,
+                          "createdAt": "2026-04-24T02:51:34.641575Z",
+                          "updatedAt": "2026-04-24T02:51:34.641575Z"
+                      },
+                      {
+                          "id": 8,
+                          "saleCode": "SO/202604/5546-24094941",
+                          "saleType": "walkIn",
+                          "saleTypeDisplay": "Walk-in",
+                          "saleDate": "2026-04-24 02:49:41",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 4,
+                          "memberName": "Alex",
+                          "memberPhone": "85277532508",
+                          "subtotal": 150000,
+                          "discountAmount": 0,
+                          "taxAmount": 0,
+                          "grandTotal": 150000,
+                          "amountPaid": 0,
+                          "changeAmount": 0,
+                          "paymentStatus": "Paid",
+                          "paymentStatusDisplay": "Lunas",
+                          "paymentMethods": "GoPay",
+                          "cashierSessionId": 1,
+                          "sessionCode": "CS20260422001",
+                          "notes": null,
+                          "createdAt": "2026-04-24T02:49:41.020761Z",
+                          "updatedAt": "2026-04-24T02:49:41.020761Z"
+                      },
+                      {
+                          "id": 2,
+                          "saleCode": "SO/202604/0001-23095545",
+                          "saleType": "walkIn",
+                          "saleTypeDisplay": "Walk-in",
+                          "saleDate": "2026-04-23 02:55:45",
+                          "branchId": 1,
+                          "branchName": "Setia Budi",
+                          "memberId": 4,
+                          "memberName": "Alex",
+                          "memberPhone": "85277532508",
+                          "subtotal": 150000,
+                          "discountAmount": 0,
+                          "taxAmount": 0,
+                          "grandTotal": 150000,
+                          "amountPaid": 150000,
+                          "changeAmount": 0,
+                          "paymentStatus": "Paid",
+                          "paymentStatusDisplay": "Lunas",
+                          "paymentMethods": "GoPay",
+                          "cashierSessionId": 1,
+                          "sessionCode": "CS20260422001",
+                          "notes": null,
+                          "createdAt": "2026-04-23T02:55:45.33349Z",
+                          "updatedAt": "2026-04-23T02:56:37.082881Z"
+                      }
+                  ]
+              }
+          }
+
+docs: |-
+  ```
+  public enum SaleType
+  {
+      WalkIn,
+      Package,
+      CreditPurchase,
+      Booking,
+  }
+  public enum PaymentStatus
+  {
+      Pending = 0,    // Not yet paid
+      Partial = 1,    // Partially paid
+      Paid = 2,       // Fully paid
+      Refunded = 3,   // Refunded
+      Cancelled = 4,   // Cancelled
+      Expired = 5   // Cancelled
+  }
+
+   ```

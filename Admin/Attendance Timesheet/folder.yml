@@ -1,0 +1,7 @@
+info:
+  name: Attendance Timesheet
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

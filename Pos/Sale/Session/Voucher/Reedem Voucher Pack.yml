@@ -1,0 +1,157 @@
+info:
+  name: Reedem Voucher Pack
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{endpoint}}/pos/vouchers/redeem"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"VoucherCode\" : \"PKGZYRRL\",\r
+
+      \    \"BranchId\" : 1,\r
+
+      \    \"TherapistId\" : 1,\r
+
+      \    \"RoomId\" : 1,\r
+
+      \    \"Notes\" : null\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "400"
+    request:
+      url: "{{endpoint}}/pos/vouchers/redeem"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"VoucherCode\" : \"PKGMNEWG\",\r
+
+          \    \"BranchId\" : 1,\r
+
+          \    \"TherapistId\" : 1,\r
+
+          \    \"RoomId\" : 1,\r
+
+          \    \"Notes\" : null\r
+
+          }"
+    response:
+      status: 400
+      statusText: Bad Request
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 24 Apr 2026 04:46:55 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 6ead7375-a491-474a-81a7-0ce2cbbb4a3e
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40000,
+                  "message": "Voucher is not active. Current status: Used"
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/vouchers/redeem"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"VoucherCode\" : \"PKGMNEWG\",\r
+
+          \    \"BranchId\" : 1,\r
+
+          \    \"TherapistId\" : 1,\r
+
+          \    \"RoomId\" : 1,\r
+
+          \    \"Notes\" : null\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Sat, 25 Apr 2026 04:49:37 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: 614d1812-d773-4f5f-bcdd-3f28f5a68ee8
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Voucher redeemed successfully and session created."
+              },
+              "data": {
+                  "voucher": {
+                      "id": 1,
+                      "voucherCode": "PKGMNEWG",
+                      "status": "Used",
+                      "usedAt": "2026-04-25T04:49:37.7168971Z",
+                      "redeemedSessionId": 11,
+                      "servicePackage": {
+                          "id": 1,
+                          "name": "5 Balinese Massage Voucher",
+                          "code": "PKG-BALI-001"
+                      },
+                      "serviceVariant": {
+                          "id": 1,
+                          "name": "Standard",
+                          "duration": 60,
+                          "service": {
+                              "id": 1,
+                              "name": "Balinese Massage"
+                          }
+                      }
+                  },
+                  "session": {
+                      "id": 11,
+                      "sessionCode": "SES/202604/0002",
+                      "sessionToken": "dbe95606-1ea6-4fed-953c-30b52abe575f",
+                      "sessionDate": "2026-04-25",
+                      "scheduledTime": "11:49:37.4050433",
+                      "status": "Pending",
+                      "therapistId": 1,
+                      "roomId": 1,
+                      "memberId": 4,
+                      "serviceName": "Balinese Massage Standard",
+                      "amountPaid": 0,
+                      "notes": "Redeemed from voucher: PKGMNEWG",
+                      "createdAt": "2026-04-25T04:49:37.4570742Z"
+                  }
+              }
+          }

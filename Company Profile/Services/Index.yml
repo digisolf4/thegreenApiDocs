@@ -1,0 +1,485 @@
+info:
+  name: Index
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/compro/services/branch/:Id?categoryId=1&isPopular=true&isRecommended=true"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: categoryId
+      value: "1"
+      type: query
+    - name: isPopular
+      value: "true"
+      type: query
+    - name: isRecommended
+      value: "true"
+      type: query
+    - name: Id
+      value: "4"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: Index
+    request:
+      url: "{{endpoint}}/compro/services/branch/:Id"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: categoryId
+          value: "4"
+          type: query
+          disabled: true
+        - name: isPopular
+          value: "true"
+          type: query
+          disabled: true
+        - name: isRecommended
+          value: "true"
+          type: query
+          disabled: true
+        - name: Id
+          value: "1"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 15 May 2026 04:01:04 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c15ba2de-590c-4801-9d66-cc8eed7a663a
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "categoryId": 1,
+                      "categoryName": "Massage",
+                      "categoryIcon": "fa-hand-sparkles",
+                      "categorySortOrder": 1,
+                      "services": [
+                          {
+                              "id": 1,
+                              "branchServiceVariantId": 1,
+                              "name": "Balinese Massage",
+                              "description": "Traditional Indonesian massage using a combination of gentle stretches, acupressure, and aromatherapy oils to stimulate the flow of blood, oxygen and 'qi' (energy) around your body.",
+                              "icon": "fa-spa",
+                              "duration": null,
+                              "price": 150000,
+                              "sortOrder": 1,
+                              "isRecommended": true,
+                              "isPopular": true,
+                              "category": {
+                                  "id": 1,
+                                  "name": "Massage",
+                                  "icon": "fa-hand-sparkles",
+                                  "sortOrder": 1
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 2,
+                              "branchServiceVariantId": 4,
+                              "name": "Swedish Massage",
+                              "description": "Classic Western massage using long gliding strokes, kneading, friction, tapping, and vibration techniques to relax muscles and improve circulation.",
+                              "icon": "fa-hands",
+                              "duration": null,
+                              "price": 175000,
+                              "sortOrder": 2,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 1,
+                                  "name": "Massage",
+                                  "icon": "fa-hand-sparkles",
+                                  "sortOrder": 1
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 3,
+                              "branchServiceVariantId": 7,
+                              "name": "Aromatherapy Massage",
+                              "description": "Relaxing massage using essential oils extracted from herbs and flowers to promote healing and relaxation.",
+                              "icon": "fa-leaf",
+                              "duration": null,
+                              "price": 180000,
+                              "sortOrder": 3,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 1,
+                                  "name": "Massage",
+                                  "icon": "fa-hand-sparkles",
+                                  "sortOrder": 1
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 4,
+                              "branchServiceVariantId": 10,
+                              "name": "Shiatsu Massage",
+                              "description": "Japanese massage therapy using finger pressure on specific points to relieve stress and tension.",
+                              "icon": "fa-hand-fist",
+                              "duration": null,
+                              "price": 200000,
+                              "sortOrder": 4,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 1,
+                                  "name": "Massage",
+                                  "icon": "fa-hand-sparkles",
+                                  "sortOrder": 1
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 5,
+                              "branchServiceVariantId": 13,
+                              "name": "Hot Stone Massage",
+                              "description": "Therapeutic massage using smooth, heated stones to warm up tight muscles and promote deep relaxation.",
+                              "icon": "fa-fire",
+                              "duration": null,
+                              "price": 200000,
+                              "sortOrder": 5,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 1,
+                                  "name": "Massage",
+                                  "icon": "fa-hand-sparkles",
+                                  "sortOrder": 1
+                              },
+                              "images": []
+                          }
+                      ]
+                  },
+                  {
+                      "categoryId": 2,
+                      "categoryName": "Therapy",
+                      "categoryIcon": "fa-heart-pulse",
+                      "categorySortOrder": 2,
+                      "services": [
+                          {
+                              "id": 6,
+                              "branchServiceVariantId": 15,
+                              "name": "Reflexology",
+                              "description": "Foot massage focusing on pressure points in the feet that correspond to different organs and systems in the body.",
+                              "icon": "fa-shoe-prints",
+                              "duration": null,
+                              "price": 125000,
+                              "sortOrder": 1,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 2,
+                                  "name": "Therapy",
+                                  "icon": "fa-heart-pulse",
+                                  "sortOrder": 2
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 7,
+                              "branchServiceVariantId": 17,
+                              "name": "Deep Tissue Massage",
+                              "description": "Intensive massage focusing on realigning deeper layers of muscles and connective tissue. Great for chronic pain and stiffness.",
+                              "icon": "fa-hand-holding-heart",
+                              "duration": null,
+                              "price": 200000,
+                              "sortOrder": 2,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 2,
+                                  "name": "Therapy",
+                                  "icon": "fa-heart-pulse",
+                                  "sortOrder": 2
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 8,
+                              "branchServiceVariantId": 19,
+                              "name": "Sports Massage",
+                              "description": "Specialized massage for athletes and active individuals to prevent and treat injuries, improve flexibility, and enhance performance.",
+                              "icon": "fa-running",
+                              "duration": null,
+                              "price": 225000,
+                              "sortOrder": 3,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 2,
+                                  "name": "Therapy",
+                                  "icon": "fa-heart-pulse",
+                                  "sortOrder": 2
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 9,
+                              "branchServiceVariantId": 21,
+                              "name": "Post Natal Care",
+                              "description": "Traditional post-pregnancy massage to help new mothers recover, improve circulation, and regain strength.",
+                              "icon": "fa-baby",
+                              "duration": null,
+                              "price": 150000,
+                              "sortOrder": 4,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 2,
+                                  "name": "Therapy",
+                                  "icon": "fa-heart-pulse",
+                                  "sortOrder": 2
+                              },
+                              "images": []
+                          }
+                      ]
+                  },
+                  {
+                      "categoryId": 3,
+                      "categoryName": "Body Care",
+                      "categoryIcon": "fa-pump-soap",
+                      "categorySortOrder": 3,
+                      "services": [
+                          {
+                              "id": 10,
+                              "branchServiceVariantId": 23,
+                              "name": "Body Scrub",
+                              "description": "Exfoliating treatment to remove dead skin cells, improve circulation, and leave skin smooth and radiant.",
+                              "icon": "fa-pump-soap",
+                              "duration": null,
+                              "price": 125000,
+                              "sortOrder": 1,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 3,
+                                  "name": "Body Care",
+                                  "icon": "fa-pump-soap",
+                                  "sortOrder": 3
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 11,
+                              "branchServiceVariantId": 25,
+                              "name": "Body Mask",
+                              "description": "Nourishing body treatment using natural ingredients to hydrate, detoxify, and rejuvenate the skin.",
+                              "icon": "fa-mask",
+                              "duration": null,
+                              "price": 150000,
+                              "sortOrder": 2,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 3,
+                                  "name": "Body Care",
+                                  "icon": "fa-pump-soap",
+                                  "sortOrder": 3
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 12,
+                              "branchServiceVariantId": 27,
+                              "name": "Body Wrap",
+                              "description": "Detoxifying treatment where the body is wrapped in natural ingredients to remove toxins, hydrate skin, and slim the body.",
+                              "icon": "fa-scroll",
+                              "duration": null,
+                              "price": 175000,
+                              "sortOrder": 3,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 3,
+                                  "name": "Body Care",
+                                  "icon": "fa-pump-soap",
+                                  "sortOrder": 3
+                              },
+                              "images": []
+                          }
+                      ]
+                  },
+                  {
+                      "categoryId": 4,
+                      "categoryName": "Facial",
+                      "categoryIcon": "fa-face-smile",
+                      "categorySortOrder": 4,
+                      "services": [
+                          {
+                              "id": 13,
+                              "branchServiceVariantId": 29,
+                              "name": "Basic Facial",
+                              "description": "Rejuvenating facial treatment that cleanses, exfoliates, and nourishes the skin for a healthy glow.",
+                              "icon": "fa-face-smile",
+                              "duration": null,
+                              "price": 150000,
+                              "sortOrder": 1,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 4,
+                                  "name": "Facial",
+                                  "icon": "fa-face-smile",
+                                  "sortOrder": 4
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 14,
+                              "branchServiceVariantId": 31,
+                              "name": "Whitening Facial",
+                              "description": "Specialized facial treatment to brighten skin tone, reduce dark spots, and improve complexion.",
+                              "icon": "fa-star",
+                              "duration": null,
+                              "price": 200000,
+                              "sortOrder": 2,
+                              "isRecommended": true,
+                              "isPopular": true,
+                              "category": {
+                                  "id": 4,
+                                  "name": "Facial",
+                                  "icon": "fa-face-smile",
+                                  "sortOrder": 4
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 15,
+                              "branchServiceVariantId": 33,
+                              "name": "Anti-Aging Facial",
+                              "description": "Advanced facial treatment to reduce fine lines, wrinkles, and signs of aging using premium anti-aging products.",
+                              "icon": "fa-hourglass-half",
+                              "duration": null,
+                              "price": 250000,
+                              "sortOrder": 3,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 4,
+                                  "name": "Facial",
+                                  "icon": "fa-face-smile",
+                                  "sortOrder": 4
+                              },
+                              "images": []
+                          }
+                      ]
+                  },
+                  {
+                      "categoryId": 5,
+                      "categoryName": "Paket",
+                      "categoryIcon": "fa-gift",
+                      "categorySortOrder": 5,
+                      "services": [
+                          {
+                              "id": 16,
+                              "branchServiceVariantId": 35,
+                              "name": "Paket Relax",
+                              "description": "Perfect combination for ultimate relaxation. Includes Balinese Massage and Body Scrub.",
+                              "icon": "fa-peace",
+                              "duration": null,
+                              "price": 250000,
+                              "sortOrder": 1,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 5,
+                                  "name": "Paket",
+                                  "icon": "fa-gift",
+                                  "sortOrder": 5
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 17,
+                              "branchServiceVariantId": 37,
+                              "name": "Paket Spa",
+                              "description": "Complete spa experience. Includes Aromatherapy Massage, Body Scrub, and Facial.",
+                              "icon": "fa-spa",
+                              "duration": null,
+                              "price": 350000,
+                              "sortOrder": 2,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 5,
+                                  "name": "Paket",
+                                  "icon": "fa-gift",
+                                  "sortOrder": 5
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 18,
+                              "branchServiceVariantId": 39,
+                              "name": "Paket Premium",
+                              "description": "Luxury spa package with Hot Stone Massage, Body Wrap, and Anti-Aging Facial.",
+                              "icon": "fa-crown",
+                              "duration": null,
+                              "price": 500000,
+                              "sortOrder": 3,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 5,
+                                  "name": "Paket",
+                                  "icon": "fa-gift",
+                                  "sortOrder": 5
+                              },
+                              "images": []
+                          },
+                          {
+                              "id": 19,
+                              "branchServiceVariantId": 41,
+                              "name": "Paket Couple",
+                              "description": "Romantic couple experience. Includes Swedish Massage and Body Scrub for two people in VIP room.",
+                              "icon": "fa-heart",
+                              "duration": null,
+                              "price": 500000,
+                              "sortOrder": 4,
+                              "isRecommended": false,
+                              "isPopular": false,
+                              "category": {
+                                  "id": 5,
+                                  "name": "Paket",
+                                  "icon": "fa-gift",
+                                  "sortOrder": 5
+                              },
+                              "images": []
+                          }
+                      ]
+                  }
+              ]
+          }

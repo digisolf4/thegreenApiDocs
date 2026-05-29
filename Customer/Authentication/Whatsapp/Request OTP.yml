@@ -1,0 +1,67 @@
+info:
+  name: Request OTP
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{endpoint}}/auth/request-otp"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"PhoneNumber\" : \"+6285277532508\",\r
+
+      \    \"CountryCode\" : \"62\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/auth/request-otp"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"PhoneNumber\" : \"085277532508\",\r
+
+          \    \"CountryCode\" : \"62\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 20 Feb 2026 04:58:22 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 2cfbc58a-dde4-435c-87bd-a2c278e0e5cf
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "requestLogId": "daf36188-2c11-407f-b087-7d92682c49dd",
+                  "link": "https://api.whatsapp.com/send?phone=6288266028778&text=Halo%20Legend%20Badminton%20%F0%9F%91%8B%0ASaya%20ingin%20request%20OTP%20untuk%20login%20%2F%20registrasi.%0AKode%20request%3A%20daf36188-2c11-407f-b087-7d92682c49dd"
+              }
+          }

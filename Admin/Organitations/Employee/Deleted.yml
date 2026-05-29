@@ -1,0 +1,89 @@
+info:
+  name: Deleted
+  type: http
+  seq: 7
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/employees/:Id"
+  params:
+    - name: Id
+      value: "9"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/employees/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "9"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:51:07 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: bd03f5fb-7f4d-49fd-9d36-cb225380066b
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Employee deleted successfully."
+              },
+              "data": null
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/employees/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "9"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 04:51:15 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: fa8b8dab-931c-4da1-927e-499a5a69c1c4
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Employee with ID '9' not found."
+              },
+              "data": null
+          }
+
+docs: StartFragment   /// Filter by employment status (0 = Active, 1 = On Leave, 2 = Terminated)EndFragment

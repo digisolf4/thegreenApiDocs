@@ -1,0 +1,133 @@
+info:
+  name: Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/master/employee-one-time-shifts"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"employeeId\": 1,\r
+
+      \  \"date\": \"2026-10-20\",\r
+
+      \  \"startTime\": \"08:00\",\r
+
+      \  \"endTime\": \"17:00\",\r
+
+      \  \"breakMinutes\": 60\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/employee-one-time-shifts"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"employeeId\": 10,\r
+
+          \  \"date\": \"2026-04-20\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 08:52:49 GMT
+        - name: Server
+          value: Kestrel
+        - name: Cache-Control
+          value: no-cache,no-store
+        - name: Expires
+          value: "-1"
+        - name: Pragma
+          value: no-cache
+        - name: Transfer-Encoding
+          value: chunked
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Employee with ID '10' not found."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/employee-one-time-shifts"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"employeeId\": 1,\r
+
+          \  \"date\": \"2026-10-20\",\r
+
+          \  \"startTime\": \"08:00\",\r
+
+          \  \"endTime\": \"17:00\",\r
+
+          \  \"breakMinutes\": 60\r
+
+          }"
+    response:
+      status: 201
+      statusText: Created
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 17 Apr 2026 08:53:08 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 19178bbc-d173-4ac9-8bdc-54ba88209e69
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20100,
+                  "message": "Employee one-time shift created successfully."
+              },
+              "data": {
+                  "id": 11,
+                  "employeeId": 1,
+                  "date": "2026-10-20",
+                  "startTime": "08:00",
+                  "endTime": "17:00",
+                  "breakMinutes": 60,
+                  "createdAt": "2026-04-17T08:53:08.8834918Z",
+                  "updatedAt": "2026-04-17T08:53:08.8834918Z"
+              }
+          }

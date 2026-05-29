@@ -1,0 +1,76 @@
+info:
+  name: Change Phone - Verify OTP
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{endpoint}}/customer/profile/change-phone/verify"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "newPhone": "085277532508",
+          "countryCode": "62",
+          "otpCode": "199650"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/customer/profile/change-phone/verify"
+      method: POST
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: |-
+          {
+              "newPhone": "085277532508",
+              "countryCode": "62",
+              "otpCode": "416508"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 07 May 2026 04:25:05 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: bc9c1595-b45c-473d-b06f-1ec62cb3dc60
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Nomor HP berhasil diubah"
+              },
+              "data": null
+          }
+
+docs: Konfirmasi ganti nomor HP dengan verifikasi OTP.

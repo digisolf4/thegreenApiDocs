@@ -1,0 +1,131 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/pos/service-categories"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Search
+      value: ""
+      type: query
+      disabled: true
+    - name: PaymentStatus
+      value: "1"
+      type: query
+      disabled: true
+    - name: BookingStatus
+      value: Scheduled
+      type: query
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/pos/service-categories"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Search
+          value: ""
+          type: query
+          disabled: true
+        - name: PaymentStatus
+          value: "1"
+          type: query
+          disabled: true
+        - name: BookingStatus
+          value: Scheduled
+          type: query
+          disabled: true
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: :status
+          value: "200"
+        - name: Content-Type
+          value: application/json
+        - name: date
+          value: Sat, 25 Apr 2026 06:42:18 GMT
+        - name: server
+          value: Kestrel
+        - name: x-correlation-id
+          value: 2c0e07a7-62af-45e6-803e-df8b8dafd102
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": [
+                  {
+                      "id": 1,
+                      "name": "Massage",
+                      "description": "Various massage treatments",
+                      "icon": "fa-hand-sparkles",
+                      "color": "#8b5cf6",
+                      "sortOrder": 1,
+                      "isActive": true,
+                      "serviceCount": 5
+                  },
+                  {
+                      "id": 2,
+                      "name": "Therapy",
+                      "description": "Therapeutic treatments",
+                      "icon": "fa-heart-pulse",
+                      "color": "#f97316",
+                      "sortOrder": 2,
+                      "isActive": true,
+                      "serviceCount": 4
+                  },
+                  {
+                      "id": 3,
+                      "name": "Body Care",
+                      "description": "Body care treatments",
+                      "icon": "fa-pump-soap",
+                      "color": "#059669",
+                      "sortOrder": 3,
+                      "isActive": true,
+                      "serviceCount": 3
+                  },
+                  {
+                      "id": 4,
+                      "name": "Facial",
+                      "description": "Facial treatments",
+                      "icon": "fa-face-smile",
+                      "color": "#ec4899",
+                      "sortOrder": 4,
+                      "isActive": true,
+                      "serviceCount": 3
+                  },
+                  {
+                      "id": 5,
+                      "name": "Paket",
+                      "description": "Package deals",
+                      "icon": "fa-gift",
+                      "color": "#06b6d4",
+                      "sortOrder": 5,
+                      "isActive": true,
+                      "serviceCount": 4
+                  }
+              ]
+          }

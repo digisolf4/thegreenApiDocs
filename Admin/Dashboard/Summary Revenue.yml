@@ -1,0 +1,55 @@
+info:
+  name: Summary Revenue
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/dashboard/summary-revenue"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/dashboard/summary-revenue"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 04 May 2026 07:06:21 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 05ed58d7-78c8-47e1-bb80-1d51ce2640d8
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "todayRevenue": 0,
+                  "todayGrowth": 0,
+                  "monthRevenue": 0,
+                  "monthGrowth": -100,
+                  "avgTransaction": 0,
+                  "avgGrowth": -100,
+                  "totalTransactions": 0,
+                  "transactionGrowth": -100
+              }
+          }

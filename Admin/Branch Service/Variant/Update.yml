@@ -1,0 +1,213 @@
+info:
+  name: Update
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/branch-service-variants/:Id"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: Id
+      value: "132"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \    \"branchId\": 1,\r
+
+      \    \"serviceVariantId\": 42,\r
+
+      \    \"price\": 600000,\r
+
+      \    \"sortOrder\": 1,\r
+
+      \    \"notes\": null,\r
+
+      \    \"isActive\": true\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "422"
+    request:
+      url: "{{endpoint}}/master/branch-service-variants"
+      method: POST
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"serviceVariantId\": 10,\r
+
+          \  \"price\": 50000,\r
+
+          \  \"isActive\": true,\r
+
+          \  \"sortOrder\": 1,\r
+
+          \  \"notes\": \"Special price for this branch\"\r
+
+          }"
+    response:
+      status: 422
+      statusText: Unprocessable Entity
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 07:55:15 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 9265f2c7-4462-42eb-9398-777fcad23827
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 42200,
+                  "message": "Service variant already configured for this branch."
+              },
+              "data": null
+          }
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/branch-service-variants/:Id"
+      method: PUT
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Id
+          value: "127"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"serviceVariantId\": 10,\r
+
+          \  \"price\": 50000,\r
+
+          \  \"isActive\": true,\r
+
+          \  \"sortOrder\": 1,\r
+
+          \  \"notes\": \"Special price for this branch update\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 07:57:27 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 8a2b79cd-05e2-4f84-9a8d-5346b0b76300
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Branch service variant updated successfully."
+              },
+              "data": {
+                  "id": 127,
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "serviceVariantId": 10,
+                  "serviceVariantLabel": "Standard",
+                  "serviceVariantDuration": 60,
+                  "serviceVariantDefaultPrice": 200000,
+                  "serviceName": "Shiatsu Massage",
+                  "price": 50000,
+                  "isActive": true,
+                  "sortOrder": 1,
+                  "notes": "Special price for this branch update",
+                  "createdAt": "2026-04-20T07:56:32.491251Z",
+                  "updatedAt": "2026-04-20T07:57:28.3847481Z"
+              }
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/branch-service-variants/:Id"
+      method: PUT
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+      params:
+        - name: Id
+          value: "12700"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"branchId\": 1,\r
+
+          \  \"serviceVariantId\": 10,\r
+
+          \  \"price\": 50000,\r
+
+          \  \"isActive\": true,\r
+
+          \  \"sortOrder\": 1,\r
+
+          \  \"notes\": \"Special price for this branch update\"\r
+
+          }"
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Mon, 20 Apr 2026 07:57:46 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: fb1f8b18-246d-4785-b157-c1ea4539047b
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "Branch service variant with ID '12700' not found."
+              },
+              "data": null
+          }

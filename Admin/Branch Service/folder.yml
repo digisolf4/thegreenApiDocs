@@ -1,0 +1,7 @@
+info:
+  name: Branch Service
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit

@@ -1,0 +1,11 @@
+info:
+  name: Services & Variants
+  type: folder
+  seq: 5
+
+request:
+  auth: inherit
+
+docs:
+  content: SUDAH ADA — Endpoint service & variant sudah lengkap
+  type: text/markdown

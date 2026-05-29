@@ -1,0 +1,127 @@
+info:
+  name: 5.3 Get Service Detail (with Variants)
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{endpoint}}/services/:Id/detail?branchId=3"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  params:
+    - name: branchId
+      value: "3"
+      type: query
+    - name: Id
+      value: "1"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: 5.3 Get Service Detail (with Variants)
+    request:
+      url: "{{base_url}}/services/5/detail"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer {{token}}
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Date
+          value: Mon, 23 Feb 2026 10:02:58 GMT
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Connection
+          value: keep-alive
+        - name: Server
+          value: cloudflare
+        - name: Nel
+          value: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+        - name: X-Correlation-ID
+          value: 9cec3770-9ecd-461e-a070-17ec44caa770
+        - name: X-Served-By
+          value: green-api-staging.digisolf.com
+        - name: cf-cache-status
+          value: DYNAMIC
+        - name: Strict-Transport-Security
+          value: max-age=0; includeSubDomains; preload
+        - name: X-Content-Type-Options
+          value: nosniff
+        - name: Report-To
+          value: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=dwA2hSDKcY9kPcC4Ju3h1XLq6YSH8llcV0PC9yG%2FDdN3rGn%2BkBmDl2HAB59hbifPlhmKT7SuuS8flBFWJ5EgFRNy%2Ba1g%2BWf6XhRr4jEDzloF9RdKIEERtqlbUBWyaT3pP7tiv1SICCM03g%3D%3D"}]}'
+        - name: Content-Encoding
+          value: br
+        - name: CF-RAY
+          value: 9d25e4031991561c-SIN
+        - name: alt-svc
+          value: h3=":443"; ma=86400
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "variants": [
+                      {
+                          "id": 13,
+                          "serviceId": 5,
+                          "serviceName": "Hot Stone Massage",
+                          "categoryName": "Massage",
+                          "label": "Standard",
+                          "duration": 60,
+                          "price": 200000,
+                          "sortOrder": 1,
+                          "isActive": true,
+                          "displayName": "Hot Stone Massage 60 menit"
+                      },
+                      {
+                          "id": 14,
+                          "serviceId": 5,
+                          "serviceName": "Hot Stone Massage",
+                          "categoryName": "Massage",
+                          "label": "Extended",
+                          "duration": 90,
+                          "price": 300000,
+                          "sortOrder": 2,
+                          "isActive": true,
+                          "displayName": "Hot Stone Massage 90 menit"
+                      }
+                  ],
+                  "id": 5,
+                  "categoryId": 1,
+                  "categoryName": "Massage",
+                  "name": "Hot Stone Massage",
+                  "description": "Therapeutic massage using smooth, heated stones to warm up tight muscles and promote deep relaxation.",
+                  "icon": "fa-fire",
+                  "sortOrder": 5,
+                  "isActive": true,
+                  "variantCount": 2,
+                  "minPrice": 200000,
+                  "maxPrice": 300000,
+                  "minDuration": 60,
+                  "maxDuration": 90,
+                  "price": null
+              }
+          }
+
+docs: |-
+  ✅ Langsung pakai. Ganti '5' dengan service ID.
+
+  ⚠️ Saran: Tambahkan field imageUrl dan rating di phase 2.

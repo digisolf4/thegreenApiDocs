@@ -1,0 +1,87 @@
+info:
+  name: Deleted
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{endpoint}}/master/user-has-companies/:Id"
+  params:
+    - name: Id
+      value: "5"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/user-has-companies/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "5"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 04:08:00 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: a03280df-e6ea-4ed9-a84a-9894486c8001
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "User-company association deleted successfully."
+              },
+              "data": null
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/user-has-companies/:Id"
+      method: DELETE
+      params:
+        - name: Id
+          value: "5"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Sat, 18 Apr 2026 04:08:14 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 03d976f8-6fc3-497f-a8d0-b4986a8544b3
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": false,
+                  "code": 40400,
+                  "message": "User-company association with ID '5' not found."
+              },
+              "data": null
+          }

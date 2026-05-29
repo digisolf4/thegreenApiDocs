@@ -1,0 +1,7 @@
+info:
+  name: User Has Branch
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

@@ -1,0 +1,106 @@
+info:
+  name: Update
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{endpoint}}/master/credit-packages/:Id"
+  params:
+    - name: Id
+      value: "5"
+      type: path
+  body:
+    type: json
+    data: "{\r
+
+      \  \"code\": \"PKG_BASIC_100\",\r
+
+      \  \"name\": \"Basic Credit Package\",\r
+
+      \  \"description\": \"Paket kredit basic untuk pengguna baru\",\r
+
+      \  \"payAmount\": 100000,\r
+
+      \  \"creditAmount\": 120000,\r
+
+      \  \"validityDays\": 30,\r
+
+      \  \"sortOrder\": 1\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/credit-packages/:Id"
+      method: PUT
+      params:
+        - name: Id
+          value: "5"
+          type: path
+      body:
+        type: json
+        data: "{\r
+
+          \  \"code\": \"PKG_BASIC_100\",\r
+
+          \  \"name\": \"Basic Credit Package\",\r
+
+          \  \"description\": \"Paket kredit basic untuk pengguna baru\",\r
+
+          \  \"payAmount\": 100000,\r
+
+          \  \"creditAmount\": 120000,\r
+
+          \  \"validityDays\": 30,\r
+
+          \  \"sortOrder\": 1\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Fri, 08 May 2026 04:28:22 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 6c840113-6a6f-4df9-bde7-2645dc90f035
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Paket kredit berhasil diperbarui"
+              },
+              "data": {
+                  "id": 5,
+                  "code": "PKG_BASIC_100",
+                  "name": "Basic Credit Package",
+                  "description": "Paket kredit basic untuk pengguna baru",
+                  "payAmount": 100000,
+                  "creditAmount": 120000,
+                  "bonusAmount": 20000,
+                  "validityDays": 30,
+                  "sortOrder": 1,
+                  "isActive": true,
+                  "createdAt": "2026-05-08T04:27:35.595074Z",
+                  "updatedAt": "2026-05-08T04:28:22.3541901Z",
+                  "bonusPercentage": 20
+              }
+          }

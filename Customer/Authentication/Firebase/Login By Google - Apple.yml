@@ -1,0 +1,124 @@
+info:
+  name: Login By Google / Apple
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{endpoint}}/auth/login-by-firebase"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"idToken\" : \"eyJhbGciOiJSUzI1NiIsImtpZCI6Ijg2OGU0YWNlMGI2NTE2ZDM2YjlmNTZkZThjZTQ5Nzg4ZmNjZGFjNDMiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiQUxGUkVEIEdFUkFMRE8iLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jTDNFX1hFQTNxVmJ2cERKdV9lSTM0b2pnXzFNWDE2TWk2bG1xWE05THFKbUMtdGNoSDE9czk2LWMiLCJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vdGhlZ3JlZW5zcGEiLCJhdWQiOiJ0aGVncmVlbnNwYSIsImF1dGhfdGltZSI6MTc3ODU2ODYzNSwidXNlcl9pZCI6InljNkVCZlZ0WUJOdFVRQVZCZjVZcDVIMXFIUzIiLCJzdWIiOiJ5YzZFQmZWdFlCTnRVUUFWQmY1WXA1SDFxSFMyIiwiaWF0IjoxNzc4NTY4NjM2LCJleHAiOjE3Nzg1NzIyMzYsImVtYWlsIjoiZ2VyYWxkb2FsZnJlZDA5QGdtYWlsLmNvbSIsImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7Imdvb2dsZS5jb20iOlsiMTA5MTUxMTU0MTQ1NzA1MDEyNTIxIl0sImVtYWlsIjpbImdlcmFsZG9hbGZyZWQwOUBnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.lqLTSDsx0Y8aZk3HqiuxKNSL5028hAfbpKDj0qiTTVLwJVYpLbH6giqM1rAQ4fFs4Gty5r5bzA8jYgAm77AsrRIl3sAsXkZfgBvl0Cy3qO3HKmJxjk4vYgBD0Rp9O0Z4UHxYuORc7SQPQj8-xwAu7iHRk9ox0HlN7vvSrYH5L085Vd-QCJLDDIRZ_MJZQRsotMZBxOHw1Te\",\r
+
+      \    \"provider\": \"google.com\" // \"google.com\" or \"apple.com\"\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "let token = res.getBody().data.accessToken;\r
+
+        \r
+
+        bru.setEnvVar(\"accessToken\", token);"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/auth/login-by-firebase"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"idToken\" : \"eyJhbGciOiJSUzI1NiIsImtpZCI6ImFiYzEyMyIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiIxMjM0NTY3ODkwLWFwcHMuZ29vZ2xldXNlcmNvbnRlbnQuY29tIiwiYXVkIjoiMTIzNDU2Nzg5MC1hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsInN1YiI6IjEwOTg3NjU0MzIxMDk4NzY1NDMyMSIsImVtYWlsIjoiam9obkBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6IkpvaG4gRG9lIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hLy4uLiIsImdpdmVuX25hbWUiOiJKb2huIiwiZmFtaWx5X25hbWUiOiJEb2UiLCJpYXQiOjE3MTUwMDAwMDAsImV4cCI6MTcxNTAwMzYwMH0.signature\",\r
+
+          \    \"provider\": \"google.com\" // \"google.com\" or \"apple.com\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 07 May 2026 03:00:50 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: adfe0591-d3d1-4851-9399-8bb3222558a3
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "userId": "34d22948-3f8e-4ca7-9885-da43d86cee96",
+                  "isNewUser": true
+              }
+          }
+  - name: 200 Is Complete
+    request:
+      url: "{{endpoint}}/auth/login-by-firebase"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"idToken\" : \"eyJhbGciOiJSUzI1NiIsImtpZCI6ImFiYzEyMyIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2FjY291bnRzLmdvb2dsZS5jb20iLCJhenAiOiIxMjM0NTY3ODkwLWFwcHMuZ29vZ2xldXNlcmNvbnRlbnQuY29tIiwiYXVkIjoiMTIzNDU2Nzg5MC1hcHBzLmdvb2dsZXVzZXJjb250ZW50LmNvbSIsInN1YiI6IjEwOTg3NjU0MzIxMDk4NzY1NDMyMSIsImVtYWlsIjoiam9obkBnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwibmFtZSI6IkpvaG4gRG9lIiwicGljdHVyZSI6Imh0dHBzOi8vbGgzLmdvb2dsZXVzZXJjb250ZW50LmNvbS9hLy4uLiIsImdpdmVuX25hbWUiOiJKb2huIiwiZmFtaWx5X25hbWUiOiJEb2UiLCJpYXQiOjE3MTUwMDAwMDAsImV4cCI6MTcxNTAwMzYwMH0.signature\",\r
+
+          \    \"provider\": \"google.com\" // \"google.com\" or \"apple.com\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Thu, 07 May 2026 03:05:17 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: c78c2c6f-2576-4fa1-8762-78421740ef84
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Request success"
+              },
+              "data": {
+                  "id": 16,
+                  "name": "John Doe",
+                  "email": "john@gmail.com",
+                  "phone": "",
+                  "countryCode": "",
+                  "profileImageUrl": "https://lh3.googleusercontent.com/a/...",
+                  "expiredAt": "2027-05-07T03:05:18.3659256Z",
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxNiIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWVpZGVudGlmaWVyIjoiMTYiLCJuYW1lIjoiSm9obiBEb2UiLCJlbWFpbCI6ImpvaG5AZ21haWwuY29tIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiTWVtYmVyIiwiR2VuZGVyIjoiTWFsZSIsIlBob25lTnVtYmVyIjoiIiwiYmlydGhkYXRlIjoiMTk5MC0wMS0wMSIsIlJvbGUiOiJNZW1iZXIiLCJqdGkiOiIzMDBhNDU2My00MzBiLTQzYjQtYTA4Zi1lYTQzNjVmZDE0ZjciLCJtZW1iZXJJZCI6IjExIiwiZXhwIjoxODA5NjU5MTE4LCJpc3MiOiJUaGVHcmVlbkFwaSIsImF1ZCI6IlRoZUdyZWVuQXBwIn0.OtQ3Ge_m0VbpS6l202poyPJN5yWESozY3gVJ5sb8Gbg",
+                  "isNewUser": false
+              }
+          }

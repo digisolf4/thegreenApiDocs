@@ -1,0 +1,87 @@
+info:
+  name: Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{endpoint}}/auth/login"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"userName\" : \"therapist1\",\r
+
+      \    \"password\": \"therapist123\"\r
+
+      }"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "let token = res.getBody().data.accessToken;\r
+
+        \r
+
+        bru.setEnvVar(\"accessToken\", token);"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/auth/login"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \    \"userName\" : \"admin\",\r
+
+          \    \"password\": \"admin123\"\r
+
+          }"
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: Content-Type
+          value: application/json
+        - name: Date
+          value: Wed, 15 Apr 2026 07:32:00 GMT
+        - name: Server
+          value: Kestrel
+        - name: Transfer-Encoding
+          value: chunked
+        - name: X-Correlation-ID
+          value: 8f696232-f869-4446-b426-21c0173b7c54
+      body:
+        type: json
+        data: |-
+          {
+              "meta": {
+                  "success": true,
+                  "code": 20000,
+                  "message": "Login successful"
+              },
+              "data": {
+                  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwianRpIjoiMmFhZjFlOWMtMjFiNS00ODc5LWFjMjMtNTRiYzg0N2U2ZjI1IiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZWlkZW50aWZpZXIiOiIyIiwiaHR0cDovL3NjaGVtYXMueG1sc29hcC5vcmcvd3MvMjAwNS8wNS9pZGVudGl0eS9jbGFpbXMvbmFtZSI6ImFkbWluIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiQWRtaW4iLCJ1c2VySWQiOiIyIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbiIsImNvbXBhbnlJZCI6IjEiLCJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJhZG1pbkB0aGVncmVlbnNwYS5jb20iLCJleHAiOjE3NzYzMjQ3MjEsImlzcyI6IlRoZUdyZWVuQXBpIiwiYXVkIjoiVGhlR3JlZW5BcHAifQ.dmOgTKPFwWfoJ4Gb-IFD2eI_pBk9T4Shbk-kTiHOPUM",
+                  "tokenType": "Bearer",
+                  "expiresIn": 86400,
+                  "user": {
+                      "id": 2,
+                      "username": "admin",
+                      "email": "admin@thegreenspa.com",
+                      "role": "admin",
+                      "isActive": true,
+                      "lastLoginAt": "2026-04-15T07:32:01.2814911Z",
+                      "createdAt": "2026-04-15T04:56:46.109687Z"
+                  },
+                  "therapist": null
+              }
+          }
