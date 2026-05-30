@@ -11,11 +11,10 @@ http:
       value: "{{deviceToken}}"
   body:
     type: json
-    data: "{\r
-
-      \    \"SessionCode\" : \"SES/202605/0061\"\r
-
-      }"
+    data: |-
+      {
+          "SessionCode" : "SES/202605/0107"
+      }
 
 settings:
   encodeUrl: true

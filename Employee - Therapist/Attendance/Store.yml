@@ -8,25 +8,17 @@ http:
   url: "{{endpoint}}/employee/attendances"
   body:
     type: json
-    data: "{\r
-
-      \  \"qrToken\": \"H4BE3QR0DJJ6P9UM\", // di ambil dari admin Attendance QrCode\r
-
-      \  \"clockInMethod\": 1,\r
-
-      \  \"clockInLatitude\": -6.200000,\r
-
-      \  \"clockInLongitude\": 106.816666,\r
-
-      \  \"clockInDevice\": \"iPhone 13 - Safari\",\r
-
-      \  \"clockInIpAddress\": \"192.168.1.1\",\r
-
-      \  \"clockInPhotoUrl\": null,\r
-
-      \  \"notes\": null\r
-
-      }"
+    data: |-
+      {
+        "qrToken": "RVTM43E66V0P21EU", // di ambil dari admin Attendance QrCode
+        "clockInMethod": 1,
+        "clockInLatitude": -6.200000,
+        "clockInLongitude": 106.816666,
+        "clockInDevice": "iPhone 13 - Safari",
+        "clockInIpAddress": "192.168.1.1",
+        "clockInPhotoUrl": null,
+        "notes": null
+      }
   auth:
     type: bearer
     token: "{{accessToken}}"

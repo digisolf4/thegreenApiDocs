@@ -13,7 +13,7 @@ http:
     type: json
     data: |-
       {
-          "SessionCode" : "SES/202605/0061",
+          "SessionCode" : "SES/202605/0107",
           "bodyPreferences": [
                "{\"areas\": [\"Shoulder\", \"Back\"], \"intensity\": \"Medium\"}"
           ],

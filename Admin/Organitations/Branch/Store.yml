@@ -11,43 +11,26 @@ http:
       value: Bearer {{token}}
   body:
     type: json
-    data: "{\r
-
-      \    \"code\": \"BR001\",\r
-
-      \    \"name\": \"Cabang Medan Utama\",\r
-
-      \    \"description\": \"Cabang pusat wilayah Medan\",\r
-
-      \    \"address\": \"Jl. Gatot Subroto No. 123\",\r
-
-      \    \"city\": \"Medan\",\r
-
-      \    \"province\": \"Sumatera Utara\",\r
-
-      \    \"postalCode\": \"20123\",\r
-
-      \    \"phone\": \"0611234567\",\r
-
-      \    \"email\": \"medan@thegreen.com\",\r
-
-      \    \"latitude\": 3.5952,\r
-
-      \    \"longitude\": 98.6722,\r
-
-      \    \"isMainBranch\": true,\r
-
-      \    \"imageUrl\": \"https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778230317-81339c05.jpg\",\r
-
-      \    \"ImageGaleries\" : [\r
-
-      \        \"https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778726488-3b843e90.jpg\",\r
-
-      \        \"https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778726488-d8b9100a.png\"\r
-
-      \    ]\r
-
-      }"
+    data: |-
+      {
+          "code": "BR001",
+          "name": "Cabang Medan Utama",
+          "description": "Cabang pusat wilayah Medan",
+          "address": "Jl. Gatot Subroto No. 123",
+          "city": "Medan",
+          "province": "Sumatera Utara",
+          "postalCode": "20123",
+          "phone": "0611234567",
+          "email": "medan@thegreen.com",
+          "latitude": 3.5952,
+          "longitude": 98.6722,
+          "isMainBranch": true,
+          "imageUrl": "https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778230317-81339c05.jpg",
+          "ImageGaleries" : [
+              "https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778726488-3b843e90.jpg",
+              "https://sin1.contabostorage.com/30e3a2fafcfd4aa0a6af34e9ca6f9492:thegreen-cdn/uploads/1778726488-d8b9100a.png"
+          ]
+      }
   auth:
     type: bearer
     token: "{{accessToken}}"

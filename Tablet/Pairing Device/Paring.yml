@@ -14,7 +14,7 @@ http:
     data: |-
       {
           "QrToken" : null,
-          "PairingCode" : "685030",
+          "PairingCode" : "425105",
           "DeviceFingerprint" : "",
           "DeviceName" : ""
       }
