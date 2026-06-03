@@ -16,6 +16,7 @@ http:
       - name: FolderPath
         type: text
         value: assets/images/payments
+        disabled: true
   auth: inherit
 
 settings:

@@ -11,63 +11,37 @@ http:
       value: Bearer {{token}}
   body:
     type: json
-    data: "{\r
-
-      \    \"SaleType\": 3,\r
-
-      \    \"BranchId\": 1,\r
-
-      \    \"PaymentMethodId\": 4,\r
-
-      \    \"Items\": [\r
-
-      \        {\r
-
-      \            \"ItemType\": 0,\r
-
-      \            \"BranchServiceVariantId\": 1,\r
-
-      \            \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
-
-      \            \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
-
-      \            \"Notes\": null,\r
-
-      \            \"AppointmentDate\": \"2026-06-30\", // 2026-04-30\r
-
-      \            \"StartTime\": \"08:00\", //  \"08:00\"\r
-
-      \            \"AppointmentNotes\": null,\r
-
-      \            \"PersonName\" : \"Guest1\" // jika tidak disi beri default Guest1 dan Guest2 dst\r
-
-      \        },\r
-
-      \        {\r
-
-      \            \"ItemType\": 0,\r
-
-      \            \"BranchServiceVariantId\": 1,\r
-
-      \            \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
-
-      \            \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
-
-      \            \"Notes\": null,\r
-
-      \            \"AppointmentDate\": \"2026-06-30\", // 2026-04-30\r
-
-      \            \"StartTime\": \"08:00\", //  \"08:00\"\r
-
-      \            \"AppointmentNotes\": null,\r
-
-      \            \"PersonName\" : \"Guest2\" // jika tidak disi beri default Guest1 dan Guest2 dst\r
-
-      \        }\r
-
-      \    ]\r
-
-      }"
+    data: |-
+      {
+        "SaleType": 3,
+        "BranchId": 1,
+        "PaymentMethodId": 4,
+        "IsVipRoom": true,
+        "Items": [
+          {
+            "ItemType": 0,
+            "BranchServiceVariantId": 1,
+            "ServicePackageId": null, // di gunakan untuk pembelian voucher package
+            "CreditPackageId": null, // di gunakan untuk pembelian CreditPackage
+            "Notes": null,
+            "AppointmentDate": "2026-06-30", // 2026-04-30
+            "StartTime": "08:00", //  "08:00"
+            "AppointmentNotes": null,
+            "PersonName": "Guest1" // jika tidak disi beri default Guest1 dan Guest2 dst
+          },
+          {
+            "ItemType": 0,
+            "BranchServiceVariantId": 1,
+            "ServicePackageId": null, // di gunakan untuk pembelian voucher package
+            "CreditPackageId": null, // di gunakan untuk pembelian CreditPackage
+            "Notes": null,
+            "AppointmentDate": "2026-06-30", // 2026-04-30
+            "StartTime": "08:00", //  "08:00"
+            "AppointmentNotes": null,
+            "PersonName": "Guest2" // jika tidak disi beri default Guest1 dan Guest2 dst
+          }
+        ]
+      }
   auth:
     type: bearer
     token: "{{accessToken}}"

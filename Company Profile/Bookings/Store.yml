@@ -14,6 +14,7 @@ http:
         "appointmentDate": "2026-05-30",
         "startTime": "18:30",
         "SaleType": 3,
+        "IsVipRoom" : true,
         "PaymentMethodId": 7,
         "member": {
           "Name": "developer4 digisolf",

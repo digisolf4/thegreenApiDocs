@@ -8,43 +8,28 @@ http:
   url: "{{endpoint}}/pos/sales"
   body:
     type: json
-    data: "{\r
-
-      \    \"SaleType\": 0,\r
-
-      \    \"BranchId\": 1,\r
-
-      \    \"PaymentMethodId\": 11,\r
-
-      \    \"notes\": \"Paid in full\",\r
-
-      \    \"amountPaid\": 150000,\r
-
-      \    \"Items\": [\r
-
-      \        {\r
-
-      \            \"ItemType\": 0,\r
-
-      \            \"BranchServiceVariantId\": 1,\r
-
-      \            \"ServicePackageId\": null, // di gunakan untuk pembelian voucher package\r
-
-      \            \"CreditPackageId\": null, // di gunakan untuk pembelian CreditPackage\r
-
-      \            \"Notes\": null,\r
-
-      \            \"AppointmentDate\": null, // 2026-04-30\r
-
-      \            \"StartTime\": null, //  \"08:00\"\r
-
-      \            \"AppointmentNotes\": null\r
-
-      \        }\r
-
-      \    ]\r
-
-      }"
+    data: |-
+      {
+        "SaleType": 0,
+        "BranchId": 1,
+        "PaymentMethodId": 11,
+        "notes": "Paid in full",
+        "amountPaid": 200000,
+        "OriginalSaleId": 500,
+        "AdjustmentReason": "salah pesan",
+        "Items": [
+          {
+            "ItemType": 0,
+            "BranchServiceVariantId": 2,
+            "ServicePackageId": null, // di gunakan untuk pembelian voucher package
+            "CreditPackageId": null, // di gunakan untuk pembelian CreditPackage
+            "Notes": null,
+            "AppointmentDate": null, // 2026-04-30
+            "StartTime": null, //  "08:00"
+            "AppointmentNotes": null
+          }
+        ]
+      }
   auth: inherit
 
 settings:

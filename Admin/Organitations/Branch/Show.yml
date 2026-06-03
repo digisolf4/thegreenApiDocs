@@ -11,7 +11,7 @@ http:
       value: Bearer {{token}}
   params:
     - name: Id
-      value: "10"
+      value: "3"
       type: path
   auth:
     type: bearer
