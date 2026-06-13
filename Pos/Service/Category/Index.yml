@@ -5,23 +5,14 @@ info:
 
 http:
   method: GET
-  url: "{{endpoint}}/pos/service-categories"
+  url: "{{endpoint}}/pos/service-categories?branchId=8"
   headers:
     - name: Authorization
       value: Bearer {{token}}
   params:
-    - name: Search
-      value: ""
+    - name: branchId
+      value: "8"
       type: query
-      disabled: true
-    - name: PaymentStatus
-      value: "1"
-      type: query
-      disabled: true
-    - name: BookingStatus
-      value: Scheduled
-      type: query
-      disabled: true
   auth:
     type: bearer
     token: "{{accessToken}}"

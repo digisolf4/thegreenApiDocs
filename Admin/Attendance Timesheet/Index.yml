@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{endpoint}}/attendance/timesheets?MonthYear=05-2026&Page=1&PageSize=10&Search"
+  url: "{{endpoint}}/attendance/timesheets?MonthYear=06-2026&Page=1&PageSize=10&Search=Felicia Cinara"
   params:
     - name: MonthYear
-      value: 05-2026
+      value: 06-2026
       type: query
     - name: Page
       value: "1"
@@ -17,7 +17,7 @@ http:
       value: "10"
       type: query
     - name: Search
-      value: ""
+      value: Felicia Cinara
       type: query
   auth: inherit
 

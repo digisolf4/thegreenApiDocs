@@ -1,0 +1,232 @@
+info:
+  name: Show
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/admin/blastpromos/:Id"
+  params:
+    - name: Id
+      value: "1"
+      type: path
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/admin/blastpromos"
+      method: GET
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Sat, 06 Jun 2026 04:25:25 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: 6db41500-cde1-46bd-972b-beb1f33861ac
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": true,
+              "code": 20000,
+              "message": "Request success"
+            },
+            "data": {
+              "pageInfo": {
+                "lastPage": 2,
+                "currentPage": 1,
+                "path": "http://localhost:5100/api/admin/blastpromos",
+                "total": 12,
+                "pageSize": 10
+              },
+              "pageData": [
+                {
+                  "id": 1,
+                  "title": "Welcome to The Green Spa!",
+                  "body": "Nikmati diskon 20% untuk kunjungan pertama Anda. Rasakan pengalaman spa terbaik dengan layanan premium kami. Gunakan kode: WELCOME20",
+                  "imageUrl": "https://example.com/images/welcome-promo.jpg",
+                  "mobileUrl": "myapp://promos/welcome",
+                  "autoBlast": false,
+                  "blastScheduleAt": null,
+                  "status": "draft",
+                  "totalSent": 0,
+                  "totalSuccess": 0,
+                  "totalFailed": 0,
+                  "blastedAt": null,
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Weekend Special! 🌟",
+                  "body": "Dapatkan diskon 15% khusus weekend ini! Nikmati layanan massage dan body care kami dengan harga spesial. Valid Sabtu & Minggu.",
+                  "imageUrl": "https://example.com/images/weekend-special.jpg",
+                  "mobileUrl": "myapp://promos/weekend",
+                  "autoBlast": true,
+                  "blastScheduleAt": "2026-06-09T03:48:15.3415Z",
+                  "status": "scheduled",
+                  "totalSent": 0,
+                  "totalSuccess": 0,
+                  "totalFailed": 0,
+                  "blastedAt": null,
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Happy Birthday! 🎂",
+                  "body": "Selamat ulang tahun! Dapatkan diskon 25% untuk semua layanan kami bulan ini. Treat yourself with the best spa experience!",
+                  "imageUrl": "https://example.com/images/birthday-promo.jpg",
+                  "mobileUrl": "myapp://promos/birthday",
+                  "autoBlast": true,
+                  "blastScheduleAt": "2026-05-30T03:48:15.341552Z",
+                  "status": "completed",
+                  "totalSent": 150,
+                  "totalSuccess": 145,
+                  "totalFailed": 5,
+                  "blastedAt": "2026-05-30T03:48:15.341553Z",
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 4,
+                  "title": "New Service Alert! 💆‍♀️",
+                  "body": "Coba layanan terbaru kami: Aromatherapy Massage! Diskon launching 30% untuk booking minggu ini. Slot terbatas!",
+                  "imageUrl": "https://example.com/images/new-service.jpg",
+                  "mobileUrl": "myapp://services/aromatherapy",
+                  "autoBlast": true,
+                  "blastScheduleAt": "2026-05-23T03:48:15.341553Z",
+                  "status": "completed",
+                  "totalSent": 200,
+                  "totalSuccess": 198,
+                  "totalFailed": 2,
+                  "blastedAt": "2026-05-23T03:48:15.341553Z",
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 5,
+                  "title": "⚡ FLASH SALE - 50% OFF!",
+                  "body": "Flash sale hari ini saja! Diskon 50% untuk semua paket spa. Booking sekarang sebelum kehabisan! Hanya 50 slot tersedia.",
+                  "imageUrl": "https://example.com/images/flash-sale.jpg",
+                  "mobileUrl": "myapp://promos/flash-sale",
+                  "autoBlast": true,
+                  "blastScheduleAt": "2026-06-04T03:48:15.341554Z",
+                  "status": "completed",
+                  "totalSent": 300,
+                  "totalSuccess": 295,
+                  "totalFailed": 5,
+                  "blastedAt": "2026-06-04T03:48:15.341554Z",
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 6,
+                  "title": "Loyalty Reward for You 🎁",
+                  "body": "Terima kasih telah menjadi member setia kami! Dapatkan gratis upgrade ke VIP room untuk kunjungan berikutnya.",
+                  "imageUrl": "https://example.com/images/loyalty-reward.jpg",
+                  "mobileUrl": "myapp://rewards/loyalty",
+                  "autoBlast": true,
+                  "blastScheduleAt": "2026-05-27T03:48:15.341555Z",
+                  "status": "failed",
+                  "totalSent": 50,
+                  "totalSuccess": 0,
+                  "totalFailed": 50,
+                  "blastedAt": null,
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 7,
+                  "title": "Holiday Special 🎄",
+                  "body": "Rayakan liburan dengan kami! Paket keluarga diskon 35% untuk minimal 2 orang. Cocok untuk quality time bersama keluarga.",
+                  "imageUrl": "https://example.com/images/holiday-promo.jpg",
+                  "mobileUrl": "myapp://promos/holiday",
+                  "autoBlast": true,
+                  "blastScheduleAt": "2026-06-01T03:48:15.341555Z",
+                  "status": "cancelled",
+                  "totalSent": 0,
+                  "totalSuccess": 0,
+                  "totalFailed": 0,
+                  "blastedAt": null,
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 8,
+                  "title": "Morning Freshness! ☀️",
+                  "body": "Start your day right! Diskon 20% untuk semua layanan pagi (09:00 - 12:00). Refresh and rejuvenate before your busy day!",
+                  "imageUrl": "https://example.com/images/morning-treat.jpg",
+                  "mobileUrl": "myapp://promos/morning",
+                  "autoBlast": false,
+                  "blastScheduleAt": null,
+                  "status": "draft",
+                  "totalSent": 0,
+                  "totalSuccess": 0,
+                  "totalFailed": 0,
+                  "blastedAt": null,
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 9,
+                  "title": "Romantic Couple Package 💕",
+                  "body": "Paket romantic couple treatment! Diskon 30% untuk booking berdua. Termasuk massage couple, facial, dan romantic dinner setup.",
+                  "imageUrl": "https://example.com/images/couple-special.jpg",
+                  "mobileUrl": "myapp://promos/couple",
+                  "autoBlast": true,
+                  "blastScheduleAt": "2026-06-08T03:48:15.341555Z",
+                  "status": "scheduled",
+                  "totalSent": 0,
+                  "totalSuccess": 0,
+                  "totalFailed": 0,
+                  "blastedAt": null,
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                },
+                {
+                  "id": 10,
+                  "title": "Member Exclusive Only! 👑",
+                  "body": "Exclusive promo untuk member premium kami! Gratis 1 session tambahan untuk setiap pembelian paket 5 sessions. Limited time offer!",
+                  "imageUrl": "https://example.com/images/member-exclusive.jpg",
+                  "mobileUrl": "myapp://promos/exclusive",
+                  "autoBlast": true,
+                  "blastScheduleAt": "2026-05-16T03:48:15.341567Z",
+                  "status": "completed",
+                  "totalSent": 100,
+                  "totalSuccess": 98,
+                  "totalFailed": 2,
+                  "blastedAt": "2026-05-16T03:48:15.341567Z",
+                  "isActive": true,
+                  "createdAt": "2026-06-06T03:48:15.378862Z",
+                  "updatedAt": "2026-06-06T03:48:15.378862Z"
+                }
+              ]
+            }
+          }

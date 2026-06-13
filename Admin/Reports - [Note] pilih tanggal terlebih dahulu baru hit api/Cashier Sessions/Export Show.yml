@@ -1,0 +1,320 @@
+info:
+  name: Export Show
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{endpoint}}/cashier-session/reports/sales/export?Page=1&PageSize=10&Search=&SortColumn=createdat&SortDirection=desc&SessionCode=CS20260605003"
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+    - name: SessionCode
+      value: CS20260605003
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/cashier-session/reports?Page=1&PageSize=10&Search=&SortColumn=openedat&SortDirection=desc&StartDate=2026-05-01&EndDate=2026-05-31&BranchId=1"
+      method: GET
+      params:
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+        - name: SortColumn
+          value: openedat
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+        - name: StartDate
+          value: 2026-05-01
+          type: query
+        - name: EndDate
+          value: 2026-05-31
+          type: query
+        - name: BranchId
+          value: "1"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Sat, 30 May 2026 06:52:56 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: 69933cb7-2f63-4e86-8114-5382aae067b4
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": true,
+              "code": 20000,
+              "message": "Request success"
+            },
+            "data": {
+              "pageInfo": {
+                "lastPage": 2,
+                "currentPage": 1,
+                "path": "http://localhost:5100/api/cashier-session/reports",
+                "total": 11,
+                "pageSize": 10
+              },
+              "pageData": [
+                {
+                  "id": 26,
+                  "sessionCode": "CS20260507013",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T06:21:13.900888Z",
+                  "closedAt": null,
+                  "openingCash": 500000.00,
+                  "expectedClosingCash": 500000.00,
+                  "actualClosingCash": null,
+                  "cashDifference": null,
+                  "status": "open",
+                  "notes": null,
+                  "closedByUserId": null,
+                  "closedByUserName": null,
+                  "totalSales": 5,
+                  "totalSalesAmount": 750000.00,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 750000.00
+                },
+                {
+                  "id": 25,
+                  "sessionCode": "CS20260507012",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T06:18:56.846786Z",
+                  "closedAt": "2026-05-07T06:20:01.042263Z",
+                  "openingCash": 1000000.00,
+                  "expectedClosingCash": 1000000.00,
+                  "actualClosingCash": 1000000.00,
+                  "cashDifference": 0.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                },
+                {
+                  "id": 23,
+                  "sessionCode": "CS20260507010",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T04:53:36.198536Z",
+                  "closedAt": "2026-05-07T06:05:30.638583Z",
+                  "openingCash": 500000.00,
+                  "expectedClosingCash": 500000.00,
+                  "actualClosingCash": 500000.00,
+                  "cashDifference": 0.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                },
+                {
+                  "id": 22,
+                  "sessionCode": "CS20260507009",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T04:53:15.057249Z",
+                  "closedAt": "2026-05-07T04:53:31.585902Z",
+                  "openingCash": 500000.00,
+                  "expectedClosingCash": 500000.00,
+                  "actualClosingCash": 55555.00,
+                  "cashDifference": -444445.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                },
+                {
+                  "id": 21,
+                  "sessionCode": "CS20260507008",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T04:53:00.678179Z",
+                  "closedAt": "2026-05-07T04:53:10.582262Z",
+                  "openingCash": 1000000.00,
+                  "expectedClosingCash": 1000000.00,
+                  "actualClosingCash": 555555.00,
+                  "cashDifference": -444445.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                },
+                {
+                  "id": 20,
+                  "sessionCode": "CS20260507007",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T04:44:14.030419Z",
+                  "closedAt": "2026-05-07T04:47:06.890377Z",
+                  "openingCash": 500000.00,
+                  "expectedClosingCash": 500000.00,
+                  "actualClosingCash": 500000.00,
+                  "cashDifference": 0.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                },
+                {
+                  "id": 18,
+                  "sessionCode": "CS20260507005",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T04:36:36.74694Z",
+                  "closedAt": "2026-05-07T04:43:21.011953Z",
+                  "openingCash": 1000000.00,
+                  "expectedClosingCash": 1000000.00,
+                  "actualClosingCash": 2.00,
+                  "cashDifference": -999998.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                },
+                {
+                  "id": 16,
+                  "sessionCode": "CS20260507003",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T03:40:32.403427Z",
+                  "closedAt": "2026-05-07T03:41:17.607723Z",
+                  "openingCash": 500000.00,
+                  "expectedClosingCash": 500000.00,
+                  "actualClosingCash": 500000.00,
+                  "cashDifference": 0.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                },
+                {
+                  "id": 15,
+                  "sessionCode": "CS20260507002",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-07T02:25:42.069915Z",
+                  "closedAt": "2026-05-07T03:40:30.447387Z",
+                  "openingCash": 1000000.00,
+                  "expectedClosingCash": 1000000.00,
+                  "actualClosingCash": 50000.00,
+                  "cashDifference": -950000.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                },
+                {
+                  "id": 13,
+                  "sessionCode": "CS20260506004",
+                  "userId": 5,
+                  "userName": "cashier",
+                  "branchId": 1,
+                  "branchName": "Setia Budi",
+                  "openedAt": "2026-05-06T10:01:53.675483Z",
+                  "closedAt": "2026-05-07T02:17:34.974662Z",
+                  "openingCash": 500000.00,
+                  "expectedClosingCash": 500000.00,
+                  "actualClosingCash": 500000.00,
+                  "cashDifference": 0.00,
+                  "status": "closed",
+                  "notes": null,
+                  "closedByUserId": 5,
+                  "closedByUserName": "cashier",
+                  "totalSales": 0,
+                  "totalSalesAmount": 0.0,
+                  "totalCashReceived": 0.0,
+                  "totalNonCashReceived": 0.0
+                }
+              ]
+            }
+          }

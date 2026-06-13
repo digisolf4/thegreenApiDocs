@@ -11,31 +11,48 @@ http:
       value: Bearer {{token}}
   params:
     - name: Id
-      value: "3"
+      value: "10"
       type: path
   body:
     type: json
     data: |-
       {
-        "imageUrl": null,
-        "code": "MDN-PB",
-        "isMainBranch": false,
-        "isActive": false,
-        "name": "Padang Bulan",
-        "address": "Jl. Padang Bulan No. 45, Medan Baru",
-        "city": "Medan",
-        "province": "Sumatera Utara",
-        "postalCode": "20155",
-        "email": "padangbulan@thegreenspa.co.id",
-        "phone": "061-8765432",
-        "description": "Cabang di area Padang Bulan, dekat USU",
-        "latitude": 3.5749,
-        "longitude": 98.6589,
-        "commissionType": "percentage",
-        "commissionAmount": 25,
-        "commissionBonusType": "percentage",
-        "commissionBonusAmount": 5,
-        "ImageGaleries": []
+          "imageUrl": "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780559221_7e84383d.jpg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=290a7755689268128f7a6fb6db5dab5461c97306bae1ed363e16dda69896ba30",
+          "ImageGaleries": [
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562455_61240292.jpg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=650d13a6a578510c6db91d0affc2ba48f671b0a02b17aa7911a8681bdeaa5b55",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c",
+              "https://sin1.contabostorage.com/thegreen-cdn/uploads/1780562462_2250b76e.png?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260604%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260604T084119Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6e2b294bbff30b042fbd9a1b413787dade88219cbd021c8354053f31fcd62c0c"
+          ]
       }
   auth:
     type: bearer

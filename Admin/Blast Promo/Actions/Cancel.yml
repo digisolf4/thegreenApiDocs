@@ -1,0 +1,19 @@
+info:
+  name: Cancel
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{endpoint}}/admin/blastpromos/:Id/cancel"
+  params:
+    - name: Id
+      value: "2"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

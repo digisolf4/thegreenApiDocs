@@ -8,13 +8,11 @@ http:
   url: "{{endpoint}}/auth/login"
   body:
     type: json
-    data: "{\r
-
-      \    \"userName\" : \"admin\",\r
-
-      \    \"password\": \"admin123\"\r
-
-      }"
+    data: |-
+      {
+          "userName" : "admin",
+          "password": "admin123"
+      }
   auth: inherit
 
 runtime:

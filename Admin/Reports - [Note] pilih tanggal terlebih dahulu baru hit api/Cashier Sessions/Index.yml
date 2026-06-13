@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{endpoint}}/cashier-session/reports?Page=1&PageSize=10&Search=&SortColumn=openedat&SortDirection=desc&StartDate=2026-05-01&EndDate=2026-05-31&BranchId=1"
+  url: "{{endpoint}}/cashier-session/reports?Page=1&PageSize=10&Search=&SortColumn=openedat&SortDirection=desc&StartDate=2026-06-01&EndDate=2026-06-30&BranchId=5"
   params:
     - name: Page
       value: "1"
@@ -23,13 +23,13 @@ http:
       value: desc
       type: query
     - name: StartDate
-      value: 2026-05-01
+      value: 2026-06-01
       type: query
     - name: EndDate
-      value: 2026-05-31
+      value: 2026-06-30
       type: query
     - name: BranchId
-      value: "1"
+      value: "5"
       type: query
   auth: inherit
 

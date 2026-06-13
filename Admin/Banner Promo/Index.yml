@@ -1,0 +1,153 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/promo-banners?Page=1&PageSize=10&Search=&SortColumn=createdat&SortDirection=desc"
+  params:
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/promo-banners?Page=1&PageSize=10&Search=&SortColumn=createdat&SortDirection=desc"
+      method: GET
+      params:
+        - name: Page
+          value: "1"
+          type: query
+        - name: PageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+        - name: SortColumn
+          value: createdat
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Fri, 05 Jun 2026 07:33:08 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: 210bd0f3-ba94-4904-b4e6-6be4ffc7767b
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": true,
+              "code": 20000,
+              "message": "Request success"
+            },
+            "data": {
+              "pageInfo": {
+                "lastPage": 1,
+                "currentPage": 1,
+                "path": "http://localhost:5100/api/master/promo-banners",
+                "total": 5,
+                "pageSize": 10
+              },
+              "pageData": [
+                {
+                  "id": 1,
+                  "title": "Diskon 30% Massage Spesial",
+                  "description": "Nikmati diskon 30% untuk semua layanan massage selama bulan ini!",
+                  "imageUrl": "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=800",
+                  "actionType": "service_category",
+                  "actionValue": "1",
+                  "startDate": "2026-05-01T02:34:31.427218Z",
+                  "endDate": "2026-05-31T02:34:31.427218Z",
+                  "sortOrder": 1,
+                  "createdAt": "2026-05-06T02:34:31.442818Z",
+                  "updatedAt": "2026-05-06T02:34:31.442818Z"
+                },
+                {
+                  "id": 2,
+                  "title": "Paket Spa Couple Valentine",
+                  "description": "Rayakan momen spesial berdua dengan paket couple spa kami",
+                  "imageUrl": "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=800",
+                  "actionType": "service_detail",
+                  "actionValue": "18",
+                  "startDate": "2026-04-26T02:34:31.427218Z",
+                  "endDate": "2026-05-26T02:34:31.427218Z",
+                  "sortOrder": 2,
+                  "createdAt": "2026-05-06T02:34:31.442818Z",
+                  "updatedAt": "2026-05-06T02:34:31.442818Z"
+                },
+                {
+                  "id": 3,
+                  "title": "Top Up Credit Bonus 25%",
+                  "description": "Top up kredit sekarang dan dapatkan bonus hingga 25%!",
+                  "imageUrl": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800",
+                  "actionType": "credit_topup",
+                  "actionValue": "",
+                  "startDate": "2026-05-03T02:34:31.427218Z",
+                  "endDate": "2026-06-05T02:34:31.427218Z",
+                  "sortOrder": 3,
+                  "createdAt": "2026-05-06T02:34:31.442818Z",
+                  "updatedAt": "2026-05-06T02:34:31.442818Z"
+                },
+                {
+                  "id": 4,
+                  "title": "Member Baru Gratis Reflexology",
+                  "description": "Daftar sekarang dan dapatkan 1x Reflexology gratis!",
+                  "imageUrl": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=800",
+                  "actionType": "external_url",
+                  "actionValue": "https://thegreenspa.co.id/promo",
+                  "startDate": "2026-04-29T02:34:31.427218Z",
+                  "endDate": "2026-07-05T02:34:31.427218Z",
+                  "sortOrder": 4,
+                  "createdAt": "2026-05-06T02:34:31.442818Z",
+                  "updatedAt": "2026-05-06T02:34:31.442818Z"
+                },
+                {
+                  "id": 5,
+                  "title": "Facial Glow Up Week",
+                  "description": "Semua facial treatment diskon 20% minggu ini saja!",
+                  "imageUrl": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800",
+                  "actionType": "service_category",
+                  "actionValue": "4",
+                  "startDate": "2026-05-04T02:34:31.427218Z",
+                  "endDate": "2026-05-11T02:34:31.427218Z",
+                  "sortOrder": 5,
+                  "createdAt": "2026-05-06T02:34:31.442818Z",
+                  "updatedAt": "2026-05-06T02:34:31.442818Z"
+                }
+              ]
+            }
+          }

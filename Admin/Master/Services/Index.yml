@@ -5,12 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{endpoint}}/services"
+  url: "{{endpoint}}/services?CategoryId=1"
   params:
     - name: CategoryId
       value: "1"
       type: query
-      disabled: true
   auth: inherit
 
 settings:

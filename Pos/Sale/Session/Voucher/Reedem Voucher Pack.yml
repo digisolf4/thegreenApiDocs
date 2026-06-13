@@ -8,19 +8,15 @@ http:
   url: "{{endpoint}}/pos/vouchers/redeem"
   body:
     type: json
-    data: "{\r
-
-      \    \"VoucherCode\" : \"PKGZYRRL\",\r
-
-      \    \"BranchId\" : 1,\r
-
-      \    \"TherapistId\" : 1,\r
-
-      \    \"RoomId\" : 1,\r
-
-      \    \"Notes\" : null\r
-
-      }"
+    data: |-
+      {
+          "VoucherCode" : "PKGZYRRL",
+          "BranchId" : 1,
+          "TherapistId" : 1,
+          "RoomId" : 1,
+          "Notes" : null,
+          "Gender": 0 // nullable by default is member gender 0 = male, 1 = female
+      }
   auth: inherit
 
 settings:

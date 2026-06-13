@@ -11,17 +11,14 @@ http:
       value: Bearer {{token}}
   body:
     type: json
-    data: "{\r
-
-      \    \"SaleItemId\" : 16,\r
-
-      \    \"TherapistId\" : 1,\r
-
-      \    \"RoomId\" : 1,\r
-
-      \    \"Notes\" : null\r
-
-      }"
+    data: |-
+      {
+        "SaleItemId": 613,
+        "TherapistId": 1,
+        "RoomId": 1,
+        "Notes": null,
+        "Gender": 0 // nullable by default is member gender 0 = male, 1 = female
+      }
   auth:
     type: bearer
     token: "{{accessToken}}"

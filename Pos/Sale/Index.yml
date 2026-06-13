@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{endpoint}}/pos/sales?page=1&pageSize=10&startDate=2026-06-01&endDate=2026-06-30&branchId=1&statuses=2&SaleType=0"
+  url: "{{endpoint}}/pos/sales?page=1&pageSize=10&startDate=2026-06-01&endDate=2026-06-30&branchId=1&SaleType=0"
   headers:
     - name: Authorization
       value: Bearer {{token}}
@@ -28,6 +28,7 @@ http:
     - name: statuses
       value: "2"
       type: query
+      disabled: true
     - name: search
       value: SO/202604/4942-25110635
       type: query

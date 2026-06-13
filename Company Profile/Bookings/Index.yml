@@ -6,17 +6,6 @@ info:
 http:
   method: GET
   url: "{{endpoint}}/compro/bookings"
-  body:
-    type: json
-    data: |-
-      {
-        "meta": {
-          "success": true,
-          "code": 20000,
-          "message": "Request success"
-        },
-        "data": null
-      }
   auth:
     type: bearer
     token: "{{accessToken}}"

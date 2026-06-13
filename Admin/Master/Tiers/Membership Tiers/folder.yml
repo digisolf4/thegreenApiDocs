@@ -1,0 +1,7 @@
+info:
+  name: Membership Tiers
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

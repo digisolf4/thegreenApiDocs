@@ -8,19 +8,15 @@ http:
   url: "{{endpoint}}/auth/complete-profile"
   body:
     type: json
-    data: "{\r
-
-      \    \"Guid\" : \"82f9175f-664b-4934-8fdc-929d72864fe5\",\r
-
-      \    \"Name\" : \"Alex\",\r
-
-      \    \"BirthDate\" : \"1990-01-01\",\r
-
-      \    \"Gender\": \"Male\",\r
-
-      \    \"Email\" : \"alex@gmail.com\"\r
-
-      }"
+    data: |-
+      {
+          "Guid" : "32e9b687-1ac1-470f-bfdf-abae84963392",
+          "Name" : "Alex",
+          "BirthDate" : "1990-01-01",
+          "Gender": "Male",
+          "Email" : "alex22@gmail.com",
+          "ReferralCode" : "HBCAQ" // string nullable
+      }
   auth: inherit
 
 runtime:

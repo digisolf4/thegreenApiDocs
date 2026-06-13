@@ -5,13 +5,13 @@ info:
 
 http:
   method: GET
-  url: "{{endpoint}}/services/active?branchId=3"
+  url: "{{endpoint}}/services/active?branchId=5"
   headers:
     - name: Authorization
       value: Bearer {{token}}
   params:
     - name: branchId
-      value: "3"
+      value: "5"
       type: query
   auth:
     type: bearer

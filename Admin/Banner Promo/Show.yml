@@ -1,0 +1,99 @@
+info:
+  name: Show
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/promo-banners/:Id"
+  params:
+    - name: Id
+      value: "100"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/promo-banners/:Id"
+      method: GET
+      params:
+        - name: Id
+          value: "1"
+          type: path
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Fri, 05 Jun 2026 07:51:23 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: 6341b0ff-396e-4a6b-bcad-b0d9d0ac5443
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": true,
+              "code": 20000,
+              "message": "Request success"
+            },
+            "data": {
+              "id": 1,
+              "title": "Diskon 30% Massage Spesial",
+              "description": "Nikmati diskon 30% untuk semua layanan massage selama bulan ini!",
+              "imageUrl": "https://sin1.contabostorage.com/thegreen-cdn/https%3A//images.unsplash.com/photo-1544161515-4ab6ce6db874%3Fw%3D800?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=a4b2bff66d8c676c3dcd8202ecd8fa17%2F20260605%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260605T075123Z&X-Amz-SignedHeaders=host&X-Amz-Signature=b62c901394d75715bd1c205a1b1c853771caf44b9b6e28a65c3e17aee0d6ebdf",
+              "actionType": "service_category",
+              "actionValue": "1",
+              "startDate": "2026-05-01T02:34:31.427218Z",
+              "endDate": "2026-05-31T02:34:31.427218Z",
+              "sortOrder": 1,
+              "createdAt": "2026-05-06T02:34:31.442818Z",
+              "updatedAt": "2026-05-06T02:34:31.442818Z"
+            }
+          }
+  - name: "404"
+    request:
+      url: "{{endpoint}}/master/promo-banners/:Id"
+      method: GET
+      params:
+        - name: Id
+          value: "100"
+          type: path
+    response:
+      status: 404
+      statusText: Not Found
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Fri, 05 Jun 2026 07:51:39 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: d2ca0a6c-2245-404b-97d8-5bad7d97de60
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": false,
+              "code": 40400,
+              "message": "PromoBanner with ID '100' not found."
+            },
+            "data": null
+          }

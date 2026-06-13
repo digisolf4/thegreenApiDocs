@@ -13,7 +13,7 @@ http:
     type: json
     data: |-
       {
-          "SessionCode" : "SES/202605/0107"
+          "SessionCode" : "SES/202606/0094"
       }
 
 settings:

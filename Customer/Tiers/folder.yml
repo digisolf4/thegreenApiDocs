@@ -1,0 +1,7 @@
+info:
+  name: Tiers
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit

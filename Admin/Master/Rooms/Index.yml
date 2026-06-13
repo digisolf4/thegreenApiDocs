@@ -5,15 +5,22 @@ info:
 
 http:
   method: GET
-  url: "{{endpoint}}/rooms?branchId=3"
+  url: "{{endpoint}}/rooms?Page=1&PageSize=10"
   params:
     - name: branchId
-      value: "3"
+      value: "1"
       type: query
+      disabled: true
     - name: Status
       value: "0"
       type: query
       disabled: true
+    - name: Page
+      value: "1"
+      type: query
+    - name: PageSize
+      value: "10"
+      type: query
   auth: inherit
 
 settings:

@@ -8,13 +8,11 @@ http:
   url: "{{endpoint}}/auth/request-otp"
   body:
     type: json
-    data: "{\r
-
-      \    \"PhoneNumber\" : \"+6285277532508\",\r
-
-      \    \"CountryCode\" : \"62\"\r
-
-      }"
+    data: |-
+      {
+          "PhoneNumber" : "085277532508",
+          "CountryCode" : "62"
+      }
   auth: inherit
 
 settings:

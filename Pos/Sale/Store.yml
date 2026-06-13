@@ -11,21 +11,22 @@ http:
     data: |-
       {
         "SaleType": 0,
-        "BranchId": 1,
-        "PaymentMethodId": 11,
-        "notes": "Paid in full",
+        "BranchId": 5,
+        "MemberId": null,
+        "PaymentMethodId": 1,
+        "notes": "",
         "amountPaid": 200000,
-        "OriginalSaleId": 500,
-        "AdjustmentReason": "salah pesan",
+        "OriginalSaleId": null,
+        "AdjustmentReason": null,
         "Items": [
           {
             "ItemType": 0,
-            "BranchServiceVariantId": 2,
-            "ServicePackageId": null, // di gunakan untuk pembelian voucher package
-            "CreditPackageId": null, // di gunakan untuk pembelian CreditPackage
+            "BranchServiceVariantId": 80,
+            "ServicePackageId": null,
+            "CreditPackageId": null,
             "Notes": null,
-            "AppointmentDate": null, // 2026-04-30
-            "StartTime": null, //  "08:00"
+            "AppointmentDate": null,
+            "StartTime": null,
             "AppointmentNotes": null
           }
         ]

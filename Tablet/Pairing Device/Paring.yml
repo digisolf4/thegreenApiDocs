@@ -13,8 +13,8 @@ http:
     type: json
     data: |-
       {
-          "QrToken" : null,
-          "PairingCode" : "425105",
+          "QrToken" : "0270523965d54ef480dd798ec7370658",
+          "PairingCode" : "",
           "DeviceFingerprint" : "",
           "DeviceName" : ""
       }

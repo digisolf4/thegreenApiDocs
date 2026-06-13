@@ -8,15 +8,12 @@ http:
   url: "{{endpoint}}/auth/verify-otp"
   body:
     type: json
-    data: "{\r
-
-      \    \"PhoneNumber\" : \"082381174107\",\r
-
-      \    \"CountryCode\" : \"62\",\r
-
-      \    \"Otp\" : \"274859\"\r
-
-      }"
+    data: |-
+      {
+          "PhoneNumber" : "085277532508",
+          "CountryCode" : "62",
+          "Otp" : "021884"
+      }
   auth: inherit
 
 runtime:

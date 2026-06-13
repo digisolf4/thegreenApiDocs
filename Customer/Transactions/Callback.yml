@@ -10,29 +10,22 @@ http:
     type: json
     data: |-
       {
-        "va_numbers": [
-          {
-            "va_number": "9881634031619285",
-            "bank": "bni"
-          }
-        ],
-        "transaction_time": "2026-05-28 16:49:22",
-        "transaction_status": "pending",
-        "transaction_id": "8ad313e2-3a3f-44d2-a36e-6962f079c6f1",
+        "transaction_time": "2026-06-12 14:24:34",
+        "transaction_status": "settlement",
+        "transaction_id": "995ae147-8766-4a21-a3f4-81338f8ba0b2",
         "status_message": "midtrans payment notification",
-        "status_code": "201",
-        "signature_key": "02184431e1f5c9f89574fe9d3291f382e8ecb3c32f18847a04d4d24960c50638da7ee1e46eb15da72eb766fa07910df1a41356108bdabc6147badcf65fd4c86a",
-        "payment_type": "bank_transfer",
-        "payment_amounts": [],
-        "order_id": "INV/202605/0057",
+        "status_code": "200",
+        "signature_key": "a121303e4e694385a1ffafbbe11181b80a7238fc24f3e040b46aca368fb9abef435533cea6898b79dafd7ba16fc2e03674b0d478e339a3c6a2dedd678787501d",
+        "settlement_time": "2026-06-12 14:24:39",
+        "pop_id": "acf6b915-1b8c-4f57-89ef-c73ef5767773",
+        "payment_type": "gopay",
+        "payment_option_type": "GOPAY_WALLET",
+        "order_id": "SO/202606/2902-12142523",
         "merchant_id": "G205216340",
-        "gross_amount": "125000.00",
+        "gross_amount": "200000.00",
         "fraud_status": "accept",
-        "expiry_time": "2026-05-28 17:19:48",
-        "customer_details": {
-          "full_name": "John Doe",
-          "email": "john@gmail.com"
-        },
+        "expiry_time": "2026-06-12 14:55:24",
+        "customer_details": {},
         "currency": "IDR"
       }
   auth: inherit

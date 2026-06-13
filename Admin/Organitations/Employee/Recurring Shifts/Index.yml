@@ -8,7 +8,7 @@ http:
   url: "{{endpoint}}/master/employee-recurring-shifts/employee/:Id"
   params:
     - name: Id
-      value: "1"
+      value: "22"
       type: path
   auth: inherit
 

@@ -1,0 +1,148 @@
+info:
+  name: Index
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{endpoint}}/master/membership-tiers?page=1&pageSize=10&Search=&SortColumn=createdat&SortDirection=desc"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: pageSize
+      value: "10"
+      type: query
+    - name: Search
+      value: ""
+      type: query
+    - name: SortColumn
+      value: createdat
+      type: query
+    - name: SortDirection
+      value: desc
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{endpoint}}/master/membership-tiers?page=1&pageSize=10&Search=&SortColumn=createdat&SortDirection=desc"
+      method: GET
+      params:
+        - name: page
+          value: "1"
+          type: query
+        - name: pageSize
+          value: "10"
+          type: query
+        - name: Search
+          value: ""
+          type: query
+        - name: SortColumn
+          value: createdat
+          type: query
+        - name: SortDirection
+          value: desc
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: content-type
+          value: application/json; charset=utf-8
+        - name: date
+          value: Thu, 11 Jun 2026 02:00:22 GMT
+        - name: server
+          value: Kestrel
+        - name: transfer-encoding
+          value: chunked
+        - name: x-correlation-id
+          value: 89ab60e3-659a-4365-ac86-b2de961e3da0
+      body:
+        type: json
+        data: |-
+          {
+            "meta": {
+              "success": true,
+              "code": 20000,
+              "message": "Request success"
+            },
+            "data": {
+              "pageInfo": {
+                "lastPage": 1,
+                "currentPage": 1,
+                "path": "http://localhost:5100/api/master/membership-tiers",
+                "total": 4,
+                "pageSize": 10
+              },
+              "pageData": [
+                {
+                  "id": 1,
+                  "code": "SILVER",
+                  "name": "Silver",
+                  "level": 1,
+                  "minimumSpend": 0,
+                  "minimumVisits": 0,
+                  "description": "Tier keanggotaan Silver",
+                  "colorCode": "C0C0C0",
+                  "iconIdentifier": "medal",
+                  "isAvailable": true,
+                  "createdAt": "2026-06-10T08:41:56.377477Z",
+                  "updatedAt": "2026-06-10T08:41:56.377477Z",
+                  "benefitCount": 0
+                },
+                {
+                  "id": 2,
+                  "code": "GOLD",
+                  "name": "Gold",
+                  "level": 2,
+                  "minimumSpend": 5000000,
+                  "minimumVisits": 10,
+                  "description": "Tier keanggotaan Gold",
+                  "colorCode": "FFD700",
+                  "iconIdentifier": "medal",
+                  "isAvailable": true,
+                  "createdAt": "2026-06-10T08:41:56.377477Z",
+                  "updatedAt": "2026-06-10T08:41:56.377477Z",
+                  "benefitCount": 0
+                },
+                {
+                  "id": 3,
+                  "code": "PLATINUM",
+                  "name": "Platinum",
+                  "level": 3,
+                  "minimumSpend": 15000000,
+                  "minimumVisits": 30,
+                  "description": "Tier keanggotaan Platinum",
+                  "colorCode": "E5E4E2",
+                  "iconIdentifier": "medal",
+                  "isAvailable": true,
+                  "createdAt": "2026-06-10T08:41:56.377477Z",
+                  "updatedAt": "2026-06-10T08:41:56.377477Z",
+                  "benefitCount": 0
+                },
+                {
+                  "id": 4,
+                  "code": "MASTER",
+                  "name": "Master",
+                  "level": 4,
+                  "minimumSpend": 50000000,
+                  "minimumVisits": 100,
+                  "description": "Tier keanggotaan Master tertinggi",
+                  "colorCode": "000000",
+                  "iconIdentifier": "crown",
+                  "isAvailable": true,
+                  "createdAt": "2026-06-10T08:41:56.377477Z",
+                  "updatedAt": "2026-06-10T08:41:56.377477Z",
+                  "benefitCount": 0
+                }
+              ]
+            }
+          }

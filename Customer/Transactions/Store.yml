@@ -14,31 +14,20 @@ http:
     data: |-
       {
         "SaleType": 3,
-        "BranchId": 1,
+        "BranchId": 5,
         "PaymentMethodId": 4,
-        "IsVipRoom": true,
+        "IsVipRoom": false,
         "Items": [
           {
             "ItemType": 0,
-            "BranchServiceVariantId": 1,
+            "BranchServiceVariantId": 80,
             "ServicePackageId": null, // di gunakan untuk pembelian voucher package
             "CreditPackageId": null, // di gunakan untuk pembelian CreditPackage
             "Notes": null,
-            "AppointmentDate": "2026-06-30", // 2026-04-30
-            "StartTime": "08:00", //  "08:00"
+            "AppointmentDate": "2026-06-12", // 2026-04-30
+            "StartTime": "15:00", //  "08:00"
             "AppointmentNotes": null,
             "PersonName": "Guest1" // jika tidak disi beri default Guest1 dan Guest2 dst
-          },
-          {
-            "ItemType": 0,
-            "BranchServiceVariantId": 1,
-            "ServicePackageId": null, // di gunakan untuk pembelian voucher package
-            "CreditPackageId": null, // di gunakan untuk pembelian CreditPackage
-            "Notes": null,
-            "AppointmentDate": "2026-06-30", // 2026-04-30
-            "StartTime": "08:00", //  "08:00"
-            "AppointmentNotes": null,
-            "PersonName": "Guest2" // jika tidak disi beri default Guest1 dan Guest2 dst
           }
         ]
       }

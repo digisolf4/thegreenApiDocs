@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "qrToken": "RVTM43E66V0P21EU", // di ambil dari admin Attendance QrCode
+        "qrToken": "FII4ZAY8NG1I8DMA", // di ambil dari admin Attendance QrCode
         "clockInMethod": 1,
         "clockInLatitude": -6.200000,
         "clockInLongitude": 106.816666,

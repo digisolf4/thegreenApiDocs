@@ -8,13 +8,11 @@ http:
   url: "{{endpoint}}/master/attendance-qr-sessions"
   body:
     type: json
-    data: "{\r
-
-      \    \"branchId\" : 1,\r
-
-      \    \"ExpirationMinutes\" : 3 // in minute\r
-
-      }"
+    data: |-
+      {
+          "branchId" : 5,
+          "ExpirationMinutes" : 3 // in minute
+      }
   auth: inherit
 
 settings:
